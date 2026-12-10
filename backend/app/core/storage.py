@@ -99,6 +99,14 @@ class StorageManager:
         sid = self._validate_submission_id(submission_id)
         return self.safe_resolve(StorageArea.PROCESSED, sid, "stage1")
 
+    def submission_stage2_dir(self, submission_id: str) -> Path:
+        sid = self._validate_submission_id(submission_id)
+        return self.safe_resolve(StorageArea.PROCESSED, sid, "stage2")
+
+    def submission_stage2_images_dir(self, submission_id: str) -> Path:
+        sid = self._validate_submission_id(submission_id)
+        return self.safe_resolve(StorageArea.PROCESSED, sid, "stage2_images")
+
     def submission_reports_dir(self, submission_id: str) -> Path:
         sid = self._validate_submission_id(submission_id)
         return self.safe_resolve(StorageArea.REPORTS, sid)
@@ -112,6 +120,8 @@ class StorageManager:
         paths = {
             "original": self.submission_original_dir(submission_id),
             "stage1": self.submission_stage1_dir(submission_id),
+            "stage2": self.submission_stage2_dir(submission_id),
+            "stage2_images": self.submission_stage2_images_dir(submission_id),
             "reports": self.submission_reports_dir(submission_id),
             "temp": self.submission_temp_dir(submission_id),
         }

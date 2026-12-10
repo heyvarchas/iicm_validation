@@ -18,6 +18,14 @@ from app.core.exceptions import (
 )
 from app.core.storage import StorageManager, get_storage_manager
 from app.database.session import get_db
+from app.models.stage2 import (
+    ExtractedImage,
+    FileRenameOperation,
+    ImageSourceCandidate,
+    ImageSourceSearchJob,
+    Stage2Run,
+    Stage2Status,
+)
 from app.models.submission import (
     DetectionStatus,
     FileOperation,
@@ -29,6 +37,7 @@ from app.models.submission import (
 )
 from app.processing.ingestion.upload_handler import save_uploaded_submission
 from app.processing.stage1.manifest import write_processed_download_archive
+from app.processing.stage2.manifest import write_stage2_download_archive
 from app.rules.registry import RulesRegistry, get_rules_registry
 from app.schemas.submission import (
     FileOperationSchema,
@@ -480,12 +489,27 @@ def get_stage1_summary(
         included_in_download=included_count,
     )
 
+    latest_stage2 = db.scalars(
+        select(Stage2Run)
+        .where(Stage2Run.submission_id == submission_id)
+        .order_by(Stage2Run.run_number.desc())
+        .limit(1)
+    ).first()
+    if latest_stage2 is not None:
+        stage2_status = latest_stage2.status
+    elif submission.status == SubmissionStatus.FAILED.value:
+        stage2_status = "skipped"
+    elif download_ready:
+        stage2_status = Stage2Status.QUEUED.value
+    else:
+        stage2_status = Stage2Status.PENDING.value
+
     return Stage1SummaryResponse(
         submission=SubmissionSchema.model_validate(submission),
         counts=counts,
         outcome_breakdown=dict(outcome_counter),
         download_ready=download_ready,
-        stage2_status="forthcoming",
+        stage2_status=stage2_status,
         stage3_status="forthcoming",
         files=[SubmissionFileSchema.model_validate(f) for f in files],
         events=[ProcessingEventSchema.model_validate(e) for e in events],
@@ -494,7 +518,7 @@ def get_stage1_summary(
 
 @router.get(
     "/{submission_id}/download",
-    summary="Download processed Stage 1 submission as a ZIP archive with manifest",
+    summary="Download processed submission ZIP archive with manifest (Stage 2 renamed when complete)",
 )
 def download_processed_submission(
     submission_id: str,
@@ -515,6 +539,74 @@ def download_processed_submission(
             .order_by(SubmissionFile.original_path.asc())
         ).all()
     )
+
+    latest_stage2 = db.scalars(
+        select(Stage2Run)
+        .where(Stage2Run.submission_id == submission_id)
+        .order_by(Stage2Run.run_number.desc())
+        .limit(1)
+    ).first()
+
+    if latest_stage2 is not None and latest_stage2.status in (
+        Stage2Status.COMPLETED.value,
+        Stage2Status.COMPLETED_WITH_WARNINGS.value,
+    ):
+        rename_ops = list(
+            db.scalars(
+                select(FileRenameOperation)
+                .where(FileRenameOperation.stage2_run_id == latest_stage2.id)
+                .order_by(FileRenameOperation.original_path.asc())
+            ).all()
+        )
+        extracted_images = list(
+            db.scalars(
+                select(ExtractedImage)
+                .where(ExtractedImage.stage2_run_id == latest_stage2.id)
+                .order_by(ExtractedImage.parent_original_path.asc())
+            ).all()
+        )
+        search_jobs = list(
+            db.scalars(
+                select(ImageSourceSearchJob).where(
+                    ImageSourceSearchJob.stage2_run_id == latest_stage2.id
+                )
+            ).all()
+        )
+        jobs_by_img_id = {j.extracted_image_id: j for j in search_jobs}
+        all_candidates = list(
+            db.scalars(
+                select(ImageSourceCandidate)
+                .where(
+                    ImageSourceCandidate.search_job_id.in_([j.id for j in search_jobs])
+                )
+                .order_by(ImageSourceCandidate.rank.asc())
+            ).all()
+            if search_jobs
+            else []
+        )
+        cands_by_job_id: dict[str, list[ImageSourceCandidate]] = {}
+        for c in all_candidates:
+            cands_by_job_id.setdefault(c.search_job_id, []).append(c)
+
+        archive_path = write_stage2_download_archive(
+            submission=submission,
+            files=files,
+            stage2_run=latest_stage2,
+            rename_ops=rename_ops,
+            extracted_images=extracted_images,
+            search_jobs_by_image_id=jobs_by_img_id,
+            candidates_by_job_id=cands_by_job_id,
+            storage=storage,
+        )
+        download_filename = (
+            f"{submission.competition_id}_{submission.id}_stage2_processed.zip"
+        )
+        return FileResponse(
+            path=str(archive_path),
+            media_type="application/zip",
+            filename=download_filename,
+        )
+
     archive_path = write_processed_download_archive(
         submission=submission,
         files=files,

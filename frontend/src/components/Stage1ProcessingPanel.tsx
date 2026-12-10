@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Clock,
   Download,
-  FileWarning,
   Info,
   Loader2,
   RefreshCw,
@@ -28,6 +27,7 @@ import type {
   SubmissionProgressResponse,
 } from '../types/submission';
 import { formatBytes, formatDateTime } from '../utils/format';
+import { Stage2ProcessingPanel } from './Stage2ProcessingPanel';
 
 interface Stage1ProcessingPanelProps {
   submissionId: string;
@@ -205,6 +205,7 @@ export function Stage1ProcessingPanel({
   const counts = summary?.counts;
 
   return (
+    <>
     <section
       aria-labelledby="stage1-processing-heading"
       className="rounded-lg border border-slate-800/90 bg-surface p-6 shadow-sm"
@@ -576,22 +577,8 @@ export function Stage1ProcessingPanel({
         </div>
       )}
 
-      {/* Stage 2 & Stage 3 Forthcoming Notice */}
-      <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-4 sm:grid-cols-2">
-        <div className="flex items-start gap-2.5 rounded-md border border-slate-800 bg-canvas/70 px-3.5 py-2.5 text-xs">
-          <FileWarning className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
-          <div>
-            <p className="font-medium text-slate-300">
-              Stage 2 · Naming &amp; Image References{' '}
-              <span className="ml-1 rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                Forthcoming
-              </span>
-            </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              Filename compliance and reverse-image lookup will append to this Stage 1 audit trail in a future iteration.
-            </p>
-          </div>
-        </div>
+      {/* Stage 3 Forthcoming Notice */}
+      <div className="mt-5 border-t border-slate-800/80 pt-4">
         <div className="flex items-start gap-2.5 rounded-md border border-slate-800 bg-canvas/70 px-3.5 py-2.5 text-xs">
           <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
           <div>
@@ -602,7 +589,7 @@ export function Stage1ProcessingPanel({
               </span>
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              AI-generation assessment and consolidated audit report generation are not yet active.
+              AI-generation assessment and consolidated final audit report generation are not yet active.
             </p>
           </div>
         </div>
@@ -616,9 +603,17 @@ export function Stage1ProcessingPanel({
           <code className="text-slate-300">
             {summary?.submission.original_storage_path || `uploads/${submissionId}/original`}
           </code>
-          . Downloaded ZIP includes <code className="text-slate-300">stage1_processing_manifest.json</code>.
+          . Downloaded ZIP includes Stage 2 renamed files and manifests once Stage 2 finishes.
         </span>
       </div>
     </section>
+
+    {/* Stage 2 Live Panel (automatically triggered after Stage 1 completes) */}
+    {(currentStatus === 'completed' || currentStatus === 'completed_with_warnings') && (
+      <div className="mt-6">
+        <Stage2ProcessingPanel submissionId={submissionId} />
+      </div>
+    )}
+    </>
   );
 }

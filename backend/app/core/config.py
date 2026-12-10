@@ -59,6 +59,66 @@ class Settings(BaseSettings):
     jpeg_composite_background: str = Field(default="#FFFFFF")
     jpeg_quality: int = Field(default=95, ge=50, le=100)
 
+    # Stage 2 Naming Convention Configuration
+    iit_code: str = Field(default="47")
+    temporary_iit_code: str = Field(default="37")
+    iit_code_status: str = Field(default="confirmed")  # confirmed | temporary
+    # Comma-separated competition_ids awaiting confirmed IIT code (established offline events)
+    temporary_iit_code_competitions: str = Field(default="design_marathon")
+    # Optional per-competition confirmed overrides: "photoshop_battle:47,design_marathon:52"
+    competition_iit_codes: str = Field(default="")
+
+    # Stage 2 Image Extraction & Filtering Configuration
+    image_extraction_min_width: int = Field(default=32, ge=1)
+    image_extraction_min_height: int = Field(default=32, ge=1)
+    image_extraction_min_area: int = Field(default=1024, ge=1)
+    image_extraction_max_aspect_ratio: float = Field(default=20.0, ge=1.0)
+    image_extraction_max_per_file: int = Field(default=100, ge=1)
+    image_extraction_extract_video_frames: bool = Field(default=False)
+    image_near_duplicate_hamming_threshold: int = Field(default=6, ge=0, le=64)
+
+    # Stage 2 Reverse Image Search Configuration
+    reverse_image_search_provider: str = Field(default="google_vision")  # google_vision | tineye | none
+    google_vision_api_key: str | None = Field(default=None)
+    google_vision_endpoint: str = Field(
+        default="https://vision.googleapis.com/v1/images:annotate"
+    )
+    tineye_api_key: str | None = Field(default=None)
+    tineye_endpoint: str = Field(default="https://api.tineye.com/rest/search/")
+    reverse_image_search_timeout_seconds: float = Field(default=20.0, gt=0.0)
+    reverse_image_search_max_retries: int = Field(default=2, ge=0, le=5)
+    reverse_image_search_rate_limit_rps: float = Field(default=2.0, gt=0.0)
+    reverse_image_search_high_confidence_threshold: float = Field(
+        default=0.85, ge=0.0, le=1.0
+    )
+    reverse_image_search_max_primary_matches: int = Field(default=2, ge=1, le=5)
+    reverse_image_search_validate_live_urls: bool = Field(default=False)
+    reverse_image_search_verify_image_hash: bool = Field(default=False)
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def temporary_iit_code_competitions_set(self) -> set[str]:
+        return {
+            item.strip()
+            for item in self.temporary_iit_code_competitions.split(",")
+            if item.strip()
+        }
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def competition_iit_codes_map(self) -> dict[str, str]:
+        mapping: dict[str, str] = {}
+        for pair in self.competition_iit_codes.split(","):
+            raw = pair.strip()
+            if not raw or ":" not in raw:
+                continue
+            comp_id, code = raw.split(":", 1)
+            comp_id = comp_id.strip()
+            code = code.strip()
+            if comp_id and code:
+                mapping[comp_id] = code
+        return mapping
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def max_upload_size_bytes(self) -> int:

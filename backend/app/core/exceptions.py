@@ -155,6 +155,47 @@ class SubmissionNotReadyError(AppException):
         )
 
 
+class Stage2NotFoundError(AppException):
+    """Raised when Stage 2 results have not yet been generated for a submission."""
+
+    def __init__(self, submission_id: str) -> None:
+        super().__init__(
+            message=f"Stage 2 audit data was not found for submission '{submission_id}'.",
+            status_code=404,
+            error_code="stage2_not_found",
+            details={"submission_id": submission_id},
+        )
+
+
+class ExtractedImageNotFoundError(AppException):
+    """Raised when a requested extracted image ID does not belong to the submission."""
+
+    def __init__(self, submission_id: str, image_id: str) -> None:
+        super().__init__(
+            message=(
+                f"Extracted image '{image_id}' was not found in submission '{submission_id}'."
+            ),
+            status_code=404,
+            error_code="extracted_image_not_found",
+            details={"submission_id": submission_id, "image_id": image_id},
+        )
+
+
+class Stage2NotReadyError(AppException):
+    """Raised when Stage 2 cannot be triggered because Stage 1 has not completed."""
+
+    def __init__(self, submission_id: str, current_status: str) -> None:
+        super().__init__(
+            message=(
+                f"Cannot run Stage 2 for submission '{submission_id}' while Stage 1 status "
+                f"is '{current_status}'."
+            ),
+            status_code=409,
+            error_code="stage2_not_ready",
+            details={"submission_id": submission_id, "status": current_status},
+        )
+
+
 def _get_request_id(request: Request) -> str | None:
     return getattr(request.state, "request_id", None)
 

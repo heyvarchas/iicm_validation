@@ -149,7 +149,7 @@ def test_e2e_photoshop_battle_rules_unspecified_and_mismatch(isolated_env) -> No
     assert stage1["submission"]["status"] == SubmissionStatus.COMPLETED_WITH_WARNINGS.value
     assert stage1["counts"]["ignored_os_files"] == 1
     assert stage1["counts"]["converted_files"] == 0  # Unspecified images NEVER converted!
-    assert stage1["stage2_status"] == "forthcoming"
+    assert stage1["stage2_status"] in {"pending", "queued", "completed", "completed_with_warnings"}
     assert stage1["stage3_status"] == "forthcoming"
 
     by_path = {f["original_path"]: f for f in stage1["files"]}

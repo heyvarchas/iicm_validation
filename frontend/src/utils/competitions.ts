@@ -19,16 +19,16 @@ export const COMPETITIONS: CompetitionOption[] = [
   },
   {
     id: 'graphic_design_competition',
-    name: 'Graphic Design Competition',
-    shortCode: 'GDC',
+    name: 'Online Graphic Design',
+    shortCode: 'OGD',
     category: 'Visual Communication',
     description:
       'Brand systems, vector layouts, print-ready exports, and typography packages.',
   },
   {
     id: '3d_animation_competition',
-    name: '3D Animation Competition',
-    shortCode: '3DA',
+    name: 'Online 3D Animation',
+    shortCode: 'O3DA',
     category: '3D Motion & Rendering',
     description:
       'Rendered video sequences, scene files, playblasts, and production assets.',
@@ -36,7 +36,7 @@ export const COMPETITIONS: CompetitionOption[] = [
   {
     id: 'design_marathon',
     name: 'Design Marathon',
-    shortCode: 'DMR',
+    shortCode: 'DM',
     category: 'Multi-Stage Design Sprint',
     description:
       'Timed multi-deliverable design sprint submissions and supporting references.',
@@ -57,14 +57,15 @@ export const PIPELINE_STAGES: PipelineStageInfo[] = [
   },
   {
     stageNumber: 2,
-    title: 'Naming & Image References',
-    summary: 'Filename compliance, automatic renaming, and reverse-image reference identification.',
+    title: 'Naming & Image Source Discovery',
+    summary:
+      'Official filename convention enforcement, idempotent renaming, embedded image extraction, and reverse-image source lookup.',
     capabilities: [
-      'Rule-driven filename validation & traceable renaming',
-      'Automated reverse-image lookup for external references',
-      'Reference provenance mapping per submission file',
+      '<IIT_CODE>_<EVENT_CODE>_<ORIGINAL> validation, collision handling & audit',
+      'Standalone, PDF/DOCX/PPTX, PSD & Blender image extraction + deduplication',
+      'Reverse-image source discovery (top 2 high-confidence URLs) & updated manifest',
     ],
-    targetIteration: 'Forthcoming · Planned',
+    targetIteration: 'Active · Itch 4',
   },
   {
     stageNumber: 3,
