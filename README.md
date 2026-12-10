@@ -2,8 +2,8 @@
 
 Internal submission auditing platform built for the **Technology Students' Gymkhana (TSG), IIT Kharagpur** to automate verification for the **Inter IIT Cultural Meet 9.0 Digital Arts Cup**.
 
-> **Current Status (Itch 1 — Project Infrastructure & Application Skeleton):**  
-> Core Docker infrastructure, FastAPI backend, PostgreSQL + Redis connectivity, RQ worker runtime, storage isolation, and the initial React/TypeScript dashboard are operational. Processing Stages 1–3 (format conversion, naming/reverse-image reference lookup, and AI detection) and file upload ingestion will be implemented in subsequent iterations.
+> **Current Status (Itch 2 — Centralized Competition Rules Engine):**  
+> The centralized, YAML-backed official Digital Arts Cup rules engine is active and validated against the Inter IIT Cultural Meet 9.0 PDF rulebook (pages 1–11). All five competitions are exposed via versioned `/api/v1` API endpoints with full source provenance, ambiguity preservation, and dynamic React dashboard integration. Core Docker infrastructure, PostgreSQL + Redis connectivity, RQ worker runtime, and storage isolation from Itch 1 remain fully operational. Processing Stages 1–3 (file conversion, naming/reverse-image lookup, AI detection) and file upload ingestion will be implemented in subsequent iterations.
 
 ---
 
@@ -63,16 +63,19 @@ A consolidated audit report will be generated after all stages complete.
 │   ├── app/
 │   │   ├── api/
 │   │   │   ├── router.py     # Versioned /api/v1 router
-│   │   │   └── routes/       # Endpoint route modules (health.py)
+│   │   │   └── routes/       # Endpoint route modules (health.py, competitions.py, rules.py)
 │   │   ├── core/             # Settings, structured JSON logging, exceptions, storage, competitions
 │   │   ├── database/         # SQLAlchemy engine, DeclarativeBase, session dependency
-│   │   ├── models/           # ORM models (ready for Itch 2 entities)
+│   │   ├── models/           # ORM models (ready for future submission entities)
+│   │   ├── rules/            # Centralized Competition Rules Engine (models, loader, validator, registry, YAML configs)
+│   │   │   └── competitions/ # Authoritative YAML configs for all 5 Digital Arts Cup events
 │   │   ├── schemas/          # Pydantic v2 response/error schemas
 │   │   ├── services/         # Business logic & future 3-stage pipeline boundary
 │   │   ├── workers/          # Redis client, RQ queue, worker entrypoint, healthcheck
 │   │   ├── utils/            # Shared helpers
 │   │   └── main.py           # FastAPI application entrypoint
-│   ├── tests/                # Pytest suite
+│   ├── rules/source/         # Authoritative IICM 9.0 Digital Arts Cup PDF rulebook
+│   ├── tests/                # Pytest suite (health, rules engine, API contracts)
 │   ├── requirements.txt
 │   └── Dockerfile
 │
@@ -204,6 +207,14 @@ Once all containers report `healthy`:
 - **Interactive API Docs (Swagger UI):** http://localhost:8000/docs
 - **Root Health Endpoint:** http://localhost:8000/health
 - **Versioned Health Endpoint:** http://localhost:8000/api/v1/health
+- **Competitions Registry:** http://localhost:8000/api/v1/competitions
+- **Competition Detail:** `GET /api/v1/competitions/{competition_id}`
+- **Submission Requirements:** `GET /api/v1/competitions/{competition_id}/requirements`
+- **Competition Rules:** `GET /api/v1/competitions/{competition_id}/rules` (and `/rules/{rule_id}`)
+- **Competition Penalties:** `GET /api/v1/competitions/{competition_id}/penalties`
+- **Judging Criteria:** `GET /api/v1/competitions/{competition_id}/judging-criteria`
+- **Rulebook Ambiguities:** http://localhost:8000/api/v1/rules/ambiguities
+- **Rules Engine Health:** http://localhost:8000/api/v1/rules/health
 
 ---
 

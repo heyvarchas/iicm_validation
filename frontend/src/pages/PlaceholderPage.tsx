@@ -1,60 +1,101 @@
-import { FileText, History, Layers } from 'lucide-react';
+import { AlertTriangle, BookOpen, FileText, History, Layers } from 'lucide-react';
 
+import { CompetitionDetailsPanel } from '../components/CompetitionDetailsPanel';
 import { NewSubmissionCard } from '../components/NewSubmissionCard';
 import { StatusBadge } from '../components/StatusBadge';
 import { SystemHealthPanel } from '../components/SystemHealthPanel';
 import type { BackendHealthHookResult } from '../hooks/useBackendHealth';
+import type { CompetitionsHookResult } from '../hooks/useCompetitions';
 import type { NavSectionId } from '../types/navigation';
-import { COMPETITIONS } from '../utils/competitions';
 
 interface PlaceholderPageProps {
   section: Exclude<NavSectionId, 'dashboard'>;
   backend: BackendHealthHookResult;
+  competitions: CompetitionsHookResult;
 }
 
-export function PlaceholderPage({ section, backend }: PlaceholderPageProps) {
+export function PlaceholderPage({
+  section,
+  backend,
+  competitions,
+}: PlaceholderPageProps) {
   if (section === 'new-submission') {
     return (
       <div className="space-y-6">
         <div className="border-b border-slate-800/80 pb-5">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-100">
-            New Submission
+            New Submission &amp; Rulebook Explorer
           </h1>
           <p className="mt-1.5 text-sm text-slate-400">
-            Prepare a competition submission bundle for the automated validation pipeline.
+            Inspect centralized official competition rules and prepare submission bundles for the
+            automated validation pipeline.
           </p>
         </div>
 
-        <NewSubmissionCard />
+        <NewSubmissionCard competitionsState={competitions} />
 
         <section className="rounded-lg border border-slate-800/90 bg-surface p-6">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-sky-400" aria-hidden="true" />
               <h2 className="text-sm font-semibold text-slate-100">
-                Registered Digital Arts Cup Competitions (5)
+                Registered Digital Arts Cup Competitions ({competitions.competitions.length})
               </h2>
             </div>
-            <StatusBadge tone="development" label="Rule Profiles Planned" />
+            <StatusBadge tone="healthy" label="Loaded from /api/v1/competitions" />
           </div>
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {COMPETITIONS.map((comp) => (
-              <div
-                key={comp.id}
-                className="rounded-md border border-slate-800 bg-elevated/60 p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-sky-400">
-                    {comp.shortCode}
-                  </span>
-                  <span className="text-[11px] text-slate-500">{comp.category}</span>
-                </div>
-                <p className="mt-1.5 text-sm font-medium text-slate-100">{comp.name}</p>
-                <p className="mt-1 text-xs text-slate-400">{comp.description}</p>
-              </div>
-            ))}
+            {competitions.competitions.map((comp) => {
+              const isSelected = comp.competition_id === competitions.selectedCompetitionId;
+              return (
+                <button
+                  key={comp.competition_id}
+                  type="button"
+                  onClick={() => competitions.setSelectedCompetitionId(comp.competition_id)}
+                  className={`rounded-md border p-4 text-left transition-colors ${
+                    isSelected
+                      ? 'border-sky-500/70 bg-elevated ring-1 ring-inset ring-sky-500/40'
+                      : 'border-slate-800 bg-elevated/60 hover:border-slate-700 hover:bg-elevated'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-sky-400">
+                      {comp.short_code} · {comp.cup_points} pts
+                    </span>
+                    <span className="text-[11px] text-slate-500">{comp.event_type}</span>
+                  </div>
+                  <p className="mt-1.5 text-sm font-medium text-slate-100">
+                    {comp.display_name}
+                  </p>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-400">
+                    {comp.description}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1">
+                      <BookOpen className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                      p.{comp.rulebook_pages[0]}–{comp.rulebook_pages[comp.rulebook_pages.length - 1]}
+                    </span>
+                    <span>·</span>
+                    <span>{comp.rule_count} rules</span>
+                    {comp.ambiguity_count > 0 && (
+                      <span className="inline-flex items-center gap-1 text-amber-300">
+                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                        {comp.ambiguity_count}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
+
+        <CompetitionDetailsPanel
+          competition={competitions.selectedDetail}
+          isLoading={competitions.isLoadingDetail || competitions.isLoadingList}
+          error={competitions.detailError || competitions.listError}
+          onRetry={competitions.reload}
+        />
       </div>
     );
   }
@@ -130,7 +171,7 @@ export function PlaceholderPage({ section, backend }: PlaceholderPageProps) {
         </h2>
         <p className="mt-1.5 max-w-md text-sm text-slate-400">
           {isHistory
-            ? 'Submission ingestion, PostgreSQL persistence, and traceable file audit trails will be introduced starting in Itch 2.'
+            ? 'Submission ingestion, PostgreSQL persistence, and traceable file audit trails will be introduced in upcoming iterations.'
             : 'Exportable audit reports will populate here once pipeline stages 1–3 and reporting services are implemented.'}
         </p>
       </section>

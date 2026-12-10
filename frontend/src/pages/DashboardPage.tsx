@@ -5,16 +5,19 @@ import {
   FolderCheck,
 } from 'lucide-react';
 
+import { CompetitionDetailsPanel } from '../components/CompetitionDetailsPanel';
 import { NewSubmissionCard } from '../components/NewSubmissionCard';
 import { PipelineOverview } from '../components/PipelineOverview';
 import { StatCard } from '../components/StatCard';
 import { StatusBadge } from '../components/StatusBadge';
 import { SystemHealthPanel } from '../components/SystemHealthPanel';
 import type { BackendHealthHookResult } from '../hooks/useBackendHealth';
+import type { CompetitionsHookResult } from '../hooks/useCompetitions';
 import { SAMPLE_DASHBOARD_METRICS } from '../utils/competitions';
 
 interface DashboardPageProps {
   backend: BackendHealthHookResult;
+  competitions: CompetitionsHookResult;
 }
 
 const METRIC_ICONS = {
@@ -24,7 +27,7 @@ const METRIC_ICONS = {
   reports: FileBarChart2,
 } as const;
 
-export function DashboardPage({ backend }: DashboardPageProps) {
+export function DashboardPage({ backend, competitions }: DashboardPageProps) {
   return (
     <div className="space-y-6">
       {/* Welcome Header */}
@@ -37,14 +40,14 @@ export function DashboardPage({ backend }: DashboardPageProps) {
             TSG Submission Validator
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Automated submission auditing workspace for the Digital Arts Cup. Designed to verify
-            file formats, enforce naming and reference integrity, assess AI-generation likelihood,
-            and compile traceable audit reports.
+            Automated submission auditing workspace for the Digital Arts Cup. Powered by the
+            centralized official rulebook engine for verifiable compliance checks and future
+            multi-stage audit pipelines.
           </p>
         </div>
         <div className="shrink-0">
-          <span className="inline-flex items-center rounded-md border border-slate-800 bg-surface px-3 py-1.5 font-mono text-xs text-slate-400">
-            Foundation Release · Itch 1
+          <span className="inline-flex items-center rounded-md border border-slate-800 bg-surface px-3 py-1.5 font-mono text-xs text-sky-300">
+            Rules Engine Active · Itch 2
           </span>
         </div>
       </section>
@@ -70,8 +73,16 @@ export function DashboardPage({ backend }: DashboardPageProps) {
         </div>
       </section>
 
-      {/* New Submission Entry Point */}
-      <NewSubmissionCard />
+      {/* New Submission Entry Point (Dynamic Backend Selector) */}
+      <NewSubmissionCard competitionsState={competitions} />
+
+      {/* Live Rulebook-Derived Competition Details View */}
+      <CompetitionDetailsPanel
+        competition={competitions.selectedDetail}
+        isLoading={competitions.isLoadingDetail || competitions.isLoadingList}
+        error={competitions.detailError || competitions.listError}
+        onRetry={competitions.reload}
+      />
 
       {/* Three-Stage Processing Pipeline Overview */}
       <PipelineOverview />

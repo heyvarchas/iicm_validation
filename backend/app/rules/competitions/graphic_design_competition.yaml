@@ -1,0 +1,593 @@
+competition_id: graphic_design_competition
+display_name: Graphic Design Competition
+short_code: GDC
+category: Visual Communication
+cup_points: 30
+description: >-
+  It is an online submission event where participants need to submit their work according
+  to the theme and problem statement given. This is an Online Individual Event.
+event_type: Online Individual Event
+event_mode: online_individual
+
+source:
+  document_title: Inter IIT Cultural Meet 9.0 — Digital Arts Cup Official Rulebook
+  source_path: backend/rules/source/iicm_9.0_design_rulebook.pdf
+  event_dates: 25th to 29th December, 2026
+  venue: IIT Mandi
+  pages: [5, 6]
+
+team_constraints:
+  teams_per_iit_min: 1
+  teams_per_iit_max: 2
+  teams_per_iit_display: "1–2 entries per IIT (maximum 2 entries per IIT)"
+  participants_per_team_min: 1
+  participants_per_team_max: 1
+  participants_display: "1 participant per entry"
+  provenance:
+    competition_id: graphic_design_competition
+    page: 5
+    rule_number: Header
+    original_text: "Number of teams per IIT: 1-2 (maximum 2 entries per IIT) | Number of Participants in a team: 1"
+    structured_interpretation: "Each IIT may submit 1 or 2 individual entries (1 participant per entry)."
+    interpretation_type: explicit
+
+timing:
+  duration_display: "Online submission window (Nov 28, 2026 – Dec 24, 2026)"
+  duration_hours: null
+  theme_disclosure: "10:00 am IST, November 28th, 2026"
+  submission_deadline: "11:59 pm IST, December 24th, 2026 (printed verbatim in PDF as 'December 24nd, 2026')"
+  submission_deadline_status: allowed
+  submission_channel: "Main folder submission (instructions to be given later); daily screenshots via Google Form"
+  notes: "PDF prints 'December 24nd, 2026' (typographical ordinal); normalized calendar date is December 24, 2026 at 11:59 pm IST."
+  provenance:
+    competition_id: graphic_design_competition
+    page: 5
+    rule_number: Header
+    original_text: "Theme: will be disclosed at 10:00 am IST, November 28th, 2026. | Submission Deadline: 11:59 pm IST, December 24nd, 2026."
+    structured_interpretation: "Theme disclosed at 10:00 am IST on Nov 28, 2026; submission deadline is 11:59 pm IST on Dec 24, 2026."
+    interpretation_type: explicit
+
+file_formats:
+  explicitly_permitted_extensions:
+    - ".psd"
+    - ".ai"
+    - ".jpeg"
+    - ".zip"
+  explicitly_prohibited_extensions: []
+  prohibited_content_types:
+    - "Typography"
+    - "Generative fill or AI of any kind"
+  software_dependent_source_allowed: true
+  unspecified_extensions_policy: unspecified
+  archive_required: true
+  archive_format: ".zip"
+  notes: >-
+    Explicitly specifies .psd, .ai, or any software file used by the participant, along with
+    .jpeg of the same, packaged in a .zip folder. Other extensions (including description and
+    screenshot formats, or native files of non-Adobe tools) are not explicitly enumerated and
+    remain unspecified unless matched to the software used.
+  deliverables:
+    - deliverable_id: submission_zip
+      name: Submission ZIP Archive
+      required: true
+      status: allowed
+      description: "ZIP folder containing final draft, description, and a separate subfolder containing raw files with at least 3 stages of work (screenshots)."
+      permitted_extensions: [".zip"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires ZIP archive packaging."
+      packaging_location: zip_root
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "3"
+        original_text: "3. The submission should be in the form of a ZIP folder containing the final draft and description, and a separate subfolder containing raw files with at least 3 stages of their work (screenshots)."
+        structured_interpretation: "Submission must be packaged as a .zip folder containing final draft, description, and a raw-files subfolder with >=3 stage screenshots."
+        interpretation_type: explicit
+
+    - deliverable_id: original_software_file
+      name: Original Software Source File
+      required: true
+      status: conditional
+      description: "Original editable work file (.psd, .ai, or native file of any software used)."
+      permitted_extensions: [".psd", ".ai"]
+      prohibited_extensions: []
+      extension_status: conditional
+      extension_notes: "Explicitly lists .psd and .ai; other native formats allowed conditionally if matching the software actually used."
+      packaging_location: zip_raw_subfolder
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "1 & 3"
+        original_text: "1. Participants need to send their work in .psd, .ai, or any software that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+        structured_interpretation: "Requires original editable source file (.psd, .ai, or equivalent native software format)."
+        interpretation_type: explicit
+
+    - deliverable_id: final_jpeg
+      name: Final Draft (.jpeg)
+      required: true
+      status: allowed
+      description: "Corresponding .jpeg export of the final artwork."
+      permitted_extensions: [".jpeg"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Rulebook explicitly specifies '.jpeg'."
+      packaging_location: zip_root
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "1 & 3"
+        original_text: "1. Participants need to send their work in .psd, .ai, or any software that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+        structured_interpretation: "Final artwork must be supplied as a .jpeg file."
+        interpretation_type: explicit
+
+    - deliverable_id: work_description
+      name: Work Description
+      required: true
+      status: unspecified
+      description: "Description included alongside the final draft in the ZIP folder."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "File format and word limit for the description are not specified in the rulebook."
+      packaging_location: zip_root
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "3"
+        original_text: "3. The submission should be in the form of a ZIP folder containing the final draft and description, and a separate subfolder containing raw files with at least 3 stages of their work (screenshots)."
+        structured_interpretation: "A description file must accompany the final draft inside the ZIP; format is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: work_stages_screenshots
+      name: At Least Three Work-Stage Screenshots
+      required: true
+      status: unspecified
+      description: "At least 3 stages of work (screenshots) inside the separate raw-files subfolder."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image extension is not specified in the rulebook."
+      packaging_location: zip_raw_subfolder
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "1 & 3"
+        original_text: "with at least three stages of their work. | and a separate subfolder containing raw files with at least 3 stages of their work (screenshots)."
+        structured_interpretation: "At least 3 progress-stage screenshots must be placed in the raw files subfolder; extension is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: daily_screenshots
+      name: Daily Full-Screen Screenshots (Google Form)
+      required: true
+      status: unspecified
+      description: "One full-screen screenshot per team submitted every day via Google Form (open 45 minutes/day)."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image format is not specified in the rulebook."
+      packaging_location: google_form
+      provenance:
+        competition_id: graphic_design_competition
+        page: 5
+        rule_number: "4"
+        original_text: "4. One full-screen screenshot per team to be submitted every day via Google Form, opened for 45 minutes per day, so that it can be matched with the screenshot's timestamp to avoid plagiarism."
+        structured_interpretation: "Daily timestamped full-screen screenshot submitted via Google Form during the daily 45-minute window."
+        interpretation_type: explicit
+
+naming_conventions:
+  configured: false
+  status: unspecified
+  exact_patterns: []
+  regex_patterns: []
+  required_components: []
+  case_sensitive: null
+  file_specific_rules: []
+  notes: "Rule 6 notes 'The main folder should be submitted. Instructions for submission will be given later.' Naming conventions are unset until supplied."
+  provenance:
+    competition_id: graphic_design_competition
+    page: 5
+    rule_number: "6"
+    original_text: "6. The main folder should be submitted. Instructions for submission will be given later."
+    structured_interpretation: "Submission packaging/naming instructions are deferred by organizers and remain unspecified."
+    interpretation_type: explicit
+
+external_assets:
+  status: unspecified
+  summary: >-
+    The Graphic Design Competition section (pages 5–6) does not explicitly state an external
+    assets policy beyond prohibiting plagiarism (Rule 2) and AI/generative fill (Rule 8).
+    External asset usage therefore remains unspecified rather than assumed allowed.
+  allowed_assets: []
+  prohibited_assets:
+    - "Plagiarized material (Rule 2)"
+    - "AI-generated assets / Generative fill (Rule 8)"
+  conditional_assets: []
+  declaration_required: null
+  declaration_notes: "External asset policy and declaration requirements are not mentioned on pages 5–6."
+  internet_inspiration_status: unspecified
+  ambiguity_flag: false
+  related_rule_ids:
+    - graphic_design_competition.external_assets_unspecified
+    - graphic_design_competition.plagiarism_dq
+
+ai_policy:
+  status: prohibited
+  generative_fill_prohibited: true
+  summary: "Use of Generative fill, or AI of any kind, is strictly prohibited."
+  related_rule_ids:
+    - graphic_design_competition.ai_prohibition
+
+screenshot_requirements:
+  required: true
+  cadence: "One full-screen screenshot per team every day via Google Form, plus at least 3 work-stage screenshots in the ZIP raw-files subfolder"
+  minimum_count: 3
+  per_laptop_minimum: null
+  per_project_minimum: null
+  submission_channel: "Google Form (daily, open 45 minutes/day) + ZIP raw-files subfolder (>=3 stages)"
+  capture_window_minutes: null
+  submission_window_minutes: null
+  delay_window_minutes: null
+  delay_penalty_points: null
+  daily_form_open_minutes: 45
+  full_screen_required: true
+  timestamp_visible_required: true
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Rule 5 missing screenshot penalty brackets overlap at exactly 5 missed screenshots
+    ('1 to 5 missed = 5 Score Points' vs '5 to 10 misses = 10 Score Points').
+  related_rule_ids:
+    - graphic_design_competition.daily_screenshots
+    - graphic_design_competition.missing_screenshot_penalties
+
+penalties:
+  - penalty_id: graphic_design_competition.penalty_missing_screenshots
+    name: Missing Screenshots Penalty
+    category: missing_screenshots
+    unit: screenshots
+    status: ambiguous
+    progressive_continuation: true
+    continuation_formula_note: "Rulebook prints '1 to 5 missed = 5 Score Points', '5 to 10 misses = 10 Score Points', 'and so on' — boundary value 5 appears in both brackets."
+    ambiguity_flag: true
+    ambiguity_notes: "Boundary overlap at exactly 5 missed screenshots between Tier a ('1 to 5 missed') and Tier b ('5 to 10 misses')."
+    tiers:
+      - label: "1 to 5 missed"
+        min_value: 1
+        max_value: 5
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+        notes: "Overlaps with Tier b at value 5."
+      - label: "5 to 10 misses"
+        min_value: 5
+        max_value: 10
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+        notes: "Overlaps with Tier a at value 5."
+      - label: "and so on"
+        min_value: 11
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+        notes: "Rulebook prints 'c. and so on.' without defining subsequent exact boundary inclusivity."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "5"
+      original_text: "5. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Deducts 5 points for 1–5 missed screenshots and 10 points for 5–10 missed screenshots, continuing progressively; value 5 is ambiguous due to overlapping bounds."
+      interpretation_type: ambiguous
+
+  - penalty_id: graphic_design_competition.penalty_late_submission
+    name: Late Final Submission Penalty
+    category: late_submission
+    unit: minutes
+    status: conditional
+    progressive_continuation: false
+    tiers:
+      - label: ">0 to 10 mins after deadline"
+        min_value: 0
+        max_value: 10
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: ">10 to 20 mins after deadline"
+        min_value: 10
+        max_value: 20
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: ">20 to 30 mins after deadline"
+        min_value: 20
+        max_value: 30
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 15
+        action: point_deduction
+      - label: ">30 mins"
+        min_value: 30
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+        notes: "Submission will not be accepted."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: "9"
+      original_text: "9. Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Late submission deducts 5/10/15 Score Points across 10-minute increments up to 30 minutes; rejected beyond 30 minutes."
+      interpretation_type: explicit
+
+  - penalty_id: graphic_design_competition.penalty_plagiarism_dq
+    name: Plagiarism Disqualification Risk
+    category: disqualification_trigger
+    unit: occurrence
+    status: prohibited
+    progressive_continuation: false
+    tiers:
+      - label: "Any sign of plagiarism"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: disqualification
+        notes: "Rulebook states 'may lead to disqualification'."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "2"
+      original_text: "2. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Detected plagiarism may result in disqualification."
+      interpretation_type: explicit
+
+judging_criteria:
+  - name: Creativity and Concept
+    weight_percent: 35
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: Judging Criteria Table
+      original_text: "Creativity and Concept | 35%"
+      structured_interpretation: "Creativity and Concept accounts for 35% of total score."
+      interpretation_type: explicit
+  - name: Finishing
+    weight_percent: 20
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: Judging Criteria Table
+      original_text: "Finishing | 20%"
+      structured_interpretation: "Finishing accounts for 20% of total score."
+      interpretation_type: explicit
+  - name: Aesthetics
+    weight_percent: 30
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: Judging Criteria Table
+      original_text: "Aesthetics | 30%"
+      structured_interpretation: "Aesthetics accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Utility and Incorporation of Theme
+    weight_percent: 15
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: Judging Criteria Table
+      original_text: "Utility and Incorporation of Theme | 15%"
+      structured_interpretation: "Utility and Incorporation of Theme accounts for 15% of total score."
+      interpretation_type: explicit
+
+rules:
+  - rule_id: graphic_design_competition.source_and_jpeg_formats
+    title: Original Software File, JPEG, and Three Work Stages Required
+    category: file_format
+    status: conditional
+    summary: "Participants must submit their original software file (.psd, .ai, or software used), a corresponding .jpeg, and at least three stages of work."
+    conditions:
+      - "Submit original file in .psd, .ai, or native format of the software used."
+      - "Submit corresponding .jpeg file."
+      - "Submit at least 3 stages of work."
+    parameters:
+      explicit_extensions: [".psd", ".ai", ".jpeg"]
+      software_dependent_source_allowed: true
+      min_work_stages: 3
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "1"
+      original_text: "1. Participants need to send their work in .psd, .ai, or any software that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+      structured_interpretation: "Requires original editable file (.psd, .ai, or native software file), corresponding .jpeg export, and >=3 stages of work."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.plagiarism_dq
+    title: Plagiarism Prohibited (Disqualification)
+    category: plagiarism_and_integrity
+    status: prohibited
+    summary: "Any sign of plagiarism may lead to disqualification."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "2"
+      original_text: "2. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Plagiarism is prohibited and may lead to disqualification."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.zip_folder_structure
+    title: ZIP Folder Structure with Separate Raw-Files Subfolder
+    category: submission_requirements
+    status: conditional
+    summary: "Submission must be a ZIP folder containing final draft and description, plus a separate subfolder with raw files and at least 3 stage screenshots."
+    conditions:
+      - "Packaged as a .zip folder."
+      - "Contains final draft and description."
+      - "Contains separate subfolder with raw files and at least 3 stage screenshots."
+    parameters:
+      archive_format: ".zip"
+      min_stage_screenshots: 3
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "3"
+      original_text: "3. The submission should be in the form of a ZIP folder containing the final draft and description, and a separate subfolder containing raw files with at least 3 stages of their work (screenshots)."
+      structured_interpretation: "Mandates .zip packaging with root final draft + description and a separate raw-files subfolder containing >=3 progress screenshots."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.daily_screenshots
+    title: Daily Full-Screen Screenshot via Google Form (45-Minute Window)
+    category: screenshot_requirements
+    status: conditional
+    summary: "One full-screen screenshot per team must be submitted daily via Google Form, open for 45 minutes per day."
+    conditions:
+      - "Submit 1 full-screen timestamped screenshot per day."
+      - "Submit via Google Form within its 45-minute daily open window."
+    parameters:
+      daily_form_open_minutes: 45
+      full_screen: true
+      channel: "Google Form"
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "4"
+      original_text: "4. One full-screen screenshot per team to be submitted every day via Google Form, opened for 45 minutes per day, so that it can be matched with the screenshot's timestamp to avoid plagiarism."
+      structured_interpretation: "Requires one full-screen timestamped screenshot per day via Google Form during the daily 45-minute window."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.missing_screenshot_penalties
+    title: Missing Screenshot Penalty Schedule (Overlapping Boundary at 5)
+    category: penalties
+    status: ambiguous
+    summary: "1–5 missed screenshots deduct 5 Score Points, 5–10 missed deduct 10 Score Points, and so on."
+    parameters:
+      tier_1_range: "1-5"
+      tier_1_points: 5
+      tier_2_range: "5-10"
+      tier_2_points: 10
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 5 lists 'a. 1 to 5 missed = 5 Score Points deducted' and 'b. 5 to 10 misses = 10 Score
+      Points deducted', causing an overlap at exactly 5 missed screenshots.
+    requires_manual_review: true
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "5"
+      original_text: "5. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing screenshots incur progressive 5-point deductions per ~5-screenshot bracket, with an unresolved overlap at 5 missed screenshots."
+      interpretation_type: ambiguous
+
+  - rule_id: graphic_design_competition.submission_instructions_deferred
+    title: Main Folder Submission Instructions Deferred
+    category: file_naming
+    status: unspecified
+    summary: "The main folder should be submitted; specific submission and naming instructions will be given later."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "6"
+      original_text: "6. The main folder should be submitted. Instructions for submission will be given later."
+      structured_interpretation: "Exact folder naming and upload portal instructions are not yet specified."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.no_typography
+    title: Typography Prohibited
+    category: content_restriction
+    status: prohibited
+    summary: "No typography is allowed."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "7"
+      original_text: "7. No typography is allowed."
+      structured_interpretation: "Typography / text elements are strictly prohibited in the graphic design artwork."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.ai_prohibition
+    title: Generative Fill and AI Strictly Prohibited
+    category: ai_policy
+    status: prohibited
+    summary: "Use of Generative fill, or AI of any kind, is strictly prohibited."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "8"
+      original_text: "8. Use of Generative fill, or AI of any kind, is strictly prohibited."
+      structured_interpretation: "All AI tools and generative fill features are strictly prohibited."
+      interpretation_type: explicit
+
+  - rule_id: graphic_design_competition.external_assets_unspecified
+    title: External Asset Policy Unspecified
+    category: external_assets
+    status: unspecified
+    summary: "Pages 5–6 do not explicitly specify whether external stock assets, fonts/brushes, or textures are permitted."
+    provenance:
+      competition_id: graphic_design_competition
+      page: 5
+      rule_number: "Rules 1–8"
+      original_text: "2. Any sign of plagiarism may lead to disqualification. | 8. Use of Generative fill, or AI of any kind, is strictly prohibited."
+      structured_interpretation: "Because the rulebook omits an explicit external asset clause for Graphic Design Competition, external assets are recorded as unspecified (not assumed permitted)."
+      interpretation_type: inferred
+
+  - rule_id: graphic_design_competition.late_submission_penalties
+    title: Late Submission Penalty Schedule
+    category: penalties
+    status: conditional
+    summary: "Late submissions deduct 5 points (>0-10m), 10 points (>10-20m), 15 points (>20-30m), and are rejected beyond 30 minutes."
+    conditions:
+      - "Submissions >30 minutes after deadline are not accepted."
+    parameters:
+      max_accepted_delay_minutes: 30
+    provenance:
+      competition_id: graphic_design_competition
+      page: 6
+      rule_number: "9"
+      original_text: "9. Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Tiered late penalties up to 30 minutes; rejected beyond 30 minutes."
+      interpretation_type: explicit
+
+ambiguities:
+  - ambiguity_id: graphic_design_competition.amb_missing_screenshot_boundary_5
+    competition_id: graphic_design_competition
+    competition_name: Graphic Design Competition
+    title: Overlapping Penalty Bracket at 5 Missed Screenshots
+    description: >-
+      Rule 5 states 'a. 1 to 5 missed = 5 Score Points deducted' and 'b. 5 to 10 misses = 10 Score
+      Points deducted'. Exactly 5 missed screenshots falls into both tiers.
+    status: ambiguous
+    affected_rule_ids:
+      - graphic_design_competition.missing_screenshot_penalties
+    pages: [5]
+    original_excerpts:
+      - "5. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+    recommended_manual_review_action: >-
+      Clarify with organizers whether 5 missed screenshots deducts 5 points (1–5, 6–10) or
+      10 points (1–4, 5–10) before automatic penalty scoring.
+
+  - ambiguity_id: graphic_design_competition.amb_external_asset_policy_omitted
+    competition_id: graphic_design_competition
+    competition_name: Graphic Design Competition
+    title: External Asset Policy Not Explicitly Stated
+    description: >-
+      Unlike the other four events, pages 5–6 contain no explicit clause stating whether external
+      stock assets, brushes, or textures are permitted or prohibited (only plagiarism and AI bans).
+    status: requires_manual_review
+    affected_rule_ids:
+      - graphic_design_competition.external_assets_unspecified
+      - graphic_design_competition.plagiarism_dq
+    pages: [5]
+    original_excerpts:
+      - "2. Any sign of plagiarism may lead to disqualification."
+      - "8. Use of Generative fill, or AI of any kind, is strictly prohibited."
+    recommended_manual_review_action: >-
+      Confirm external asset / stock image rules with organizers before Stage 2 reverse-image
+      flagging is applied to Graphic Design submissions.

@@ -1,0 +1,794 @@
+competition_id: photoshop_battle
+display_name: Photoshop Battle
+short_code: PSB
+category: 2D Digital Manipulation
+cup_points: 30
+description: >-
+  A live photo editing competition. Each team will be given a set of stock images,
+  and they have to edit it in 6 hours. Participants are allowed to use all Photoshop
+  tools. This is a Group Event
+event_type: Live Group Event
+event_mode: live_group
+
+source:
+  document_title: Inter IIT Cultural Meet 9.0 — Digital Arts Cup Official Rulebook
+  source_path: backend/rules/source/iicm_9.0_design_rulebook.pdf
+  event_dates: 25th to 29th December, 2026
+  venue: IIT Mandi
+  pages: [1, 2]
+
+team_constraints:
+  teams_per_iit_min: 1
+  teams_per_iit_max: 1
+  teams_per_iit_display: "1 team per IIT"
+  participants_per_team_min: 3
+  participants_per_team_max: 3
+  participants_display: "3 participants per team"
+  provenance:
+    competition_id: photoshop_battle
+    page: 1
+    rule_number: Header
+    original_text: "Number of teams per IIT: 1 | Number of Participants in a team: 3"
+    structured_interpretation: "Each IIT may field 1 team consisting of 3 participants."
+    interpretation_type: explicit
+
+timing:
+  duration_display: "6 hours"
+  duration_hours: 6.0
+  theme_disclosure: "Stock images will be disclosed at the start of the event."
+  submission_deadline: null
+  submission_deadline_status: unspecified
+  submission_channel: "Google Form (screenshots); final submission channel not explicitly specified in rulebook"
+  notes: "Exact clock deadline is not printed in the rulebook; event runs live for 6 hours."
+  provenance:
+    competition_id: photoshop_battle
+    page: 1
+    rule_number: Header / Rule 1
+    original_text: "Duration: 6 hours | 1. Stock images will be disclosed at the start of the event."
+    structured_interpretation: "Live 6-hour competition beginning with disclosure of stock images; exact calendar timestamp is unspecified."
+    interpretation_type: explicit
+
+file_formats:
+  explicitly_permitted_extensions:
+    - ".psd"
+    - ".pdf"
+  explicitly_prohibited_extensions: []
+  prohibited_content_types:
+    - "Typography"
+    - "AI-generated content / Generative Fill"
+    - "External images, textures, overlays, or external brushes"
+  software_dependent_source_allowed: false
+  unspecified_extensions_policy: unspecified
+  archive_required: false
+  archive_format: null
+  notes: >-
+    The rulebook explicitly requires .psd (original file) and .pdf (separate write-up).
+    The file extension for the final created image and for the 12 screenshots is NOT
+    specified in the rulebook and remains unspecified rather than assumed permitted.
+  deliverables:
+    - deliverable_id: final_image
+      name: Final Created Image
+      required: true
+      status: unspecified
+      description: "Final edited image deliverable produced during the 6-hour live session."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Rulebook states 'Final created image' without specifying a file extension."
+      packaging_location: unspecified
+      provenance:
+        competition_id: photoshop_battle
+        page: 1
+        rule_number: "2"
+        original_text: "Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format), and screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop)."
+        structured_interpretation: "A final created image must be submitted; its file extension is not specified in the rulebook."
+        interpretation_type: explicit
+
+    - deliverable_id: original_psd
+      name: Original PSD File
+      required: true
+      status: allowed
+      description: "Original layered Adobe Photoshop source file (.psd)."
+      permitted_extensions: [".psd"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires PSD format from Adobe Photoshop 2022 or prior."
+      packaging_location: unspecified
+      provenance:
+        competition_id: photoshop_battle
+        page: 1
+        rule_number: "2"
+        original_text: "Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format), and screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop)."
+        structured_interpretation: "Original source file must be submitted in .psd format."
+        interpretation_type: explicit
+
+    - deliverable_id: write_up_pdf
+      name: Separate Write-up (PDF)
+      required: true
+      status: allowed
+      description: "Separate write-up document in PDF format (maximum 100 words including title)."
+      permitted_extensions: [".pdf"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires PDF format; max 100 words including title."
+      packaging_location: unspecified
+      provenance:
+        competition_id: photoshop_battle
+        page: 1
+        rule_number: "2 & 4"
+        original_text: "separate write-up file (in PDF format) | Word Limit for the write-up is 100 words. Title (if any) will be counted in the words."
+        structured_interpretation: "Write-up must be submitted as a separate .pdf file with at most 100 words including title."
+        interpretation_type: explicit
+
+    - deliverable_id: progress_screenshots
+      name: 30-Minute Interval Screenshots (12)
+      required: true
+      status: unspecified
+      description: "12 full-screen screenshots showing screen and timestamp, taken every 30 minutes from at least one laptop and submitted via Google Form."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image file extension is not specified in the rulebook."
+      packaging_location: google_form
+      provenance:
+        competition_id: photoshop_battle
+        page: 1
+        rule_number: "2 & 11"
+        original_text: "screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop). | One full-screen screenshot per team to be submitted via Google Form every 30 minutes so that it can be matched with the screenshot's time stamp to avoid plagiarism."
+        structured_interpretation: "12 full-screen timestamped screenshots (1 every 30 minutes) from at least one laptop must be submitted via Google Form; image format is unspecified."
+        interpretation_type: explicit
+
+naming_conventions:
+  configured: false
+  status: unspecified
+  exact_patterns: []
+  regex_patterns: []
+  required_components: []
+  case_sensitive: null
+  file_specific_rules: []
+  notes: "Official file naming conventions have not yet been supplied for Photoshop Battle; left unset by design."
+
+external_assets:
+  status: prohibited
+  summary: >-
+    Any image apart from the provided stock images is considered an external asset.
+    External textures, overlays, external images, and external brushes are prohibited
+    and lead to disqualification. Built-in Photoshop brushes and internet inspiration are allowed.
+  allowed_assets:
+    - "Supplied stock images (max 15 provided; at least 6 mandatory)"
+    - "Built-in Photoshop brushes"
+  prohibited_assets:
+    - "External images (anything outside provided stock images)"
+    - "External textures"
+    - "External overlays"
+    - "External brushes"
+  conditional_assets: []
+  declaration_required: false
+  declaration_notes: "No external asset declaration mechanism is specified because external assets are disqualified."
+  internet_inspiration_status: allowed
+  ambiguity_flag: false
+  related_rule_ids:
+    - photoshop_battle.stock_image_usage
+    - photoshop_battle.external_asset_definition
+    - photoshop_battle.external_assets_prohibition
+    - photoshop_battle.builtin_brushes
+    - photoshop_battle.internet_inspiration
+
+ai_policy:
+  status: prohibited
+  generative_fill_prohibited: true
+  summary: "Use of Generative fill, or AI of any kind, is strictly prohibited. Only Adobe Photoshop versions 2022 or prior are allowed."
+  related_rule_ids:
+    - photoshop_battle.ai_prohibition
+    - photoshop_battle.photoshop_version
+
+screenshot_requirements:
+  required: true
+  cadence: "Every 30 minutes during the 6-hour event"
+  minimum_count: 12
+  per_laptop_minimum: null
+  per_project_minimum: null
+  submission_channel: "Google Form (released with problem statement)"
+  capture_window_minutes: 1.0
+  submission_window_minutes: 2.0
+  delay_window_minutes: 2.0
+  delay_penalty_points: 2.5
+  daily_form_open_minutes: null
+  full_screen_required: true
+  timestamp_visible_required: true
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Rules 14 and 15 do not explicitly state whether the 'delay of 2 minute window' (2.5-point deduction)
+    runs immediately after the 2-minute valid submission window (minutes 2–4 after each 30-min mark)
+    or overlaps with the 1-to-2 minute interval.
+  related_rule_ids:
+    - photoshop_battle.screenshot_cadence
+    - photoshop_battle.screenshot_validity_window
+    - photoshop_battle.screenshot_delay_penalty
+    - photoshop_battle.missing_screenshot_penalties
+
+penalties:
+  - penalty_id: photoshop_battle.penalty_writeup_word_limit
+    name: Write-up Word Limit Excess Penalty
+    category: word_limit
+    unit: extra_words
+    status: conditional
+    progressive_continuation: true
+    continuation_formula_note: "1 Score Point per bracket of 5 extra words above 100 words (1-5 = 1 pt, 6-10 = 2 pts, and so on)."
+    tiers:
+      - label: "1-5 extra words (>100 words)"
+        min_value: 1
+        max_value: 5
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 1
+        action: point_deduction
+      - label: "6-10 extra words"
+        min_value: 6
+        max_value: 10
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 2
+        action: point_deduction
+      - label: "and so on (+1 Score Point per additional 5 words)"
+        min_value: 11
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+        notes: "Rulebook states 'and so on'; inferred linear continuation of +1 point per 5 extra words."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "4"
+      original_text: "Word Limit for the write-up is 100 words. Title (if any) will be counted in the words. Exceeding it shall lead to a penalty of 1 Score Point for 1-5 extra words, 2 Score Points for 6-10, and so on."
+      structured_interpretation: "Exceeding 100 words (including title) deducts 1 Score Point for 1-5 extra words, 2 Score Points for 6-10 extra words, continuing in 5-word increments."
+      interpretation_type: explicit
+
+  - penalty_id: photoshop_battle.penalty_screenshot_delay
+    name: Screenshot Submission Delay Penalty
+    category: screenshot_delay
+    unit: minutes
+    status: ambiguous
+    progressive_continuation: false
+    ambiguity_flag: true
+    ambiguity_notes: "Exact start boundary of the 2-minute delay window relative to Rule 14's 2-minute valid submission window is phrased ambiguously."
+    tiers:
+      - label: "Delay within 2-minute delay window"
+        min_value: 0
+        max_value: 2
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 2.5
+        action: point_deduction
+        notes: "After the delay window expires, screenshot is counted as missing."
+      - label: "Beyond delay window"
+        min_value: 2
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+        notes: "Treated as a missing screenshot and aggregated into Rule 16 penalties."
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "15"
+      original_text: "15.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+      structured_interpretation: "Submitting within the 2-minute delay window deducts 2.5 points; beyond that window the screenshot is counted as missing."
+      interpretation_type: ambiguous
+
+  - penalty_id: photoshop_battle.penalty_missing_screenshots
+    name: Missing Screenshots Penalty
+    category: missing_screenshots
+    unit: screenshots
+    status: conditional
+    progressive_continuation: true
+    continuation_formula_note: "5 Score Points deducted per bracket of 3 missed screenshots (1-3 = 5 pts, 4-6 = 10 pts, and so on)."
+    tiers:
+      - label: "1 to 3 missed"
+        min_value: 1
+        max_value: 3
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: "4 to 6 misses"
+        min_value: 4
+        max_value: 6
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: "and so on (+5 Score Points per 3 missed screenshots)"
+        min_value: 7
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+        notes: "Rulebook states 'c. and so on.'; inferred 7-9 = 15 pts, 10-12 = 20 pts."
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "16"
+      original_text: "16.Penalties for missing screenshots: a. 1 to 3 missed = 5 Score Points deducted b. 4 to 6 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing screenshots incur 5 Score Points for 1-3 missed, 10 Score Points for 4-6 missed, continuing in +5-point / 3-screenshot brackets."
+      interpretation_type: explicit
+
+  - penalty_id: photoshop_battle.penalty_late_submission
+    name: Late Final Submission Penalty
+    category: late_submission
+    unit: minutes
+    status: conditional
+    progressive_continuation: false
+    tiers:
+      - label: ">0 to 10 mins after deadline"
+        min_value: 0
+        max_value: 10
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: ">10 to 20 mins after deadline"
+        min_value: 10
+        max_value: 20
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: ">20 to 30 mins after deadline"
+        min_value: 20
+        max_value: 30
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 15
+        action: point_deduction
+      - label: ">30 mins"
+        min_value: 30
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+        notes: "Submission will not be accepted."
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "17"
+      original_text: "17.Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Late submission deducts 5/10/15 Score Points for >0-10, >10-20, and >20-30 minutes late respectively; submissions >30 minutes late are rejected."
+      interpretation_type: explicit
+
+  - penalty_id: photoshop_battle.penalty_external_assets_dq
+    name: External Assets Disqualification
+    category: disqualification_trigger
+    unit: occurrence
+    status: prohibited
+    progressive_continuation: false
+    tiers:
+      - label: "Any external texture, overlay, or external image"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: disqualification
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "12"
+      original_text: "12.Use of any external assets in the form of textures, overlays, or external images will lead to disqualification. In-built brushes are not counted as external assets(external brushes are not allowed."
+      structured_interpretation: "Using any external texture, overlay, or external image triggers disqualification."
+      interpretation_type: explicit
+
+judging_criteria:
+  - name: Technical Skill
+    weight_percent: 30
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: Judging Criteria Table
+      original_text: "Technical Skill | 30%"
+      structured_interpretation: "Technical Skill accounts for 30% of the total judging score."
+      interpretation_type: explicit
+  - name: Creativity
+    weight_percent: 30
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: Judging Criteria Table
+      original_text: "Creativity | 30%"
+      structured_interpretation: "Creativity accounts for 30% of the total judging score."
+      interpretation_type: explicit
+  - name: Concept and Uniqueness
+    weight_percent: 30
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: Judging Criteria Table
+      original_text: "Concept and Uniqueness | 30%"
+      structured_interpretation: "Concept and Uniqueness accounts for 30% of the total judging score."
+      interpretation_type: explicit
+  - name: Write-up
+    weight_percent: 10
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: Judging Criteria Table
+      original_text: "Write-up | 10%"
+      structured_interpretation: "Write-up accounts for 10% of the total judging score."
+      interpretation_type: explicit
+
+rules:
+  - rule_id: photoshop_battle.stock_image_disclosure
+    title: Stock Images Disclosed at Start
+    category: event_details
+    status: conditional
+    summary: "Stock images are disclosed at the start of the event."
+    conditions:
+      - "Only stock images disclosed at event start may be used as image assets."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "1"
+      original_text: "1. Stock images will be disclosed at the start of the event."
+      structured_interpretation: "Official stock image pack is released when the competition begins."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.submission_deliverables
+    title: Required Submission Package Contents
+    category: submission_requirements
+    status: conditional
+    summary: "Submissions must include the final created image, original PSD file, separate PDF write-up, and 12 interval screenshots."
+    conditions:
+      - "Must include final created image (extension unspecified)"
+      - "Must include original .psd file"
+      - "Must include separate write-up in .pdf format"
+      - "Must include 12 screenshots showing screen and time every 30 mins from at least one laptop"
+    parameters:
+      required_psd: true
+      required_writeup_pdf: true
+      required_screenshots: 12
+      screenshot_interval_minutes: 30
+      min_laptops_for_screenshots: 1
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "2"
+      original_text: "2. Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format), and screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop)."
+      structured_interpretation: "Four deliverables are mandatory: final image, original .psd, separate .pdf write-up, and 12 timestamped 30-minute screenshots from at least one laptop."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.final_image_format_unspecified
+    title: Final Created Image Format Unspecified
+    category: file_format
+    status: unspecified
+    summary: "The rulebook requires a final created image but does not specify a permitted file extension."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "2"
+      original_text: "Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format)..."
+      structured_interpretation: "Because no extension is specified for the final created image, non-PSD/PDF image extensions cannot be marked explicitly permitted by the rulebook alone."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.no_typography
+    title: Typography Prohibited
+    category: content_restriction
+    status: prohibited
+    summary: "No typography is allowed in the artwork."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "3"
+      original_text: "3. No typography is allowed."
+      structured_interpretation: "Text and typographic elements are strictly prohibited in the submitted artwork."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.writeup_word_limit
+    title: Write-up 100-Word Limit
+    category: content_restriction
+    status: conditional
+    summary: "Write-up is limited to 100 words including any title; excess words incur progressive score deductions."
+    conditions:
+      - "Total word count (including title, if any) must not exceed 100 words to avoid penalties."
+    parameters:
+      max_words: 100
+      title_counted: true
+      penalty_points_per_5_extra_words: 1
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "4"
+      original_text: "4. Word Limit for the write-up is 100 words. Title (if any) will be counted in the words. Exceeding it shall lead to a penalty of 1 Score Point for 1-5 extra words, 2 Score Points for 6-10, and so on."
+      structured_interpretation: "Write-up must be at most 100 words counting the title; 1 point is deducted per 5 extra words."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.prohibited_tablets
+    title: iPads and Android Tablets Prohibited
+    category: software_hardware
+    status: prohibited
+    summary: "iPads and Android tablets are not allowed."
+    parameters:
+      prohibited_devices: ["iPad", "Android Tablet"]
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "5"
+      original_text: "5. iPads and Android Tablets are not allowed."
+      structured_interpretation: "Participants may not use iPads or Android tablets."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.allowed_tablets
+    title: Graphic, Screen, and Pen Tablets Allowed
+    category: software_hardware
+    status: allowed
+    summary: "Graphic tablets, screen tablets, and pen tablets are allowed."
+    parameters:
+      allowed_devices: ["Graphic Tablet", "Screen Tablet", "Pen Tablet"]
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "6"
+      original_text: "6. Graphic Tablets, Screen Tablets, and Pen Tablets are allowed."
+      structured_interpretation: "Dedicated graphic, screen, and pen input tablets are permitted."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.ai_prohibition
+    title: Generative Fill and AI Strictly Prohibited
+    category: ai_policy
+    status: prohibited
+    summary: "Use of Generative fill, or AI of any kind, is strictly prohibited."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "7"
+      original_text: "7. Use of Generative fill, or AI of any kind, is strictly prohibited."
+      structured_interpretation: "All AI tools and generative fill features are strictly prohibited."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.photoshop_version
+    title: Adobe Photoshop Version 2022 or Prior Only
+    category: software_hardware
+    status: conditional
+    summary: "Only Adobe Photoshop versions 2022 or prior are allowed."
+    conditions:
+      - "Adobe Photoshop version must be 2022 or earlier."
+    parameters:
+      max_photoshop_year_version: 2022
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "8"
+      original_text: "8. Adobe Photoshop versions 2022 or prior are only allowed."
+      structured_interpretation: "Submissions must be created using Adobe Photoshop 2022 or an earlier version."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.stock_image_usage
+    title: Minimum 6 of Up to 15 Stock Images Mandatory
+    category: external_assets
+    status: conditional
+    summary: "A maximum of 15 stock images will be provided, and at least 6 must be used."
+    conditions:
+      - "At least 6 of the supplied stock images (up to 15 provided) must be incorporated."
+    parameters:
+      max_provided_stock_images: 15
+      min_mandatory_stock_images: 6
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "9"
+      original_text: "9. A maximum of 15 stock images will be provided, out of which any 6 are mandatory to be used."
+      structured_interpretation: "Teams receive up to 15 stock images and must use at least 6 of them."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.external_asset_definition
+    title: Non-Stock Images Classified as External Assets
+    category: external_assets
+    status: prohibited
+    summary: "Images apart from the provided stock images are considered external assets."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "10"
+      original_text: "10. Images apart from the given stock will be considered as external assets."
+      structured_interpretation: "Any image not included in the official stock pack counts as a prohibited external asset."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.screenshot_cadence
+    title: 30-Minute Full-Screen Screenshot via Google Form
+    category: screenshot_requirements
+    status: conditional
+    summary: "One full-screen screenshot per team must be submitted via Google Form every 30 minutes for timestamp verification."
+    conditions:
+      - "One full-screen screenshot per team every 30 minutes."
+      - "Submitted via the official Google Form released with the problem statement."
+      - "Screen timestamp must be visible to match against form submission time."
+    parameters:
+      interval_minutes: 30
+      full_screen: true
+      channel: "Google Form"
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "11"
+      original_text: "11. One full-screen screenshot per team to be submitted via Google Form every 30 minutes so that it can be matched with the screenshot's time stamp to avoid plagiarism. The Google Form will be released with the problem statement."
+      structured_interpretation: "Teams must submit one full-screen timestamped screenshot via Google Form every 30 minutes."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.external_assets_prohibition
+    title: External Textures, Overlays, Images, and Brushes Prohibited
+    category: external_assets
+    status: prohibited
+    summary: "External textures, overlays, external images lead to disqualification; external brushes are not allowed."
+    parameters:
+      disqualification: true
+      prohibited_types: ["textures", "overlays", "external_images", "external_brushes"]
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "12"
+      original_text: "12.Use of any external assets in the form of textures, overlays, or external images will lead to disqualification. In-built brushes are not counted as external assets(external brushes are not allowed."
+      structured_interpretation: "Using external textures, overlays, or images causes disqualification; external brushes are prohibited."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.builtin_brushes
+    title: Built-in Photoshop Brushes Allowed
+    category: external_assets
+    status: allowed
+    summary: "In-built brushes are not counted as external assets and are allowed."
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "12"
+      original_text: "In-built brushes are not counted as external assets(external brushes are not allowed."
+      structured_interpretation: "Default built-in Photoshop brushes are explicitly permitted."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.internet_inspiration
+    title: Internet Inspiration Allowed
+    category: plagiarism_and_integrity
+    status: allowed
+    summary: "Taking inspiration from the internet is allowed."
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "13"
+      original_text: "13.Taking inspiration from the internet is allowed."
+      structured_interpretation: "Browsing the internet for creative inspiration is permitted (without using external assets)."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.screenshot_validity_window
+    title: Screenshot Capture (1 Min) and Submission (2 Min) Windows
+    category: screenshot_requirements
+    status: conditional
+    summary: "A screenshot is valid if taken within 1 minute after every 30-minute mark and submitted within 2 minutes."
+    conditions:
+      - "Capture within 1 minute after each 30-minute interval."
+      - "Submit within 2 minutes after each 30-minute interval."
+    parameters:
+      capture_window_minutes: 1
+      submission_window_minutes: 2
+      interval_minutes: 30
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "14"
+      original_text: "14.A Screenshot is considered valid if it taken under 1 min after every 30 minutes and a valid submission is one which is done under 2 minutes after every 30 minutes."
+      structured_interpretation: "Valid screenshots must be captured within 1 minute and submitted within 2 minutes after each 30-minute interval."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.screenshot_delay_penalty
+    title: Screenshot 2-Minute Delay Window Penalty
+    category: screenshot_requirements
+    status: ambiguous
+    summary: "A delay within a 2-minute window incurs a 2.5-point deduction, after which the screenshot is considered missing."
+    parameters:
+      delay_window_minutes: 2
+      deduction_points: 2.5
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 14 defines valid submission as under 2 minutes after every 30 minutes, while Rule 15
+      refers to 'A delay of 2 minute window' attracting 2.5 points before being marked missing.
+      It is ambiguous whether the delay window is minutes 2–4 after each 30-minute mark or another offset.
+    conflicting_rule_ids:
+      - photoshop_battle.screenshot_validity_window
+    requires_manual_review: true
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "15"
+      original_text: "15.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+      structured_interpretation: "Late screenshot within the 2-minute delay window incurs 2.5 points deduction; beyond it, screenshot is treated as missing. Exact window boundary requires organizer clarification."
+      interpretation_type: ambiguous
+
+  - rule_id: photoshop_battle.missing_screenshot_penalties
+    title: Missing Screenshot Penalty Schedule
+    category: penalties
+    status: conditional
+    summary: "1–3 missed screenshots deduct 5 Score Points, 4–6 missed deduct 10 Score Points, and so on."
+    conditions:
+      - "Applies per bracket of 3 missing screenshots."
+    parameters:
+      bracket_size: 3
+      points_per_bracket: 5
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "16"
+      original_text: "16.Penalties for missing screenshots: a. 1 to 3 missed = 5 Score Points deducted b. 4 to 6 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing 1-3 screenshots deducts 5 points, 4-6 deducts 10 points, continuing at +5 points per 3 missed."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.late_submission_penalties
+    title: Late Submission Penalty Schedule
+    category: penalties
+    status: conditional
+    summary: "Late submissions deduct 5 points (>0-10m), 10 points (>10-20m), 15 points (>20-30m), and are rejected beyond 30 minutes."
+    conditions:
+      - "Submissions >30 minutes after deadline are not accepted."
+    parameters:
+      max_accepted_delay_minutes: 30
+    provenance:
+      competition_id: photoshop_battle
+      page: 2
+      rule_number: "17"
+      original_text: "17.Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Tiered late penalties up to 30 minutes; hard cutoff after 30 minutes."
+      interpretation_type: explicit
+
+  - rule_id: photoshop_battle.naming_convention_unset
+    title: File Naming Convention Unspecified
+    category: file_naming
+    status: unspecified
+    summary: "No filename convention is supplied in the rulebook for Photoshop Battle."
+    provenance:
+      competition_id: photoshop_battle
+      page: 1
+      rule_number: "2"
+      original_text: "Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format), and screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop)."
+      structured_interpretation: "Filename conventions are not specified in the rulebook and await separate organizer instructions."
+      interpretation_type: explicit
+
+ambiguities:
+  - ambiguity_id: photoshop_battle.amb_screenshot_delay_window
+    competition_id: photoshop_battle
+    competition_name: Photoshop Battle
+    title: Ambiguous Screenshot Delay Window Boundary
+    description: >-
+      Rule 14 states a screenshot is valid if taken under 1 minute and submitted under 2 minutes
+      after every 30 minutes. Rule 15 states 'A delay of 2 minute window will attract a deduction
+      of 2.5 points after that window the screenshot will be considered missing.' The rulebook
+      does not specify whether the 2-minute delay window spans minutes 2–4 after the 30-minute mark
+      or begins from the 1-minute capture threshold.
+    status: ambiguous
+    affected_rule_ids:
+      - photoshop_battle.screenshot_validity_window
+      - photoshop_battle.screenshot_delay_penalty
+    pages: [2]
+    original_excerpts:
+      - "14.A Screenshot is considered valid if it taken under 1 min after every 30 minutes and a valid submission is one which is done under 2 minutes after every 30 minutes."
+      - "15.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+    recommended_manual_review_action: >-
+      Confirm with IICM 9.0 Digital Arts Cup organizers whether the 2.5-point delay grace window
+      is (2, 4] minutes after each 30-minute interval before automating timestamp scoring.
+
+  - ambiguity_id: photoshop_battle.amb_final_image_extension
+    competition_id: photoshop_battle
+    competition_name: Photoshop Battle
+    title: Final Created Image and Screenshot File Formats Unspecified
+    description: >-
+      Rule 2 explicitly names .psd for the original file and .pdf for the write-up, but omits
+      permitted file extensions for the 'Final created image' and the 12 screenshots.
+    status: requires_manual_review
+    affected_rule_ids:
+      - photoshop_battle.submission_deliverables
+      - photoshop_battle.final_image_format_unspecified
+    pages: [1]
+    original_excerpts:
+      - "2. Submissions should include: Final created image, original PSD file, separate write-up file (in PDF format), and screenshots of the screen with time for every 30 mins during the event (12 screenshots, from at least one laptop)."
+    recommended_manual_review_action: >-
+      Verify acceptable final image and screenshot extensions (e.g. PNG/JPEG) from the problem
+      statement or organizer instructions rather than assuming extensions are permitted.

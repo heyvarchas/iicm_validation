@@ -1,0 +1,840 @@
+competition_id: 3d_sculpting_battle
+display_name: 3D Sculpting Battle
+short_code: 3DS
+category: 3D Modeling & Sculpting
+cup_points: 30
+description: >-
+  The challenge is to sculpt a complete 3D model within 6 hours. The focus is on anatomy,
+  orientation, and creativity. No texturing is required, only sculpting and rendering.
+  This is a Group Event.
+event_type: Live Group Event
+event_mode: live_group
+
+source:
+  document_title: Inter IIT Cultural Meet 9.0 — Digital Arts Cup Official Rulebook
+  source_path: backend/rules/source/iicm_9.0_design_rulebook.pdf
+  event_dates: 25th to 29th December, 2026
+  venue: IIT Mandi
+  pages: [3, 4]
+
+team_constraints:
+  teams_per_iit_min: 1
+  teams_per_iit_max: 1
+  teams_per_iit_display: "1 team per IIT"
+  participants_per_team_min: 1
+  participants_per_team_max: 2
+  participants_display: "1–2 participants per team"
+  provenance:
+    competition_id: 3d_sculpting_battle
+    page: 3
+    rule_number: Header
+    original_text: "Number of teams per IIT: 1 | Number of Participants in a team: 1-2"
+    structured_interpretation: "Each IIT may field 1 team with 1 or 2 participants."
+    interpretation_type: explicit
+
+timing:
+  duration_display: "6 hours, including sculpting, posing, and rendering"
+  duration_hours: 6.0
+  theme_disclosure: "Object Description will be released at the start of the event."
+  submission_deadline: null
+  submission_deadline_status: unspecified
+  submission_channel: "Google Form (screenshots); final submission channel not explicitly specified; alpha-map video proof 1 day prior"
+  notes: "Exact clock deadline is not printed in the rulebook; 6-hour duration includes sculpting, posing, and rendering."
+  provenance:
+    competition_id: 3d_sculpting_battle
+    page: 3
+    rule_number: Header / Rule 1
+    original_text: "Duration: 6 hours, including sculpting, posing, and rendering | 1. Object Description will be released at the start of the event."
+    structured_interpretation: "Live 6-hour event including sculpting, posing, and rendering, starting with object description disclosure."
+    interpretation_type: explicit
+
+file_formats:
+  explicitly_permitted_extensions: []
+  explicitly_prohibited_extensions: []
+  prohibited_content_types:
+    - "2D artworks"
+    - "External pre-made models, assets, generative fill, or AI of any kind"
+  software_dependent_source_allowed: true
+  unspecified_extensions_policy: unspecified
+  archive_required: false
+  archive_format: null
+  notes: >-
+    The rulebook allows any 3D sculpting software (Blender, ZBrush, Nomad, etc.) and requires
+    a Raw 3D Model file plus isometric, front, side, and top view renders, plus a pre-event
+    video proof of alpha map creation if applicable. No specific file extensions are named
+    in the rulebook; therefore all extensions remain unspecified and are NOT automatically permitted.
+  deliverables:
+    - deliverable_id: raw_3d_model
+      name: Raw 3D Model File
+      required: true
+      status: unspecified
+      description: "Raw 3D sculpted model file from any permitted 3D sculpting software (e.g., Blender, ZBrush, Nomad)."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Raw 3D model file extension is not specified in the rulebook."
+      packaging_location: unspecified
+      provenance:
+        competition_id: 3d_sculpting_battle
+        page: 3
+        rule_number: "2 & 11"
+        original_text: "2. Any 3D Sculpting software may be used (Blender, ZBrush, Nomad, etc.) | 11. Submissions should include: Raw 3D Model file, one isometric, one front, one side, and one top view render. Creative additional angles are optional but encouraged."
+        structured_interpretation: "Must submit the raw 3D model file; specific extension is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: orthographic_and_isometric_renders
+      name: Required View Renders (Isometric, Front, Side, Top)
+      required: true
+      status: unspecified
+      description: "Four required renders: one isometric, one front, one side, and one top view render."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Render image file extension is not specified in the rulebook."
+      packaging_location: unspecified
+      provenance:
+        competition_id: 3d_sculpting_battle
+        page: 3
+        rule_number: "11"
+        original_text: "11. Submissions should include: Raw 3D Model file, one isometric, one front, one side, and one top view render. Creative additional angles are optional but encouraged."
+        structured_interpretation: "Exactly four core angle renders (isometric, front, side, top) are mandatory; image extension is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: optional_creative_renders
+      name: Additional Creative Angle Renders
+      required: false
+      status: allowed
+      description: "Optional additional creative camera angle renders (encouraged)."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Optional deliverable; image extension is not specified."
+      packaging_location: unspecified
+      provenance:
+        competition_id: 3d_sculpting_battle
+        page: 3
+        rule_number: "11"
+        original_text: "Creative additional angles are optional but encouraged."
+        structured_interpretation: "Additional render angles beyond the 4 mandatory views are optional and encouraged."
+        interpretation_type: explicit
+
+    - deliverable_id: alpha_map_video_proof
+      name: Pre-Event Alpha Map Creation Video Proof
+      required: false
+      status: conditional
+      description: "Video proof of creation of alpha maps for the brush, required 1 day before competition start if using custom alpha maps."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Video file format is not specified in the rulebook."
+      packaging_location: unspecified
+      provenance:
+        competition_id: 3d_sculpting_battle
+        page: 3
+        rule_number: "9"
+        original_text: "9. Video proof of creation of alpha maps for the brush must be submitted 1 day before the commencement of competition."
+        structured_interpretation: "If brush alpha maps are used, video proof of their creation must be submitted 1 day prior; video format is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: progress_screenshots
+      name: 30-Minute Interval Screenshots
+      required: true
+      status: unspecified
+      description: "One full-screen screenshot per team submitted via Google Form every 30 minutes."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot file extension is not specified."
+      packaging_location: google_form
+      provenance:
+        competition_id: 3d_sculpting_battle
+        page: 3
+        rule_number: "12"
+        original_text: "12. One full-screen screenshot per team to be submitted via Google Form every 30 minutes so that it can be matched with the screenshot's time stamp to avoid plagiarism. The Google Form will be released with the problem statement."
+        structured_interpretation: "Teams must submit one full-screen timestamped screenshot every 30 minutes via Google Form."
+        interpretation_type: explicit
+
+naming_conventions:
+  configured: false
+  status: unspecified
+  exact_patterns: []
+  regex_patterns: []
+  required_components: []
+  case_sensitive: null
+  file_specific_rules: []
+  notes: "Official file naming conventions have not yet been supplied for 3D Sculpting Battle; left unset by design."
+
+external_assets:
+  status: ambiguous
+  summary: >-
+    Pages 3–4 contain conflicting clauses: Rule 4 strictly prohibits external pre-made models and
+    assets; Rule 7 states 'External brushes strictly prohibited. Any external asset should be declared.';
+    Rule 18 states 'omitting even one asset or brush from the required declarations will lead to
+    disqualification(only external brushes to be declared).' This contradiction is preserved verbatim
+    for manual review without inventing a declaration policy.
+  allowed_assets:
+    - "Alpha mats/maps generated within Blender (with video proof submitted 1 day prior)"
+    - "Basic surface-displacing stencils"
+    - "Displacement brushes"
+  prohibited_assets:
+    - "External pre-made models and external assets (Rule 4)"
+    - "External brushes (Rule 7 — contradicts parenthetical in Rule 18)"
+  conditional_assets:
+    - "Self-created alpha maps for brushes (conditional on submitting video proof 1 day before event)"
+    - "External assets / external brushes declaration clauses (Rules 7 & 18 — ambiguous, requires organizer clarification)"
+  declaration_required: null
+  declaration_notes: >-
+    AMBIGUOUS: Rule 7 states 'External brushes strictly prohibited. Any external asset should be declared.'
+    while Rule 18 states 'omitting even one asset or brush from the required declarations will lead to
+    disqualification(only external brushes to be declared).' Do not invent a declaration policy;
+    require manual review.
+  internet_inspiration_status: allowed
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Direct contradiction between Rule 4 (external assets strictly prohibited), Rule 7 (external brushes
+    strictly prohibited; any external asset should be declared), and Rule 18 (omitting any asset or
+    brush from required declarations causes disqualification; parenthetical says only external brushes
+    to be declared).
+  related_rule_ids:
+    - 3d_sculpting_battle.external_assets_and_ai_prohibition
+    - 3d_sculpting_battle.alpha_maps_blender
+    - 3d_sculpting_battle.external_brushes_and_declaration
+    - 3d_sculpting_battle.basic_stencils
+    - 3d_sculpting_battle.alpha_map_video_proof
+    - 3d_sculpting_battle.displacement_brushes_only
+    - 3d_sculpting_battle.declaration_omission_dq
+
+ai_policy:
+  status: prohibited
+  generative_fill_prohibited: true
+  summary: "Use of generative fill or AI of any kind is strictly prohibited."
+  related_rule_ids:
+    - 3d_sculpting_battle.external_assets_and_ai_prohibition
+
+screenshot_requirements:
+  required: true
+  cadence: "Every 30 minutes during the 6-hour event"
+  minimum_count: null
+  per_laptop_minimum: null
+  per_project_minimum: null
+  submission_channel: "Google Form (released with problem statement)"
+  capture_window_minutes: 1.0
+  submission_window_minutes: 2.0
+  delay_window_minutes: 2.0
+  delay_penalty_points: 2.5
+  daily_form_open_minutes: null
+  full_screen_required: true
+  timestamp_visible_required: true
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Rules 13 and 14 share the same delay-window boundary ambiguity as Photoshop Battle;
+    additionally, total screenshot count (e.g., 12) is not numerically stated on pages 3–4
+    (only 'every 30 minutes' over 6 hours).
+  related_rule_ids:
+    - 3d_sculpting_battle.screenshot_cadence
+    - 3d_sculpting_battle.screenshot_validity_window
+    - 3d_sculpting_battle.screenshot_delay_penalty
+    - 3d_sculpting_battle.missing_screenshot_penalties
+
+penalties:
+  - penalty_id: 3d_sculpting_battle.penalty_screenshot_delay
+    name: Screenshot Submission Delay Penalty
+    category: screenshot_delay
+    unit: minutes
+    status: ambiguous
+    progressive_continuation: false
+    ambiguity_flag: true
+    ambiguity_notes: "Exact start boundary of the 2-minute delay window relative to Rule 13's 2-minute valid submission window is ambiguous."
+    tiers:
+      - label: "Delay within 2-minute window"
+        min_value: 0
+        max_value: 2
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 2.5
+        action: point_deduction
+      - label: "Beyond delay window"
+        min_value: 2
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+        notes: "Counted as missing screenshot under Rule 15."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "14"
+      original_text: "14.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+      structured_interpretation: "Late screenshot within the 2-minute delay window incurs 2.5 points deduction; beyond that window it is treated as missing."
+      interpretation_type: ambiguous
+
+  - penalty_id: 3d_sculpting_battle.penalty_missing_screenshots
+    name: Missing Screenshots Penalty
+    category: missing_screenshots
+    unit: screenshots
+    status: conditional
+    progressive_continuation: true
+    continuation_formula_note: "5 Score Points per bracket of 3 missed screenshots (1-3 = 5 pts, 4-6 = 10 pts, and so on)."
+    tiers:
+      - label: "1 to 3 missed"
+        min_value: 1
+        max_value: 3
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: "4 to 6 missed"
+        min_value: 4
+        max_value: 6
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: "and so on (+5 Score Points per 3 missed screenshots)"
+        min_value: 7
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "15"
+      original_text: "15.Penalties for missing screenshots: a. 1 to 3 missed = 5 Score Points deducted b. 4 to 6 missed = 10 Score Points deducted c. and so on."
+      structured_interpretation: "1-3 missed screenshots deduct 5 Score Points, 4-6 deduct 10 Score Points, continuing in +5-point / 3-screenshot brackets."
+      interpretation_type: explicit
+
+  - penalty_id: 3d_sculpting_battle.penalty_declaration_omission_dq
+    name: Declaration Omission Disqualification
+    category: disqualification_trigger
+    unit: occurrence
+    status: ambiguous
+    progressive_continuation: false
+    ambiguity_flag: true
+    ambiguity_notes: "Contradicts Rule 7's strict prohibition of external brushes and Rule 4's prohibition of external assets."
+    tiers:
+      - label: "Omitting even one asset or brush from required declarations"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: disqualification
+        notes: "Verbatim parenthetical in Rule 18: '(only external brushes to be declared)'."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "18"
+      original_text: "18.omitting even one asset or brush from the required declarations will lead to disqualification(only external brushes to be declared)."
+      structured_interpretation: "Failing to declare any required asset/brush causes disqualification, though what is permitted vs declarable conflicts with Rules 4 and 7."
+      interpretation_type: ambiguous
+
+  - penalty_id: 3d_sculpting_battle.penalty_late_submission
+    name: Late Final Submission Penalty
+    category: late_submission
+    unit: minutes
+    status: conditional
+    progressive_continuation: false
+    tiers:
+      - label: ">0 to 10 mins after deadline"
+        min_value: 0
+        max_value: 10
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: ">10 to 20 mins after deadline"
+        min_value: 10
+        max_value: 20
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: ">20 to 30 mins after deadline"
+        min_value: 20
+        max_value: 30
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 15
+        action: point_deduction
+      - label: ">30 mins"
+        min_value: 30
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+        notes: "Submission will not be accepted."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "19"
+      original_text: "19.Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Late submission deducts 5/10/15 Score Points across 10-minute increments up to 30 minutes; rejected beyond 30 minutes."
+      interpretation_type: explicit
+
+judging_criteria:
+  - name: Model Detailing
+    weight_percent: 40
+    description: "Smoothness, Details, Anatomy Accuracy"
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: Judging Criteria Table
+      original_text: "Model Detailing (Smoothness, Details, Anatomy Accuracy) | 40%"
+      structured_interpretation: "Model Detailing accounts for 40% of total score."
+      interpretation_type: explicit
+  - name: Creativity
+    weight_percent: 30
+    description: "Style, Uniqueness, Expression, Overall Appeal"
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: Judging Criteria Table
+      original_text: "Creativity (Style, Uniqueness, Expression, Overall Appeal) | 30%"
+      structured_interpretation: "Creativity accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Orientation
+    weight_percent: 30
+    description: "Balance, Clarity"
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: Judging Criteria Table
+      original_text: "Orientation (Balance, Clarity) | 30%"
+      structured_interpretation: "Orientation accounts for 30% of total score."
+      interpretation_type: explicit
+
+rules:
+  - rule_id: 3d_sculpting_battle.object_description_disclosure
+    title: Object Description Released at Event Start
+    category: event_details
+    status: conditional
+    summary: "Object description is released at the start of the event."
+    conditions:
+      - "Sculpt must adhere to the object description released at start."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "1"
+      original_text: "1. Object Description will be released at the start of the event."
+      structured_interpretation: "Subject brief is disclosed when the 6-hour competition begins."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.permitted_software
+    title: Any 3D Sculpting Software Allowed
+    category: software_hardware
+    status: allowed
+    summary: "Any 3D sculpting software may be used, including Blender, ZBrush, and Nomad."
+    parameters:
+      examples: ["Blender", "ZBrush", "Nomad"]
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "2"
+      original_text: "2. Any 3D Sculpting software may be used (Blender, ZBrush, Nomad, etc.)"
+      structured_interpretation: "Participants may use any 3D sculpting software."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.no_2d_artworks
+    title: 2D Artworks Not Accepted
+    category: content_restriction
+    status: prohibited
+    summary: "2D artworks will not be accepted."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "3"
+      original_text: "3. 2D artworks will not be accepted."
+      structured_interpretation: "Submissions must be genuine 3D sculpts; 2D artwork submissions are rejected."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.external_assets_and_ai_prohibition
+    title: External Pre-Made Models, Assets, Generative Fill, and AI Prohibited
+    category: ai_policy
+    status: prohibited
+    summary: "Use of external pre-made models, assets, generative fill, or AI of any kind is strictly prohibited."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      AI and generative fill prohibition is unambiguous; however, the prohibition on 'assets'
+      here is in tension with Rule 7 ('Any external asset should be declared') and Rule 18
+      ('omitting even one asset or brush from the required declarations will lead to disqualification').
+    conflicting_rule_ids:
+      - 3d_sculpting_battle.external_brushes_and_declaration
+      - 3d_sculpting_battle.declaration_omission_dq
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "4"
+      original_text: "4. Use of external pre-made models, assets, generative fill, or AI of any kind is strictly prohibited."
+      structured_interpretation: "Strictly prohibits AI, generative fill, external pre-made models, and external assets (external asset clause conflicts with declaration wording in Rules 7 & 18)."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_sculpting_battle.no_texturing_required
+    title: No Texturing Required
+    category: content_restriction
+    status: allowed
+    summary: "No texturing is required; focus is on sculpting and rendering."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "5"
+      original_text: "5. No texturing is required ."
+      structured_interpretation: "Texturing is not required (rule does not explicitly prohibit untextured clay renders)."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.alpha_maps_blender
+    title: Alpha Maps Generated Within Blender Allowed
+    category: external_assets
+    status: conditional
+    summary: "Alpha mats/maps generated within Blender are allowed (subject to Rule 9 pre-event video proof)."
+    conditions:
+      - "Alpha maps must be generated within Blender (per Rule 6 verbatim wording 'Alpha mats generated within blender')."
+      - "Video proof of alpha map creation must be submitted 1 day prior (Rule 9)."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 2 allows any 3D sculpting software (ZBrush, Nomad, etc.), while Rule 6 specifically
+      says 'Alpha mats generated within blender are allowed'. Whether self-created alpha maps
+      generated in non-Blender sculpting software are allowed is unspecified.
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "6"
+      original_text: "6. Alpha mats generated within blender are allowed."
+      structured_interpretation: "Blender-generated alpha maps are permitted; status of self-generated alpha maps from other 3D software is unspecified."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_sculpting_battle.external_brushes_and_declaration
+    title: External Brushes Prohibited & External Asset Declaration Clause
+    category: external_assets
+    status: ambiguous
+    summary: "Rule 7 states external brushes are strictly prohibited while simultaneously stating any external asset should be declared."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 7 says 'External brushes strictly prohibited. Any external asset should be declared.'
+      This conflicts with Rule 4 (which strictly prohibits external assets) and Rule 18
+      (which says omitting an asset or brush from declarations leads to disqualification and adds
+      '(only external brushes to be declared)').
+    conflicting_rule_ids:
+      - 3d_sculpting_battle.external_assets_and_ai_prohibition
+      - 3d_sculpting_battle.declaration_omission_dq
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "7"
+      original_text: "7. External brushes strictly prohibited.Any external asset should be declared."
+      structured_interpretation: "External brushes are explicitly prohibited in the first sentence, yet the second sentence mandates declaring any external asset despite Rule 4's prohibition."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_sculpting_battle.basic_stencils
+    title: Basic Surface-Displacing Stencils Allowed
+    category: external_assets
+    status: conditional
+    summary: "Only basic stencils that displace the surface are allowed."
+    conditions:
+      - "Stencils must be basic and solely displace the sculpted surface."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "8"
+      original_text: "8. Only basic stencils that displace the surface are allowed."
+      structured_interpretation: "Permits only basic surface-displacing stencils."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.alpha_map_video_proof
+    title: Pre-Event Video Proof of Alpha Map Creation
+    category: submission_requirements
+    status: conditional
+    summary: "Video proof of creation of alpha maps for the brush must be submitted 1 day before competition start."
+    conditions:
+      - "Submitted 1 day prior to commencement of competition when brush alpha maps are used."
+    parameters:
+      days_before_competition: 1
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "9"
+      original_text: "9. Video proof of creation of alpha maps for the brush must be submitted 1 day before the commencement of competition."
+      structured_interpretation: "Custom brush alpha maps require creation video proof submitted 1 day before the event."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.displacement_brushes_only
+    title: Only Displacement Brushes Allowed
+    category: software_hardware
+    status: conditional
+    summary: "Only displacement brushes are allowed."
+    conditions:
+      - "Brushes used during sculpting must be displacement brushes only."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "10"
+      original_text: "10. only displacement brushes are allowed."
+      structured_interpretation: "Restricts brush usage exclusively to displacement brushes."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.submission_deliverables
+    title: Required Raw 3D Model and Four Standard Renders
+    category: submission_requirements
+    status: conditional
+    summary: "Submission must include raw 3D model file plus isometric, front, side, and top view renders; additional creative angles are optional."
+    conditions:
+      - "Raw 3D model file (extension unspecified)"
+      - "One isometric view render (extension unspecified)"
+      - "One front view render (extension unspecified)"
+      - "One side view render (extension unspecified)"
+      - "One top view render (extension unspecified)"
+    parameters:
+      required_views: ["isometric", "front", "side", "top"]
+      optional_creative_angles: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "11"
+      original_text: "11. Submissions should include: Raw 3D Model file, one isometric, one front, one side, and one top view render. Creative additional angles are optional but encouraged."
+      structured_interpretation: "Requires raw 3D model file and 4 specific render views (isometric, front, side, top); file extensions are unspecified."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.file_extensions_unspecified
+    title: Model and Render File Extensions Unspecified
+    category: file_format
+    status: unspecified
+    summary: "The rulebook does not specify exact file extensions for the raw 3D model file, renders, video proof, or screenshots."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "11"
+      original_text: "11. Submissions should include: Raw 3D Model file, one isometric, one front, one side, and one top view render."
+      structured_interpretation: "All file extensions remain unspecified in the official rulebook and must not be silently treated as globally permitted."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.screenshot_cadence
+    title: 30-Minute Full-Screen Screenshot via Google Form
+    category: screenshot_requirements
+    status: conditional
+    summary: "One full-screen screenshot per team must be submitted via Google Form every 30 minutes."
+    conditions:
+      - "One full-screen screenshot per team every 30 minutes."
+      - "Submitted via Google Form released with the problem statement."
+      - "Timestamp matched to prevent plagiarism."
+    parameters:
+      interval_minutes: 30
+      full_screen: true
+      channel: "Google Form"
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "12"
+      original_text: "12. One full-screen screenshot per team to be submitted via Google Form every 30 minutes so that it can be matched with the screenshot's time stamp to avoid plagiarism. The Google Form will be released with the problem statement."
+      structured_interpretation: "Teams must submit one full-screen timestamped screenshot via Google Form every 30 minutes."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.screenshot_validity_window
+    title: Screenshot Capture (1 Min) and Submission (2 Min) Windows
+    category: screenshot_requirements
+    status: conditional
+    summary: "Valid screenshot taken under 1 minute and valid submission done under 2 minutes after every 30 minutes."
+    conditions:
+      - "Capture within 1 minute after every 30-minute interval."
+      - "Submit within 2 minutes after every 30-minute interval."
+    parameters:
+      capture_window_minutes: 1
+      submission_window_minutes: 2
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "13"
+      original_text: "13.A Screenshot is considered valid if it taken under 1 min after every 30 minutes and a valid submission is one which is done under 2 minutes after every 30 minutes."
+      structured_interpretation: "Valid screenshot must be captured within 1 minute and submitted within 2 minutes after each 30-minute mark."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.screenshot_delay_penalty
+    title: Screenshot 2-Minute Delay Window Penalty
+    category: screenshot_requirements
+    status: ambiguous
+    summary: "A delay of 2-minute window attracts a 2.5-point deduction; after that window the screenshot is considered missing."
+    parameters:
+      delay_window_minutes: 2
+      deduction_points: 2.5
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rulebook does not clarify whether the 2-minute delay window runs from minute 2 to minute 4
+      after each 30-minute interval or overlaps with Rule 13's 2-minute valid submission window.
+    conflicting_rule_ids:
+      - 3d_sculpting_battle.screenshot_validity_window
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "14"
+      original_text: "14.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+      structured_interpretation: "Late screenshot within the 2-minute delay window incurs 2.5 points deduction; exact boundary requires manual clarification."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_sculpting_battle.missing_screenshot_penalties
+    title: Missing Screenshot Penalty Schedule
+    category: penalties
+    status: conditional
+    summary: "1–3 missed screenshots deduct 5 points, 4–6 missed deduct 10 points, and so on."
+    conditions:
+      - "Applies per bracket of 3 missing screenshots."
+    parameters:
+      bracket_size: 3
+      points_per_bracket: 5
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "15"
+      original_text: "15.Penalties for missing screenshots: a. 1 to 3 missed = 5 Score Points deducted b. 4 to 6 missed = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing 1-3 screenshots deducts 5 points, 4-6 deducts 10 points, continuing at +5 points per 3 missed."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.internet_inspiration
+    title: Internet Inspiration Allowed
+    category: plagiarism_and_integrity
+    status: allowed
+    summary: "Taking inspiration from the internet is allowed."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "16"
+      original_text: "16.Taking inspiration from the internet is allowed."
+      structured_interpretation: "Participants may look up references/inspiration online."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.plagiarism_copying_references
+    title: Copying Tutorials or References Treated as Plagiarism
+    category: plagiarism_and_integrity
+    status: prohibited
+    summary: "Copying inspiration or references (including tutorials or 3D models) is treated as plagiarism."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "17"
+      original_text: "17.Copying the inspiration or reference will be treated as plagiarism(any form of copying found exactly matching to any reference such as tutorial/3d models."
+      structured_interpretation: "Exact copying of tutorials, references, or existing 3D models constitutes plagiarism."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.declaration_omission_dq
+    title: Omitting Assets or Brushes from Declarations Causes Disqualification
+    category: external_assets
+    status: ambiguous
+    summary: "Omitting even one asset or brush from required declarations leads to disqualification; parenthetical states '(only external brushes to be declared)'."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 18 requires declaring external brushes (and mentions 'asset or brush') under penalty of
+      disqualification, directly contradicting Rule 7 ('External brushes strictly prohibited. Any
+      external asset should be declared.') and Rule 4 ('Use of external pre-made models, assets...
+      is strictly prohibited.').
+    conflicting_rule_ids:
+      - 3d_sculpting_battle.external_assets_and_ai_prohibition
+      - 3d_sculpting_battle.external_brushes_and_declaration
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "18"
+      original_text: "18.omitting even one asset or brush from the required declarations will lead to disqualification(only external brushes to be declared)."
+      structured_interpretation: "Preserves verbatim declaration/disqualification clause; requires organizer resolution against Rules 4 and 7 without inventing a declaration policy."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_sculpting_battle.late_submission_penalties
+    title: Late Submission Penalty Schedule
+    category: penalties
+    status: conditional
+    summary: "Late submissions deduct 5 points (>0-10m), 10 points (>10-20m), 15 points (>20-30m), and are rejected beyond 30 minutes."
+    conditions:
+      - "Submissions >30 minutes after deadline are not accepted."
+    parameters:
+      max_accepted_delay_minutes: 30
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 4
+      rule_number: "19"
+      original_text: "19.Penalties for late submission are as follows: a. >0 to 10 mins after deadline = 5 Score Points deducted b. >10 to 20 mins after deadline = 10 Score Points deducted c. >20 to 30 mins after deadline = 15 Score Points deducted d. >30 mins = Submission will not be accepted."
+      structured_interpretation: "Tiered late penalties up to 30 minutes; rejected beyond 30 minutes."
+      interpretation_type: explicit
+
+  - rule_id: 3d_sculpting_battle.naming_convention_unset
+    title: File Naming Convention Unspecified
+    category: file_naming
+    status: unspecified
+    summary: "No filename convention is supplied in the rulebook for 3D Sculpting Battle."
+    provenance:
+      competition_id: 3d_sculpting_battle
+      page: 3
+      rule_number: "11"
+      original_text: "11. Submissions should include: Raw 3D Model file, one isometric, one front, one side, and one top view render."
+      structured_interpretation: "Filename conventions are not specified in the rulebook and remain unset."
+      interpretation_type: explicit
+
+ambiguities:
+  - ambiguity_id: 3d_sculpting_battle.amb_external_assets_and_brushes_declaration
+    competition_id: 3d_sculpting_battle
+    competition_name: 3D Sculpting Battle
+    title: Contradictory External Asset and External Brush Declaration Rules
+    description: >-
+      Pages 3–4 contain a three-way contradiction: Rule 4 strictly prohibits external pre-made
+      models and external assets; Rule 7 says 'External brushes strictly prohibited. Any external
+      asset should be declared.'; Rule 18 says 'omitting even one asset or brush from the required
+      declarations will lead to disqualification(only external brushes to be declared).' It is
+      unclear whether external brushes or external assets are strictly banned or permitted with
+      declaration.
+    status: ambiguous
+    affected_rule_ids:
+      - 3d_sculpting_battle.external_assets_and_ai_prohibition
+      - 3d_sculpting_battle.external_brushes_and_declaration
+      - 3d_sculpting_battle.declaration_omission_dq
+    pages: [3, 4]
+    original_excerpts:
+      - "4. Use of external pre-made models, assets, generative fill, or AI of any kind is strictly prohibited."
+      - "7. External brushes strictly prohibited.Any external asset should be declared."
+      - "18.omitting even one asset or brush from the required declarations will lead to disqualification(only external brushes to be declared)."
+    recommended_manual_review_action: >-
+      Escalate to IICM 9.0 organizers to clarify the exact external brush / external asset
+      declaration policy before enforcing automated disqualification checks.
+
+  - ambiguity_id: 3d_sculpting_battle.amb_alpha_maps_non_blender
+    competition_id: 3d_sculpting_battle
+    competition_name: 3D Sculpting Battle
+    title: Non-Blender Self-Created Alpha Maps Unspecified
+    description: >-
+      Rule 2 permits any 3D sculpting software (Blender, ZBrush, Nomad, etc.), but Rule 6
+      specifically states 'Alpha mats generated within blender are allowed.' Whether custom
+      alpha maps created inside ZBrush or Nomad are permitted is unspecified.
+    status: requires_manual_review
+    affected_rule_ids:
+      - 3d_sculpting_battle.permitted_software
+      - 3d_sculpting_battle.alpha_maps_blender
+    pages: [3]
+    original_excerpts:
+      - "2. Any 3D Sculpting software may be used (Blender, ZBrush, Nomad, etc.)"
+      - "6. Alpha mats generated within blender are allowed."
+    recommended_manual_review_action: >-
+      Confirm whether self-created alpha maps produced in non-Blender sculpting tools (with
+      pre-event video proof per Rule 9) are equally allowed.
+
+  - ambiguity_id: 3d_sculpting_battle.amb_screenshot_delay_window
+    competition_id: 3d_sculpting_battle
+    competition_name: 3D Sculpting Battle
+    title: Ambiguous Screenshot Delay Window Boundary
+    description: >-
+      Rules 13 and 14 state valid submission is under 2 minutes after every 30 minutes and
+      'A delay of 2 minute window will attract a deduction of 2.5 points after that window the
+      screenshot will be considered missing', without specifying the exact start/end timestamps
+      of the delay window.
+    status: ambiguous
+    affected_rule_ids:
+      - 3d_sculpting_battle.screenshot_validity_window
+      - 3d_sculpting_battle.screenshot_delay_penalty
+    pages: [4]
+    original_excerpts:
+      - "13.A Screenshot is considered valid if it taken under 1 min after every 30 minutes and a valid submission is one which is done under 2 minutes after every 30 minutes."
+      - "14.A delay of 2 minute window will attract a deduction of 2.5 points after that window the screenshot will be considered missing."
+    recommended_manual_review_action: >-
+      Confirm the exact minute bounds for the 2.5-point delay grace window with organizers.
