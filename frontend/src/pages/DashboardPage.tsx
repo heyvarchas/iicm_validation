@@ -46,8 +46,8 @@ export function DashboardPage({ backend, competitions }: DashboardPageProps) {
           </p>
         </div>
         <div className="shrink-0">
-          <span className="inline-flex items-center rounded-md border border-slate-800 bg-surface px-3 py-1.5 font-mono text-xs text-sky-300">
-            Rules Engine Active · Itch 2
+          <span className="inline-flex items-center rounded-md border border-slate-800 bg-surface px-3 py-1.5 font-mono text-xs text-emerald-300">
+            Stage 1 Active · Itch 3
           </span>
         </div>
       </section>

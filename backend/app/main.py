@@ -13,6 +13,7 @@ from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.storage import get_storage_manager
+from app.database.init_db import init_db
 from app.database.session import check_database_connectivity, dispose_engine
 from app.rules.registry import get_rules_registry
 from app.workers.redis_client import check_redis_connectivity
@@ -27,6 +28,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
     storage_dirs = get_storage_manager().ensure_directories()
     db_ok, db_ms, db_detail = check_database_connectivity()
+    if db_ok:
+        init_db()
     redis_ok, redis_ms, redis_detail = check_redis_connectivity()
     rules_health = get_rules_registry().health_check()
 

@@ -46,14 +46,14 @@ export const COMPETITIONS: CompetitionOption[] = [
 export const PIPELINE_STAGES: PipelineStageInfo[] = [
   {
     stageNumber: 1,
-    title: 'Format Validation',
-    summary: 'File format validation and automatic conversion into standardized audit artifacts.',
+    title: 'Format Validation & Conversion',
+    summary: 'Secure archive extraction, magic-signature detection, rulebook evaluation, and genuine format conversion.',
     capabilities: [
-      'Competition-specific extension & container inspection',
-      'Non-destructive automatic conversion to processed storage',
-      'Original upload preservation with immutable audit trail',
+      'Safe ZIP extraction with Zip Slip & archive-bomb protection',
+      'Signature-based format detection & rulebook deliverable checks',
+      'Non-destructive conversion (Pillow, FFmpeg, LibreOffice) + manifest',
     ],
-    targetIteration: 'Under Development · Planned',
+    targetIteration: 'Active · Itch 3',
   },
   {
     stageNumber: 2,
@@ -64,7 +64,7 @@ export const PIPELINE_STAGES: PipelineStageInfo[] = [
       'Automated reverse-image lookup for external references',
       'Reference provenance mapping per submission file',
     ],
-    targetIteration: 'Under Development · Planned',
+    targetIteration: 'Forthcoming · Planned',
   },
   {
     stageNumber: 3,
@@ -75,7 +75,7 @@ export const PIPELINE_STAGES: PipelineStageInfo[] = [
       'Competition-aware confidence thresholds',
       'Aggregated evidence feed for final audit reports',
     ],
-    targetIteration: 'Under Development · Planned',
+    targetIteration: 'Forthcoming · Planned',
   },
 ];
 

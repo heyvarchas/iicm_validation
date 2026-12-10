@@ -7,9 +7,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install minimal runtime dependencies
+# Install runtime dependencies for PostgreSQL, libmagic signature inspection,
+# FFmpeg video/audio conversion, and headless LibreOffice document conversion
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq5 \
+    && apt-get install -y --no-install-recommends \
+        libpq5 \
+        libmagic1 \
+        ffmpeg \
+        libreoffice-writer-nogui \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

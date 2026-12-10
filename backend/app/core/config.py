@@ -46,6 +46,33 @@ class Settings(BaseSettings):
 
     # Storage
     storage_root: Path = Field(default=Path("/app/storage"))
+    storage_limit_mb: int = Field(default=5120, ge=64)
+
+    # Stage 1 Ingestion, Archive Extraction & Conversion Limits
+    max_upload_size_mb: int = Field(default=250, ge=1)
+    max_extracted_size_mb: int = Field(default=1024, ge=1)
+    max_file_count: int = Field(default=500, ge=1)
+    max_archive_nesting_depth: int = Field(default=2, ge=0)
+    max_decompression_ratio: float = Field(default=100.0, gt=1.0)
+    nested_archive_policy: str = Field(default="extract_limited")
+    conversion_timeout_seconds: int = Field(default=120, ge=5)
+    jpeg_composite_background: str = Field(default="#FFFFFF")
+    jpeg_quality: int = Field(default=95, ge=50, le=100)
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def max_upload_size_bytes(self) -> int:
+        return self.max_upload_size_mb * 1024 * 1024
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def max_extracted_size_bytes(self) -> int:
+        return self.max_extracted_size_mb * 1024 * 1024
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def storage_limit_bytes(self) -> int:
+        return self.storage_limit_mb * 1024 * 1024
 
     @computed_field  # type: ignore[prop-decorator]
     @property
