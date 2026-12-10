@@ -77,6 +77,84 @@ class RulesEngineError(AppException):
         )
 
 
+class SubmissionNotFoundError(AppException):
+    """Raised when a requested submission ID does not exist."""
+
+    def __init__(self, submission_id: str) -> None:
+        super().__init__(
+            message=f"Submission '{submission_id}' was not found.",
+            status_code=404,
+            error_code="submission_not_found",
+            details={"submission_id": submission_id},
+        )
+
+
+class SubmissionFileNotFoundError(AppException):
+    """Raised when a requested file ID does not belong to the submission."""
+
+    def __init__(self, submission_id: str, file_id: str) -> None:
+        super().__init__(
+            message=(
+                f"File '{file_id}' was not found in submission '{submission_id}'."
+            ),
+            status_code=404,
+            error_code="submission_file_not_found",
+            details={"submission_id": submission_id, "file_id": file_id},
+        )
+
+
+class SubmissionValidationError(AppException):
+    """Raised when a submission upload violates size, emptiness, or structure constraints."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int = 400,
+        error_code: str = "submission_validation_error",
+        details: Any | None = None,
+    ) -> None:
+        super().__init__(
+            message=message,
+            status_code=status_code,
+            error_code=error_code,
+            details=details,
+        )
+
+
+class ArchiveSecurityError(AppException):
+    """Raised when an uploaded archive violates security or extraction limits."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason_code: str = "archive_security_violation",
+        details: Any | None = None,
+    ) -> None:
+        super().__init__(
+            message=message,
+            status_code=400,
+            error_code=reason_code,
+            details=details,
+        )
+
+
+class SubmissionNotReadyError(AppException):
+    """Raised when an operation (such as download) requires Stage 1 to finish first."""
+
+    def __init__(self, submission_id: str, current_status: str) -> None:
+        super().__init__(
+            message=(
+                f"Submission '{submission_id}' is currently '{current_status}' "
+                "and is not ready for download."
+            ),
+            status_code=409,
+            error_code="submission_not_ready",
+            details={"submission_id": submission_id, "status": current_status},
+        )
+
+
 def _get_request_id(request: Request) -> str | None:
     return getattr(request.state, "request_id", None)
 

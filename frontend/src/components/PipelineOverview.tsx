@@ -34,31 +34,44 @@ export function PipelineOverview() {
             Sequential three-stage automated auditing architecture for Inter IIT Cultural Meet 9.0 submissions.
           </p>
         </div>
-        <StatusBadge tone="development" label="Modules Under Development" />
+        <StatusBadge tone="healthy" label="Stage 1 Active · Stages 2–3 Forthcoming" />
       </div>
 
-      <div className="mt-4 flex items-start gap-2.5 rounded-md border border-amber-500/20 bg-amber-500/5 px-3.5 py-2.5 text-xs text-amber-200/90">
-        <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+      <div className="mt-4 flex items-start gap-2.5 rounded-md border border-sky-500/20 bg-sky-500/5 px-3.5 py-2.5 text-xs text-sky-200/90">
+        <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
         <p>
-          Processing stages 1 through 3 are architectural placeholders in Itch 1.
-          File conversion, reverse-image lookup, and AI-likelihood assessment will be activated in subsequent iterations.
+          Stage 1 (Ingestion, Format Validation &amp; Automatic Conversion) is operational.
+          Stages 2 (Naming &amp; Image References) and 3 (AI Detection) are forthcoming iterations and are not yet active.
         </p>
       </div>
 
       <div className="mt-5 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         {PIPELINE_STAGES.map((stage, index) => {
           const StageIcon = STAGE_ICONS[stage.stageNumber];
+          const isOperational = stage.stageNumber === 1;
           return (
             <Fragment key={stage.stageNumber}>
-              <article className="flex flex-col justify-between rounded-lg border border-slate-800 bg-elevated/70 p-4">
+              <article
+                className={`flex flex-col justify-between rounded-lg border p-4 ${
+                  isOperational
+                    ? 'border-emerald-500/35 bg-elevated/90'
+                    : 'border-slate-800 bg-elevated/70'
+                }`}
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-sky-400">
                       <StageIcon className="h-4 w-4" aria-hidden="true" />
                       STAGE 0{stage.stageNumber}
                     </span>
-                    <span className="rounded border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[11px] font-medium text-slate-400">
-                      Not Operational
+                    <span
+                      className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                        isOperational
+                          ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                          : 'border-slate-700/80 bg-slate-900/90 text-slate-400'
+                      }`}
+                    >
+                      {isOperational ? 'Operational' : 'Forthcoming'}
                     </span>
                   </div>
 
@@ -82,7 +95,11 @@ export function PipelineOverview() {
                   </ul>
                 </div>
 
-                <div className="mt-4 pt-2 text-[11px] font-mono text-amber-300/80">
+                <div
+                  className={`mt-4 pt-2 font-mono text-[11px] ${
+                    isOperational ? 'text-emerald-300/90' : 'text-amber-300/80'
+                  }`}
+                >
                   {stage.targetIteration}
                 </div>
               </article>

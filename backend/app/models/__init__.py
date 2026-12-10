@@ -1,12 +1,26 @@
-"""
-SQLAlchemy ORM models package.
-
-Subsequent iterations (Itch 2+) will add normalized models here:
-- Submission & SubmissionFile (preserving original vs processed file metadata)
-- AuditEvent / FileModificationLog (immutable traceability for every file change)
-- ValidationReport (consolidated audit output)
-"""
+"""SQLAlchemy ORM models package."""
 
 from app.database.base import Base, TimestampMixin
+from app.models.submission import (
+    DetectionStatus,
+    FileOperation,
+    FileProcessingOutcome,
+    ProcessingEvent,
+    Submission,
+    SubmissionFile,
+    SubmissionStatus,
+    UploadMode,
+)
 
-__all__ = ["Base", "TimestampMixin"]
+__all__ = [
+    "Base",
+    "TimestampMixin",
+    "Submission",
+    "SubmissionFile",
+    "FileOperation",
+    "ProcessingEvent",
+    "SubmissionStatus",
+    "UploadMode",
+    "DetectionStatus",
+    "FileProcessingOutcome",
+]

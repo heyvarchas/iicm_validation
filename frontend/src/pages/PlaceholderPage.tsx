@@ -1,12 +1,20 @@
-import { AlertTriangle, BookOpen, FileText, History, Layers } from 'lucide-react';
+import { AlertTriangle, BookOpen, Download, FileText, History, Layers, RefreshCw } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import { CompetitionDetailsPanel } from '../components/CompetitionDetailsPanel';
 import { NewSubmissionCard } from '../components/NewSubmissionCard';
+import { Stage1ProcessingPanel } from '../components/Stage1ProcessingPanel';
 import { StatusBadge } from '../components/StatusBadge';
 import { SystemHealthPanel } from '../components/SystemHealthPanel';
 import type { BackendHealthHookResult } from '../hooks/useBackendHealth';
 import type { CompetitionsHookResult } from '../hooks/useCompetitions';
+import {
+  fetchRecentSubmissions,
+  getProcessedDownloadUrl,
+} from '../services/submissionService';
 import type { NavSectionId } from '../types/navigation';
+import type { SubmissionRecord } from '../types/submission';
+import { formatBytes, formatDateTime } from '../utils/format';
 
 interface PlaceholderPageProps {
   section: Exclude<NavSectionId, 'dashboard'>;
@@ -19,6 +27,32 @@ export function PlaceholderPage({
   backend,
   competitions,
 }: PlaceholderPageProps) {
+  const [historyItems, setHistoryItems] = useState<SubmissionRecord[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
+
+  const loadHistory = async () => {
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      const res = await fetchRecentSubmissions(25);
+      setHistoryItems(res.submissions);
+    } catch (err) {
+      setHistoryError(
+        err instanceof Error ? err.message : 'Unable to fetch submission history.',
+      );
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (section === 'history') {
+      void loadHistory();
+    }
+  }, [section]);
+
   if (section === 'new-submission') {
     return (
       <div className="space-y-6">
@@ -141,19 +175,134 @@ export function PlaceholderPage({
     );
   }
 
-  const isHistory = section === 'history';
-  const Icon = isHistory ? History : FileText;
+  if (section === 'history') {
+    return (
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800/80 pb-5">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-100">
+              Submission History
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-400">
+              Audited submissions persisted in PostgreSQL with Stage 1 validation logs and processed ZIP downloads.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void loadHistory()}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-elevated px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${historyLoading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        </div>
+
+        {historyError && (
+          <div className="rounded-md border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
+            {historyError}
+          </div>
+        )}
+
+        {historyItems.length === 0 && !historyLoading ? (
+          <section className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-800 bg-surface px-6 py-16 text-center">
+            <div className="rounded-full border border-slate-800 bg-elevated p-3.5 text-slate-400">
+              <History className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h2 className="mt-4 text-base font-semibold text-slate-100">
+              No submissions recorded yet
+            </h2>
+            <p className="mt-1.5 max-w-md text-sm text-slate-400">
+              Upload a submission on the Dashboard or New Submission page to run Stage 1 validation and see it recorded here.
+            </p>
+          </section>
+        ) : (
+          <section className="overflow-x-auto rounded-lg border border-slate-800 bg-surface">
+            <table className="min-w-full divide-y divide-slate-800 text-left text-xs">
+              <thead className="bg-elevated/80 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Submission</th>
+                  <th className="px-4 py-3 font-medium">Competition</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Files / Converted</th>
+                  <th className="px-4 py-3 font-medium">Uploaded</th>
+                  <th className="px-4 py-3 font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80">
+                {historyItems.map((sub) => {
+                  const canDownload =
+                    sub.status === 'completed' || sub.status === 'completed_with_warnings';
+                  return (
+                    <tr
+                      key={sub.id}
+                      onClick={() => setSelectedHistoryId(sub.id)}
+                      className={`cursor-pointer transition-colors hover:bg-elevated/60 ${
+                        selectedHistoryId === sub.id ? 'bg-elevated/70' : ''
+                      }`}
+                    >
+                      <td className="px-4 py-3">
+                        <p className="font-mono font-medium text-slate-200">
+                          {sub.original_filename}
+                        </p>
+                        <p className="font-mono text-[11px] text-slate-500">
+                          {sub.id} · {formatBytes(sub.total_size_bytes)}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">{sub.competition_name}</td>
+                      <td className="px-4 py-3 font-mono text-slate-200">{sub.status}</td>
+                      <td className="px-4 py-3 font-mono text-slate-300">
+                        {sub.total_files} total · {sub.converted_files} conv ·{' '}
+                        {sub.manual_review_files} review
+                      </td>
+                      <td className="px-4 py-3 text-slate-400">
+                        {formatDateTime(sub.uploaded_at)}
+                      </td>
+                      <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedHistoryId(sub.id)}
+                            className="rounded border border-slate-700 bg-elevated px-2 py-1 text-[11px] text-slate-200 hover:border-sky-500/50"
+                          >
+                            Inspect
+                          </button>
+                          {canDownload && (
+                            <a
+                              href={getProcessedDownloadUrl(sub.id)}
+                              download
+                              className="inline-flex items-center gap-1 rounded border border-sky-500/40 bg-sky-500/15 px-2 py-1 text-[11px] text-sky-200 hover:bg-sky-500/25"
+                            >
+                              <Download className="h-3 w-3" />
+                              ZIP
+                            </a>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        {selectedHistoryId && (
+          <Stage1ProcessingPanel submissionId={selectedHistoryId} />
+        )}
+      </div>
+    );
+  }
+
+  const Icon = FileText;
 
   return (
     <div className="space-y-6">
       <div className="border-b border-slate-800/80 pb-5">
         <h1 className="text-2xl font-semibold tracking-tight text-slate-100">
-          {isHistory ? 'Submission History' : 'Audit Reports'}
+          Audit Reports
         </h1>
         <p className="mt-1.5 text-sm text-slate-400">
-          {isHistory
-            ? 'Complete log of audited submissions, stage states, and immutable file-modification history.'
-            : 'Consolidated per-submission audit reports across format, reference, and AI detection stages.'}
+          Consolidated per-submission audit reports across format, reference, and AI detection stages.
         </p>
       </div>
 
@@ -165,14 +314,10 @@ export function PlaceholderPage({
           <StatusBadge tone="development" label="Scheduled for Upcoming Iterations" />
         </div>
         <h2 className="mt-3 text-base font-semibold text-slate-100">
-          {isHistory
-            ? 'No submissions indexed yet'
-            : 'Consolidated report generator not yet active'}
+          Consolidated report generator not yet active
         </h2>
         <p className="mt-1.5 max-w-md text-sm text-slate-400">
-          {isHistory
-            ? 'Submission ingestion, PostgreSQL persistence, and traceable file audit trails will be introduced in upcoming iterations.'
-            : 'Exportable audit reports will populate here once pipeline stages 1–3 and reporting services are implemented.'}
+          Exportable final reports will populate here once pipeline Stages 2–3 and consolidated reporting services are implemented. Stage 1 processing manifests are included in each processed ZIP download.
         </p>
       </section>
     </div>
