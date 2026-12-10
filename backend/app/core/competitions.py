@@ -44,20 +44,20 @@ COMPETITION_REGISTRY: dict[CompetitionKey, CompetitionProfile] = {
     ),
     CompetitionKey.GRAPHIC_DESIGN: CompetitionProfile(
         key=CompetitionKey.GRAPHIC_DESIGN,
-        name="Graphic Design Competition",
-        short_code="GDC",
+        name="Online Graphic Design",
+        short_code="OGD",
         category="Visual Communication",
     ),
     CompetitionKey.ANIMATION_3D: CompetitionProfile(
         key=CompetitionKey.ANIMATION_3D,
-        name="3D Animation Competition",
-        short_code="3DA",
+        name="Online 3D Animation",
+        short_code="O3DA",
         category="3D Motion & Rendering",
     ),
     CompetitionKey.DESIGN_MARATHON: CompetitionProfile(
         key=CompetitionKey.DESIGN_MARATHON,
         name="Design Marathon",
-        short_code="DMR",
+        short_code="DM",
         category="Multi-Stage Design Sprint",
     ),
 }

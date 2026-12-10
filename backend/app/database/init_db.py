@@ -3,7 +3,9 @@ import logging
 from sqlalchemy.engine import Engine
 
 from app.database.base import Base
+from app.database.migrations import apply_migrations
 from app.database.session import engine as default_engine
+import app.models.stage2  # noqa: F401  # Ensure Stage 2 ORM models are registered on Base.metadata
 import app.models.submission  # noqa: F401  # Ensure ORM models are registered on Base.metadata
 
 logger = logging.getLogger(__name__)
@@ -11,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 def init_db(bind_engine: Engine | None = None) -> bool:
     """
-    Idempotently create all registered SQLAlchemy tables.
+    Idempotently create all registered SQLAlchemy tables and record schema migrations.
 
     Returns True when initialization succeeds and False if the database is
     currently unreachable (e.g. during isolated unit tests).
@@ -19,6 +21,7 @@ def init_db(bind_engine: Engine | None = None) -> bool:
     target_engine = bind_engine or default_engine
     try:
         Base.metadata.create_all(bind=target_engine)
+        apply_migrations(target_engine)
         logger.info("Database schema verified/initialized")
         return True
     except Exception as exc:

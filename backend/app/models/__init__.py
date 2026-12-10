@@ -1,6 +1,14 @@
-"""SQLAlchemy ORM models package."""
-
-from app.database.base import Base, TimestampMixin
+from app.models.stage2 import (
+    ConfidenceClassification,
+    ExtractedImage,
+    FileRenameOperation,
+    ImageSearchStatus,
+    ImageSourceCandidate,
+    ImageSourceSearchJob,
+    RenameStatus,
+    Stage2Run,
+    Stage2Status,
+)
 from app.models.submission import (
     DetectionStatus,
     FileOperation,
@@ -13,14 +21,21 @@ from app.models.submission import (
 )
 
 __all__ = [
-    "Base",
-    "TimestampMixin",
+    "ConfidenceClassification",
+    "DetectionStatus",
+    "ExtractedImage",
+    "FileOperation",
+    "FileProcessingOutcome",
+    "FileRenameOperation",
+    "ImageSearchStatus",
+    "ImageSourceCandidate",
+    "ImageSourceSearchJob",
+    "ProcessingEvent",
+    "RenameStatus",
+    "Stage2Run",
+    "Stage2Status",
     "Submission",
     "SubmissionFile",
-    "FileOperation",
-    "ProcessingEvent",
     "SubmissionStatus",
     "UploadMode",
-    "DetectionStatus",
-    "FileProcessingOutcome",
 ]

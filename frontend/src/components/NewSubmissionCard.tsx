@@ -197,16 +197,17 @@ export function NewSubmissionCard({
               id="new-submission-heading"
               className="text-base font-semibold text-slate-100"
             >
-              New Submission Audit — Stage 1 Ingestion &amp; Format Validation
+              New Submission Audit — Stage 1 &amp; Stage 2 Pipeline
             </h2>
             <p className="mt-1 text-sm text-slate-400">
-              Select a competition, upload a ZIP archive, files, or folder, and start the Stage 1
-              format inspection &amp; automatic conversion pipeline.
+              Select a competition and upload a ZIP archive, files, or folder to run Stage 1 format
+              validation/conversion followed automatically by Stage 2 naming standardization and
+              image source discovery.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone="healthy" label="Rules Engine Active" />
-            <StatusBadge tone="healthy" label="Stage 1 Ready" />
+            <StatusBadge tone="healthy" label="Stages 1 & 2 Ready" />
           </div>
         </div>
 
@@ -478,7 +479,7 @@ export function NewSubmissionCard({
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    Start Stage 1 Audit
+                    Start Stage 1 &amp; 2 Audit
                   </>
                 )}
               </button>
