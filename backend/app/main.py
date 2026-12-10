@@ -14,6 +14,7 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.storage import get_storage_manager
 from app.database.session import check_database_connectivity, dispose_engine
+from app.rules.registry import get_rules_registry
 from app.workers.redis_client import check_redis_connectivity
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     storage_dirs = get_storage_manager().ensure_directories()
     db_ok, db_ms, db_detail = check_database_connectivity()
     redis_ok, redis_ms, redis_detail = check_redis_connectivity()
+    rules_health = get_rules_registry().health_check()
 
     logger.info(
         "Application startup complete",
@@ -41,6 +43,10 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
             "redis_healthy": redis_ok,
             "redis_latency_ms": redis_ms,
             "redis_detail": redis_detail,
+            "rules_engine_status": rules_health.status,
+            "rules_loaded_competitions": rules_health.loaded_competitions,
+            "rules_total": rules_health.total_rules,
+            "rules_ambiguities": rules_health.total_ambiguities,
         },
     )
     try:

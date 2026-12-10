@@ -1,0 +1,830 @@
+competition_id: 3d_animation_competition
+display_name: 3D Animation Competition
+short_code: 3DA
+category: 3D Motion & Rendering
+cup_points: 30
+description: >-
+  Participants must create an innovative 3D animation from a given base animation within a
+  specified duration, bringing natural phenomena to life with a 3D simulation. This is an
+  Online Group Event.
+event_type: Online Group Event
+event_mode: online_group
+
+source:
+  document_title: Inter IIT Cultural Meet 9.0 — Digital Arts Cup Official Rulebook
+  source_path: backend/rules/source/iicm_9.0_design_rulebook.pdf
+  event_dates: 25th to 29th December, 2026
+  venue: IIT Mandi
+  pages: [7, 8, 9]
+
+team_constraints:
+  teams_per_iit_min: 1
+  teams_per_iit_max: 1
+  teams_per_iit_display: "1 team per IIT"
+  participants_per_team_min: 1
+  participants_per_team_max: null
+  participants_display: "No Limit"
+  provenance:
+    competition_id: 3d_animation_competition
+    page: 7
+    rule_number: Header
+    original_text: "Number of teams per IIT: 1 | Number of Participants in a team: No Limit"
+    structured_interpretation: "Each IIT may submit 1 team with no upper limit on team size."
+    interpretation_type: explicit
+
+timing:
+  duration_display: "10-second final animation (online submission window Nov 28 – Dec 24, 2026)"
+  duration_hours: null
+  theme_disclosure: "10:00 am IST, November 28th, 2026 (header prints under 'Duration:')"
+  submission_deadline: "11:59 pm IST, December 24th, 2026 (printed verbatim in PDF as 'December 24nd, 2026')"
+  submission_deadline_status: allowed
+  submission_channel: "Google Form (final submission and daily screenshots)"
+  notes: "Rule 1 requires a 10-second 3D animation; Rule 12 (p.7) states 'The clip length will be the final submission length.' Header prints disclosure time under 'Duration:'."
+  provenance:
+    competition_id: 3d_animation_competition
+    page: 7
+    rule_number: Header / Rules 1 & 12
+    original_text: "Duration: Will be disclosed at 10:00 am IST, November 28th, 2026. | Submission Deadline: 11:59 pm IST, December 24nd, 2026. | 1. A 3D animation of 10 seconds is required for submission."
+    structured_interpretation: "Base animation/brief disclosed Nov 28, 2026 at 10:00 am IST; deadline Dec 24, 2026 at 11:59 pm IST; required animation length is 10 seconds."
+    interpretation_type: explicit
+
+file_formats:
+  explicitly_permitted_extensions:
+    - ".mp4"
+    - ".zip"
+  explicitly_prohibited_extensions: []
+  prohibited_content_types:
+    - "Any kind of image or still render as final submission"
+    - "2D artworks / 2D-only submissions"
+    - "AI generative tool outputs"
+  software_dependent_source_allowed: true
+  unspecified_extensions_policy: unspecified
+  archive_required: true
+  archive_format: ".zip"
+  notes: >-
+    Explicitly requires .mp4 for the final animation and .zip for the submission folder.
+    Original 3D software file format is software-dependent (not enumerated by extension) and
+    screenshot extensions are unspecified. Still images and 2D artworks are prohibited as
+    final submissions.
+  deliverables:
+    - deliverable_id: submission_zip
+      name: Submission ZIP Folder
+      required: true
+      status: allowed
+      description: "ZIP archive submitted via Google Form containing original software file, final .mp4 animation, >=3 work-stage screenshots, and daily screenshots."
+      permitted_extensions: [".zip"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires ZIP folder packaging."
+      packaging_location: zip_root
+      provenance:
+        competition_id: 3d_animation_competition
+        page: 7
+        rule_number: "8 & 9"
+        original_text: "8. Participants need to send the original software file that they have used, along with the final animation (.mp4) file of the same, with at least three stages of their work(screenshots) and the daily submission screenshots in a Zip folder. | 9. All entries should be submitted via Google Form"
+        structured_interpretation: "All deliverables must be bundled in a .zip folder submitted via Google Form."
+        interpretation_type: explicit
+
+    - deliverable_id: final_animation_mp4
+      name: Final 3D Animation (.mp4)
+      required: true
+      status: allowed
+      description: "10-second 3D animation in .mp4 format retaining all features, camera, and overall motion concept of the supplied base animation."
+      permitted_extensions: [".mp4"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires .mp4; still images and 2D artworks will not be accepted."
+      packaging_location: zip_root
+      provenance:
+        competition_id: 3d_animation_competition
+        page: 7
+        rule_number: "1 & 8"
+        original_text: "1. A 3D animation of 10 seconds is required for submission. Any kind of image or still render will not be considered. | 8. ...along with the final animation (.mp4) file of the same..."
+        structured_interpretation: "Must submit a 10-second 3D animation in .mp4 format."
+        interpretation_type: explicit
+
+    - deliverable_id: original_software_file
+      name: Original 3D Software File
+      required: true
+      status: conditional
+      description: "Original editable 3D project file from whichever software was used."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Specific 3D software file extensions (e.g. .blend, .ma, .c4d) are not enumerated in the rulebook."
+      packaging_location: zip_root
+      provenance:
+        competition_id: 3d_animation_competition
+        page: 7
+        rule_number: "8"
+        original_text: "8. Participants need to send the original software file that they have used, along with the final animation (.mp4) file of the same..."
+        structured_interpretation: "Requires the native project file of the software used; exact extensions are unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: work_stage_screenshots
+      name: At Least Three Work-Stage Screenshots
+      required: true
+      status: unspecified
+      description: "At least three stages of work (screenshots) included in the ZIP folder."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image extension is not specified."
+      packaging_location: zip_root
+      provenance:
+        competition_id: 3d_animation_competition
+        page: 7
+        rule_number: "8"
+        original_text: "with at least three stages of their work(screenshots) and the daily submission screenshots in a Zip folder."
+        structured_interpretation: "Must include at least 3 stage screenshots in the ZIP archive; image format is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: daily_screenshots
+      name: Daily Full-Screen Screenshots
+      required: true
+      status: unspecified
+      description: "One full-screen screenshot per team submitted daily via Google Form (open 30 minutes/day) and also included in the final ZIP folder."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image extension is not specified."
+      packaging_location: google_form
+      provenance:
+        competition_id: 3d_animation_competition
+        page: 8
+        rule_number: "12 (p.8) & 8 (p.7)"
+        original_text: "12. One full-screen screenshot per team to be submitted every day via Google Form, opened for 30 minutes per day, so that it can be matched with the screenshot's timestamp to avoid plagiarism."
+        structured_interpretation: "Daily timestamped full-screen screenshots submitted via Google Form (30 min window) and archived inside the final ZIP folder."
+        interpretation_type: explicit
+
+naming_conventions:
+  configured: false
+  status: unspecified
+  exact_patterns: []
+  regex_patterns: []
+  required_components: []
+  case_sensitive: null
+  file_specific_rules: []
+  notes: "Official file naming conventions have not yet been supplied for 3D Animation Competition; left unset by design."
+
+external_assets:
+  status: ambiguous
+  summary: >-
+    CONFIRMED CONTRADICTION BETWEEN PAGE 7 AND PAGE 8: Page 7 (Rules 5 & 6) states 'No external
+    material is allowed' and 'no external assets can be used for this event. Personal 3D Assets
+    are allowed.' Page 8 (Rules 14–18) subsequently allows pre-installed shaders/procedural
+    textures, non-unique utilities (HDRIs, generic noise maps), and modified external assets
+    (small props, PBR textures, animations) when significantly modified, credited, and described,
+    while restricting full models, pre-made scenes, and unique unmodified assets. Both clauses
+    are preserved separately with an ambiguity flag.
+  allowed_assets:
+    - "Personal 3D Assets (Page 7, Rule 6)"
+    - "Pre-installed shaders and procedural textures (Page 8, Rule 14)"
+    - "Non-unique utilities such as HDRIs for lighting and generic noise maps (Page 8, Rule 15)"
+  prohibited_assets:
+    - "All external material / external assets under general Page 7 clause (Rules 5 & 6 — contradicted by Page 8 Rule 16)"
+    - "Full models, pre-made scenes, or unique, unmodified assets created by someone else (Page 8, Rule 17)"
+  conditional_assets:
+    - "External assets such as small props, PBR textures, or animations ONLY IF significantly modified to integrate seamlessly, appropriately credited, and accompanied by a brief description of modifications (Page 8, Rules 16 & 18)"
+  declaration_required: true
+  declaration_notes: >-
+    Under Page 8 Rule 18, any permitted external assets must be clearly modified, appropriately
+    credited in the submission, and accompanied by a brief description of modifications made.
+  internet_inspiration_status: allowed
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Page 7 Rules 5–6 categorically prohibit external material/assets (permitting only personal 3D
+    assets), whereas Page 8 Rules 16–18 conditionally permit significantly modified external small
+    props, PBR textures, and animations with credit and modification descriptions.
+  related_rule_ids:
+    - 3d_animation_competition.no_external_material_general
+    - 3d_animation_competition.all_3d_no_external_assets_general
+    - 3d_animation_competition.builtin_shaders_and_procedural_textures
+    - 3d_animation_competition.non_unique_utilities
+    - 3d_animation_competition.external_assets_conditional
+    - 3d_animation_competition.external_assets_restricted
+    - 3d_animation_competition.external_assets_transparency
+
+ai_policy:
+  status: prohibited
+  generative_fill_prohibited: true
+  summary: "Use of any AI generative tool is not permitted."
+  related_rule_ids:
+    - 3d_animation_competition.ai_prohibition
+
+screenshot_requirements:
+  required: true
+  cadence: "One full-screen screenshot per team every day via Google Form, plus >=3 work-stage screenshots and daily screenshots bundled in final ZIP"
+  minimum_count: 3
+  per_laptop_minimum: null
+  per_project_minimum: null
+  submission_channel: "Google Form (open 30 minutes per day) + final ZIP archive"
+  capture_window_minutes: null
+  submission_window_minutes: null
+  delay_window_minutes: null
+  delay_penalty_points: null
+  daily_form_open_minutes: 30
+  full_screen_required: true
+  timestamp_visible_required: true
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Page 8 Rule 13 contains a printing error and boundary overlap:
+    'a. 1 to 5 missed = 5 Score Points deducted', 'b. 5 to 10 misses = 10 Score Points deducted',
+    'c. 5 to 10 misses = 10 Score Points deducted' (item c duplicates item b instead of stating
+    higher tiers or 'and so on').
+  related_rule_ids:
+    - 3d_animation_competition.daily_screenshots
+    - 3d_animation_competition.missing_screenshot_penalties
+
+penalties:
+  - penalty_id: 3d_animation_competition.penalty_missing_screenshots
+    name: Missing Screenshots Penalty
+    category: missing_screenshots
+    unit: screenshots
+    status: ambiguous
+    progressive_continuation: false
+    ambiguity_flag: true
+    ambiguity_notes: >-
+      Page 8 Rule 13 has both an overlap at 5 missed screenshots AND a verbatim typographical
+      duplication where sub-item c repeats '5 to 10 misses = 10 Score Points deducted' instead
+      of specifying >10 missed screenshots or 'and so on'.
+    tiers:
+      - label: "a. 1 to 5 missed"
+        min_value: 1
+        max_value: 5
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+        notes: "Overlaps with tier b at 5."
+      - label: "b. 5 to 10 misses"
+        min_value: 5
+        max_value: 10
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: "c. 5 to 10 misses (verbatim duplicate in PDF)"
+        min_value: 5
+        max_value: 10
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+        notes: "Printed verbatim as duplicate of tier b on PDF page 8; >10 missed tier is unspecified."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "13"
+      original_text: "13. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. 5 to 10 misses = 10 Score Points deducted"
+      structured_interpretation: "Preserves exact printed tiers including overlap at 5 and duplicate tier c; requires manual clarification for 5 missed and >10 missed screenshots."
+      interpretation_type: ambiguous
+
+  - penalty_id: 3d_animation_competition.penalty_late_submission
+    name: Late Final Submission Penalty
+    category: late_submission
+    unit: minutes
+    status: conditional
+    progressive_continuation: false
+    tiers:
+      - label: ">0 to 15 mins after deadline"
+        min_value: 0
+        max_value: 15
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: ">15 to 30 mins after deadline"
+        min_value: 15
+        max_value: 30
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: ">30 to 45 mins after deadline"
+        min_value: 30
+        max_value: 45
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 15
+        action: point_deduction
+      - label: ">45 mins"
+        min_value: 45
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+        notes: "Submission will not be accepted."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "20"
+      original_text: "20. Penalties for late submission are as follows: a. >0 to 15 mins after deadline = 5 Score Points deducted b. >15 to 30 mins after deadline = 10 Score Points deducted c. >30 to 45 mins after deadline = 15 Score Points deducted d. >45 mins = Submission will not be accepted."
+      structured_interpretation: "Late submission deducts 5/10/15 Score Points across 15-minute increments up to 45 minutes; rejected beyond 45 minutes."
+      interpretation_type: explicit
+
+  - penalty_id: 3d_animation_competition.penalty_base_animation_mismatch
+    name: Base Animation Non-Resemblance Discard
+    category: disqualification_trigger
+    unit: occurrence
+    status: prohibited
+    progressive_continuation: false
+    tiers:
+      - label: "Submission does not resemble base animation or is a 2D artwork"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "3"
+      original_text: "3. The final animation should contain all the features of the base animation. Submissions that do not resemble the base Animation will be discarded. 2D artworks will not be accepted."
+      structured_interpretation: "Submissions not resembling the supplied base animation or submitted as 2D artwork are discarded."
+      interpretation_type: explicit
+
+  - penalty_id: 3d_animation_competition.penalty_plagiarism_dq
+    name: Plagiarism Disqualification Risk
+    category: disqualification_trigger
+    unit: occurrence
+    status: prohibited
+    progressive_continuation: false
+    tiers:
+      - label: "Any sign of plagiarism"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: disqualification
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "10"
+      original_text: "10. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Detected plagiarism may result in disqualification."
+      interpretation_type: explicit
+
+judging_criteria:
+  - name: Creativity and Concept
+    weight_percent: 30
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 9
+      rule_number: Judging Criteria Table
+      original_text: "Creativity and Concept | 30%"
+      structured_interpretation: "Creativity and Concept accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Lighting and Texturing
+    weight_percent: 25
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 9
+      rule_number: Judging Criteria Table
+      original_text: "Lighting and Texturing | 25%"
+      structured_interpretation: "Lighting and Texturing accounts for 25% of total score."
+      interpretation_type: explicit
+  - name: Animation Technique
+    weight_percent: 30
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 9
+      rule_number: Judging Criteria Table
+      original_text: "Animation Technique | 30%"
+      structured_interpretation: "Animation Technique accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Technical Execution of Simulations
+    weight_percent: 15
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 9
+      rule_number: Judging Criteria Table
+      original_text: "Technical Execution of Simulations | 15%"
+      structured_interpretation: "Technical Execution of Simulations accounts for 15% of total score."
+      interpretation_type: explicit
+
+rules:
+  - rule_id: 3d_animation_competition.animation_duration_10s
+    title: 10-Second 3D Animation Required (No Still Renders)
+    category: content_restriction
+    status: conditional
+    summary: "A 3D animation of 10 seconds is required; images or still renders will not be considered."
+    conditions:
+      - "Final submission must be a 10-second 3D animation."
+      - "Still images or single-frame renders are rejected."
+    parameters:
+      required_duration_seconds: 10
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "1"
+      original_text: "1. A 3D animation of 10 seconds is required for submission. Any kind of image or still render will not be considered."
+      structured_interpretation: "Final entry must be a 10-second 3D video animation; still images are not accepted."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.base_animation_mp4
+    title: Base Animation Provided in MP4 Format
+    category: event_details
+    status: allowed
+    summary: "The base animation is provided in .mp4 video format."
+    parameters:
+      base_animation_format: ".mp4"
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "2"
+      original_text: "2. The base animation will be provided in a video (.mp4) file."
+      structured_interpretation: "Organizers supply the reference base animation as an .mp4 file."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.base_animation_retention
+    title: Must Retain All Base Animation Features (No 2D Artworks)
+    category: content_restriction
+    status: conditional
+    summary: "Final animation must contain all features of the base animation; non-resembling submissions are discarded and 2D artworks are not accepted."
+    conditions:
+      - "Retain all features of the supplied base animation."
+      - "Must be 3D (2D artworks not accepted)."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "3"
+      original_text: "3. The final animation should contain all the features of the base animation. Submissions that do not resemble the base Animation will be discarded. 2D artworks will not be accepted."
+      structured_interpretation: "Requires fidelity to all base animation features and prohibits 2D submissions."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.camera_and_motion_concept
+    title: Preserve Camera and Overall Motion Concept
+    category: content_restriction
+    status: conditional
+    summary: "Camera and overall motion concept must remain the same as the original idea; execution details may be altered."
+    conditions:
+      - "Preserve original camera and overall motion concept."
+      - "Execution details may be creatively altered."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "4"
+      original_text: "4. The camera and overall motion concept should remain the same as the original idea . Execution details may be altered."
+      structured_interpretation: "Camera trajectory and overall motion concept must match the base animation while allowing execution changes."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.no_external_material_general
+    title: General Prohibition on External Material and 2D Submissions (Page 7)
+    category: external_assets
+    status: ambiguous
+    summary: "Page 7 Rule 5 states no external material is allowed and 2D-only submissions will not be accepted."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Page 7 Rule 5 ('No external material is allowed') conflicts with Page 8 Rules 16–18,
+      which conditionally allow modified external assets (small props, PBR textures, animations)
+      when significantly modified, credited, and described.
+    conflicting_rule_ids:
+      - 3d_animation_competition.external_assets_conditional
+      - 3d_animation_competition.external_assets_transparency
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "5"
+      original_text: "5. No external material is allowed for the same and as stated earlier only 2D Submission will not be accepted."
+      structured_interpretation: "General ban on external material (Page 7); must be read alongside Page 8's specific conditional exceptions."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_animation_competition.all_3d_no_external_assets_general
+    title: 3D Assets Only & Personal 3D Assets Allowed (Page 7 General Clause)
+    category: external_assets
+    status: ambiguous
+    summary: "Elements should all be 3D assets; Page 7 Rule 6 states no external assets can be used while permitting Personal 3D Assets."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Page 7 Rule 6 ('no external assets can be used for this event. Personal 3D Assets are allowed.')
+      directly conflicts with Page 8 Rule 16, which allows significantly modified external small
+      props, PBR textures, and animations.
+    conflicting_rule_ids:
+      - 3d_animation_competition.external_assets_conditional
+      - 3d_animation_competition.external_assets_transparency
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "6"
+      original_text: "6. Elements in the final submission should all be 3D assets, and no external assets can be used for this event. Personal 3D Assets are allowed."
+      structured_interpretation: "Requires 3D assets and permits personal 3D assets, but its categorical ban on external assets conflicts with Page 8 Rule 16."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_animation_competition.compositing_other_software
+    title: Compositing in Other Software Allowed (e.g. After Effects)
+    category: software_hardware
+    status: allowed
+    summary: "Composition/compositing may be done using other software (e.g. After Effects; printed verbatim as 'Aer effects')."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "7"
+      original_text: "7. The composition can be done using other software. (e.g. Aer effects)"
+      structured_interpretation: "Post-production compositing in external tools such as After Effects is permitted."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.submission_deliverables
+    title: Required ZIP Package Contents (Original File, MP4, Stage & Daily Screenshots)
+    category: submission_requirements
+    status: conditional
+    summary: "Submit original software file, final .mp4 animation, >=3 stage screenshots, and daily submission screenshots inside a ZIP folder via Google Form."
+    conditions:
+      - "Include original 3D software file."
+      - "Include final animation in .mp4 format."
+      - "Include at least 3 stage screenshots."
+      - "Include daily submission screenshots."
+      - "Bundle all in a .zip folder and submit via Google Form."
+    parameters:
+      final_format: ".mp4"
+      archive_format: ".zip"
+      min_stage_screenshots: 3
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "8 & 9"
+      original_text: "8. Participants need to send the original software file that they have used, along with the final animation (.mp4) file of the same, with at least three stages of their work(screenshots) and the daily submission screenshots in a Zip folder. | 9. All entries should be submitted via Google Form"
+      structured_interpretation: "Mandates .zip submission via Google Form containing source project file, final .mp4, >=3 progress screenshots, and daily screenshots."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.plagiarism_dq
+    title: Plagiarism Prohibited (Disqualification)
+    category: plagiarism_and_integrity
+    status: prohibited
+    summary: "Any sign of plagiarism may lead to disqualification."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "10"
+      original_text: "10. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Plagiarism is prohibited and may cause disqualification."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.ai_prohibition
+    title: AI Generative Tools Prohibited (Internet Inspiration Allowed)
+    category: ai_policy
+    status: prohibited
+    summary: "Use of any AI generative tool is not permitted; taking inspiration from the internet is allowed."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "11 (p.7)"
+      original_text: "11. Use of any AI generative tool is not permitted. Taking inspiration from the internet is allowed."
+      structured_interpretation: "Prohibits all generative AI tools while allowing online creative inspiration."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.clip_length_matches_final
+    title: Clip Length Equals Final Submission Length
+    category: timing_and_deadline
+    status: conditional
+    summary: "The clip length will be the final submission length."
+    conditions:
+      - "Final submission length must match the supplied base clip length (10 seconds per Rule 1)."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "12 (p.7)"
+      original_text: "12. The clip length will be the final submission length."
+      structured_interpretation: "Final animation duration must match the base clip duration."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.sound_policy
+    title: Optional Sound (Video-Only Judging)
+    category: content_restriction
+    status: allowed
+    summary: "Sound may be added, but earns no extra points; judging is performed on video only."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "11 (p.8 — duplicate numbering in PDF)"
+      original_text: "11. Sound can be added, but it won't be considered for any extra points. Judging will be done on the video only."
+      structured_interpretation: "Audio tracks are permitted optionally without affecting judging score."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.daily_screenshots
+    title: Daily Full-Screen Screenshot via Google Form (30-Minute Window)
+    category: screenshot_requirements
+    status: conditional
+    summary: "One full-screen screenshot per team must be submitted daily via Google Form, open 30 minutes per day."
+    conditions:
+      - "Submit 1 full-screen timestamped screenshot per day."
+      - "Submit via Google Form during its daily 30-minute window."
+    parameters:
+      daily_form_open_minutes: 30
+      full_screen: true
+      channel: "Google Form"
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "12 (p.8 — duplicate numbering in PDF)"
+      original_text: "12. One full-screen screenshot per team to be submitted every day via Google Form, opened for 30 minutes per day, so that it can be matched with the screenshot's timestamp to avoid plagiarism."
+      structured_interpretation: "Requires daily timestamped full-screen screenshot via Google Form during the 30-minute daily window."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.missing_screenshot_penalties
+    title: Missing Screenshot Penalty Schedule (Duplicate & Overlapping Tiers on Page 8)
+    category: penalties
+    status: ambiguous
+    summary: "Page 8 Rule 13 prints 1–5 missed = 5 points, 5–10 missed = 10 points, and duplicates 5–10 missed = 10 points for tier c."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Tier a (1–5) and Tier b (5–10) overlap at 5 missed screenshots, AND Tier c verbatim repeats
+      '5 to 10 misses = 10 Score Points deducted' instead of defining penalties above 10 missed screenshots.
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "13"
+      original_text: "13. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. 5 to 10 misses = 10 Score Points deducted"
+      structured_interpretation: "Preserves exact printed tiers with ambiguity flag for 5 missed and >10 missed screenshots."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_animation_competition.builtin_shaders_and_procedural_textures
+    title: Pre-Installed Shaders and Procedural Textures Allowed
+    category: external_assets
+    status: allowed
+    summary: "Basic tools like shaders or procedural textures that come pre-installed with software are allowed."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "14"
+      original_text: "14. Basic tools like shaders or procedural textures that come pre-installed with your software are allowed."
+      structured_interpretation: "Built-in software shaders and procedural textures are explicitly permitted."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.non_unique_utilities
+    title: Non-Unique Utilities (HDRIs, Generic Noise Maps) Allowed
+    category: external_assets
+    status: allowed
+    summary: "Non-unique utilities like HDRIs for lighting or generic noise maps are allowed."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "15"
+      original_text: "15. Non-unique utilities like HDRIs for lighting or generic noise maps are allowed."
+      structured_interpretation: "HDRI lighting environments and generic noise maps are explicitly permitted."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.external_assets_conditional
+    title: Significantly Modified External Props, PBR Textures, and Animations Conditionally Allowed (Page 8)
+    category: external_assets
+    status: conditional
+    summary: "Page 8 Rule 16 conditionally permits external assets (small props, PBR textures, animations) only if significantly modified to integrate seamlessly into the scene."
+    conditions:
+      - "Limited to external assets such as small props, PBR textures, or animations."
+      - "Must be significantly modified to integrate seamlessly into the scene."
+      - "Must comply with Rule 18 crediting and modification description requirements."
+      - "Must not violate Rule 17 restriction on full models, pre-made scenes, or unique unmodified assets."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Page 8 Rule 16 conditionally permits modified external assets, conflicting with Page 7
+      Rules 5 & 6 ('No external material is allowed' / 'no external assets can be used').
+      Both clauses are preserved separately so reviewers can resolve precedence.
+    conflicting_rule_ids:
+      - 3d_animation_competition.no_external_material_general
+      - 3d_animation_competition.all_3d_no_external_assets_general
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "16"
+      original_text: "16. External assets (e.g., small props, pbr textures or animations), only if they are significantly modified to integrate them seamlessly into your scene, are allowed."
+      structured_interpretation: "Conditionally permits significantly modified small props, PBR textures, and animations (in tension with Page 7 Rules 5–6)."
+      interpretation_type: ambiguous
+
+  - rule_id: 3d_animation_competition.external_assets_restricted
+    title: Full Models, Pre-Made Scenes, and Unique Unmodified Assets Prohibited
+    category: external_assets
+    status: prohibited
+    summary: "Full models, pre-made scenes, or unique, unmodified assets created by someone else are restricted/prohibited."
+    parameters:
+      prohibited_types: ["full_models", "pre_made_scenes", "unique_unmodified_third_party_assets"]
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "17"
+      original_text: "17. Restricted: Full models, pre-made scenes, or unique, unmodified assets created by someone else"
+      structured_interpretation: "Strictly prohibits full third-party models, pre-made scenes, and unmodified unique assets."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.external_assets_transparency
+    title: External Asset Modification, Credit, and Description Requirement
+    category: external_assets
+    status: conditional
+    summary: "Used external assets must be clearly modified, appropriately credited, and accompanied by a brief description of modifications."
+    conditions:
+      - "Asset must be clearly modified to demonstrate creative input."
+      - "Asset must be appropriately credited in the submission."
+      - "Submission must include a brief description of the modifications made."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Operates under Page 8's conditional external-asset permission, which contrasts with Page 7's
+      blanket external-asset prohibition (Rules 5 & 6).
+    conflicting_rule_ids:
+      - 3d_animation_competition.no_external_material_general
+      - 3d_animation_competition.all_3d_no_external_assets_general
+    requires_manual_review: true
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "18"
+      original_text: "18. Transparency and Modification: If you use external assets, they must be: -Clearly modified to demonstrate your creative input. -Credited appropriately in your submission, along with a brief description of the modifications made."
+      structured_interpretation: "Mandates clear creative modification, proper attribution, and written modification notes for any permitted external assets."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.cl_meets_contact
+    title: Final Submission Issue Resolution via CL Meets
+    category: event_details
+    status: conditional
+    summary: "For any issues in the final submission of any team, first contact will be through CL meets."
+    conditions:
+      - "Escalation of final submission issues is routed first via Contingent Leader (CL) meets."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "19"
+      original_text: "19. For any issues in the final submission of any team ,the first contact will be through CL meets."
+      structured_interpretation: "Submission disputes or technical issues are first communicated through CL meets."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.late_submission_penalties
+    title: Late Submission Penalty Schedule (15-Minute Tiers up to 45 Minutes)
+    category: penalties
+    status: conditional
+    summary: "Late submissions deduct 5 points (>0-15m), 10 points (>15-30m), 15 points (>30-45m), and are rejected beyond 45 minutes."
+    conditions:
+      - "Submissions >45 minutes after deadline are not accepted."
+    parameters:
+      max_accepted_delay_minutes: 45
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 8
+      rule_number: "20"
+      original_text: "20. Penalties for late submission are as follows: a. >0 to 15 mins after deadline = 5 Score Points deducted b. >15 to 30 mins after deadline = 10 Score Points deducted c. >30 to 45 mins after deadline = 15 Score Points deducted d. >45 mins = Submission will not be accepted."
+      structured_interpretation: "Tiered late penalties in 15-minute increments up to 45 minutes; rejected beyond 45 minutes."
+      interpretation_type: explicit
+
+  - rule_id: 3d_animation_competition.naming_convention_unset
+    title: File Naming Convention Unspecified
+    category: file_naming
+    status: unspecified
+    summary: "No filename convention is supplied in the rulebook for 3D Animation Competition."
+    provenance:
+      competition_id: 3d_animation_competition
+      page: 7
+      rule_number: "8"
+      original_text: "8. Participants need to send the original software file that they have used, along with the final animation (.mp4) file of the same, with at least three stages of their work(screenshots) and the daily submission screenshots in a Zip folder."
+      structured_interpretation: "Filename conventions are not specified in the rulebook and remain unset."
+      interpretation_type: explicit
+
+ambiguities:
+  - ambiguity_id: 3d_animation_competition.amb_external_asset_conflict_p7_p8
+    competition_id: 3d_animation_competition
+    competition_name: 3D Animation Competition
+    title: Conflicting External Asset Policies Between Page 7 and Page 8
+    description: >-
+      Page 7 (Rules 5 & 6) states 'No external material is allowed' and 'no external assets can be
+      used for this event. Personal 3D Assets are allowed.' Page 8 (Rules 16–18) subsequently allows
+      external assets such as small props, PBR textures, and animations if significantly modified,
+      credited, and described, while restricting full models, pre-made scenes, and unique unmodified
+      assets. Both clauses are preserved separately without silently erasing either.
+    status: ambiguous
+    affected_rule_ids:
+      - 3d_animation_competition.no_external_material_general
+      - 3d_animation_competition.all_3d_no_external_assets_general
+      - 3d_animation_competition.external_assets_conditional
+      - 3d_animation_competition.external_assets_restricted
+      - 3d_animation_competition.external_assets_transparency
+    pages: [7, 8]
+    original_excerpts:
+      - "5. No external material is allowed for the same and as stated earlier only 2D Submission will not be accepted."
+      - "6. Elements in the final submission should all be 3D assets, and no external assets can be used for this event. Personal 3D Assets are allowed."
+      - "16. External assets (e.g., small props, pbr textures or animations), only if they are significantly modified to integrate them seamlessly into your scene, are allowed."
+      - "18. Transparency and Modification: If you use external assets, they must be: -Clearly modified to demonstrate your creative input. -Credited appropriately in your submission, along with a brief description of the modifications made."
+    recommended_manual_review_action: >-
+      Confirm with organizers that Page 8's specific conditional rules (Rules 14–18) supersede
+      Page 7's general prohibition (Rules 5–6), and manually review asset credit/modification notes.
+
+  - ambiguity_id: 3d_animation_competition.amb_missing_screenshot_duplicate_tier
+    competition_id: 3d_animation_competition
+    competition_name: 3D Animation Competition
+    title: Duplicate Tier and Boundary Overlap in Missing Screenshot Penalties (Page 8)
+    description: >-
+      Page 8 Rule 13 prints 'a. 1 to 5 missed = 5 Score Points deducted', 'b. 5 to 10 misses = 10
+      Score Points deducted', and 'c. 5 to 10 misses = 10 Score Points deducted'. The boundary value
+      5 appears in both a and b, and tier c is a printing duplicate of tier b rather than defining
+      penalties for >10 missed screenshots.
+    status: ambiguous
+    affected_rule_ids:
+      - 3d_animation_competition.missing_screenshot_penalties
+    pages: [8]
+    original_excerpts:
+      - "13. Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. 5 to 10 misses = 10 Score Points deducted"
+    recommended_manual_review_action: >-
+      Confirm the exact bracket boundaries at 5 missed screenshots and the penalty schedule for
+      more than 10 missed screenshots with organizers.

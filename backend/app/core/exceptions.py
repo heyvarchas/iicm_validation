@@ -39,6 +39,44 @@ class StoragePathError(AppException):
         )
 
 
+class CompetitionNotFoundError(AppException):
+    """Raised when a requested competition ID is not present in the rules registry."""
+
+    def __init__(self, competition_id: str) -> None:
+        super().__init__(
+            message=f"Competition '{competition_id}' was not found in the rules registry.",
+            status_code=404,
+            error_code="competition_not_found",
+            details={"competition_id": competition_id},
+        )
+
+
+class RuleNotFoundError(AppException):
+    """Raised when a requested rule ID is not present in the specified competition."""
+
+    def __init__(self, competition_id: str, rule_id: str) -> None:
+        super().__init__(
+            message=(
+                f"Rule '{rule_id}' was not found for competition '{competition_id}'."
+            ),
+            status_code=404,
+            error_code="rule_not_found",
+            details={"competition_id": competition_id, "rule_id": rule_id},
+        )
+
+
+class RulesEngineError(AppException):
+    """Raised when competition rule configurations fail to load or validate."""
+
+    def __init__(self, message: str, details: Any | None = None) -> None:
+        super().__init__(
+            message=message,
+            status_code=500,
+            error_code="rules_engine_error",
+            details=details,
+        )
+
+
 def _get_request_id(request: Request) -> str | None:
     return getattr(request.state, "request_id", None)
 

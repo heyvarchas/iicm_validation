@@ -1,0 +1,641 @@
+competition_id: design_marathon
+display_name: Design Marathon
+short_code: DMR
+category: Multi-Stage Design Sprint
+cup_points: 50
+description: >-
+  Design marathon is a continuous event where participants get to solve various projects
+  throughout the day. This is an Offline Group Event.
+event_type: Offline Group Event
+event_mode: offline_group
+
+source:
+  document_title: Inter IIT Cultural Meet 9.0 — Digital Arts Cup Official Rulebook
+  source_path: backend/rules/source/iicm_9.0_design_rulebook.pdf
+  event_dates: 25th to 29th December, 2026
+  venue: IIT Mandi
+  pages: [10, 11]
+
+team_constraints:
+  teams_per_iit_min: 1
+  teams_per_iit_max: 1
+  teams_per_iit_display: "1 team per IIT"
+  participants_per_team_min: 6
+  participants_per_team_max: 6
+  participants_display: "6 participants per team"
+  provenance:
+    competition_id: design_marathon
+    page: 10
+    rule_number: Header
+    original_text: "Number of teams per IIT: 1 | Number of Participants in a team: 6"
+    structured_interpretation: "Each IIT may field 1 team of 6 participants."
+    interpretation_type: explicit
+
+timing:
+  duration_display: "24 hours"
+  duration_hours: 24.0
+  theme_disclosure: "10:00 am IST, December 26th, 2026"
+  submission_deadline: "10:00 am IST, December 27th, 2026"
+  submission_deadline_status: allowed
+  submission_channel: "Main folder submission (instructions to be given later)"
+  notes: "Continuous 24-hour offline event at IIT Mandi; working space provided with no restriction on seating location."
+  provenance:
+    competition_id: design_marathon
+    page: 10
+    rule_number: Header
+    original_text: "Duration: 24 hours. | Theme: will be disclosed at 10:00 am IST, December 26th, 2026. | Submission Deadline: 10:00 am IST, December 27th, 2026."
+    structured_interpretation: "24-hour continuous offline event from 10:00 am IST Dec 26, 2026 to 10:00 am IST Dec 27, 2026."
+    interpretation_type: explicit
+
+project_categories:
+  - Poster making
+  - UI/UX design
+  - Logo designing
+  - Comic design
+  - Sculpting
+  - Promo video
+  - Product Design
+  - Graphic Design
+  - AR
+  - Branding
+
+file_formats:
+  explicitly_permitted_extensions:
+    - ".psd"
+    - ".ai"
+    - ".jpeg"
+    - ".zip"
+  explicitly_prohibited_extensions: []
+  prohibited_content_types:
+    - "GenAI (Generative AI)"
+    - "Plagiarized content"
+  software_dependent_source_allowed: true
+  unspecified_extensions_policy: unspecified
+  archive_required: true
+  archive_format: ".zip"
+  notes: >-
+    Explicitly mentions .psd, .ai (plus 'etc' for original files of whatever software was used),
+    .jpeg for deliverables, and .zip for packaging. File formats for non-2D project categories
+    listed in Rule 3 (such as sculpting, promo video, AR, UI/UX prototypes) are not explicitly
+    enumerated and remain unspecified rather than assumed permitted.
+  deliverables:
+    - deliverable_id: submission_zip
+      name: Submission ZIP Folder
+      required: true
+      status: allowed
+      description: "ZIP folder containing final draft & description and a separate subfolder containing raw files."
+      permitted_extensions: [".zip"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly requires ZIP packaging."
+      packaging_location: zip_root
+      provenance:
+        competition_id: design_marathon
+        page: 10
+        rule_number: "6"
+        original_text: "6. The submission should be in the form of a Zip folder containing the final draft & description and a separate subfolder containing raw files."
+        structured_interpretation: "Submission must be packaged as a .zip folder containing final draft, description, and a separate raw-files subfolder."
+        interpretation_type: explicit
+
+    - deliverable_id: original_software_file
+      name: Original Software File (.psd, .ai, etc.)
+      required: true
+      status: conditional
+      description: "Original editable project file (.psd, .ai, etc.) from the software used for each attempted project."
+      permitted_extensions: [".psd", ".ai"]
+      prohibited_extensions: []
+      extension_status: conditional
+      extension_notes: "Explicitly mentions .psd and .ai; other native formats allowed conditionally via 'etc' when matching software used."
+      packaging_location: zip_raw_subfolder
+      provenance:
+        competition_id: design_marathon
+        page: 10
+        rule_number: "4"
+        original_text: "4. Participants need to send their work in the original file (.psd, .ai, etc) that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+        structured_interpretation: "Requires native editable source file (.psd, .ai, or native format of software used)."
+        interpretation_type: explicit
+
+    - deliverable_id: final_jpeg
+      name: Corresponding JPEG Export (.jpeg)
+      required: true
+      status: allowed
+      description: "Corresponding .jpeg file of the work."
+      permitted_extensions: [".jpeg"]
+      prohibited_extensions: []
+      extension_status: allowed
+      extension_notes: "Explicitly specifies .jpeg; non-2D category deliverables (promo video, AR, sculpting) have unspecified export formats."
+      packaging_location: zip_root
+      provenance:
+        competition_id: design_marathon
+        page: 10
+        rule_number: "4"
+        original_text: "4. Participants need to send their work in the original file (.psd, .ai, etc) that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+        structured_interpretation: "Requires .jpeg export of submitted work."
+        interpretation_type: explicit
+
+    - deliverable_id: project_description
+      name: Project Description
+      required: true
+      status: unspecified
+      description: "Description bundled alongside the final draft in the ZIP folder."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "File format and word count for description are not specified."
+      packaging_location: zip_root
+      provenance:
+        competition_id: design_marathon
+        page: 10
+        rule_number: "6"
+        original_text: "6. The submission should be in the form of a Zip folder containing the final draft & description and a separate subfolder containing raw files."
+        structured_interpretation: "Description must accompany final draft inside the ZIP; file extension is unspecified."
+        interpretation_type: explicit
+
+    - deliverable_id: work_stages_and_screenshots
+      name: Work Stages & Progress Screenshots (>=18 Total, 3/Laptop, >=3/Project)
+      required: true
+      status: unspecified
+      description: "At least 3 stages of work per project and overall at least 18 screenshots per IIT (3 on each laptop, minimum 3 screenshots per project)."
+      permitted_extensions: []
+      prohibited_extensions: []
+      extension_status: unspecified
+      extension_notes: "Screenshot image extension is not specified in the rulebook."
+      packaging_location: zip_raw_subfolder
+      provenance:
+        competition_id: design_marathon
+        page: 10
+        rule_number: "4 & 8"
+        original_text: "4. ...with at least three stages of their work. | 8. Overall, at least 18 screenshots from each IIT to be submitted, 3 on each laptop. Minimum of 3 Screenshots per project."
+        structured_interpretation: "Requires >=18 screenshots per IIT (3 per laptop for 6 participants) and >=3 screenshots/stages per attempted project; image format is unspecified."
+        interpretation_type: explicit
+
+naming_conventions:
+  configured: false
+  status: unspecified
+  exact_patterns: []
+  regex_patterns: []
+  required_components: []
+  case_sensitive: null
+  file_specific_rules: []
+  notes: "Rule 7 states 'The main folder should be submitted. Instructions for submission will be given later.' Naming conventions remain unset."
+  provenance:
+    competition_id: design_marathon
+    page: 10
+    rule_number: "7"
+    original_text: "7. The main folder should be submitted. Instructions for submission will be given later."
+    structured_interpretation: "Folder naming and submission portal instructions are deferred by organizers and remain unspecified."
+    interpretation_type: explicit
+
+external_assets:
+  status: allowed
+  summary: "Use of external assets is explicitly allowed, while plagiarism and GenAI are strictly prohibited."
+  allowed_assets:
+    - "External assets (explicitly allowed by Rule 10)"
+  prohibited_assets:
+    - "GenAI / Generative AI outputs (Rule 10)"
+    - "Plagiarized works (Rule 5)"
+  conditional_assets: []
+  declaration_required: false
+  declaration_notes: "No external asset declaration mechanism is specified in pages 10–11."
+  internet_inspiration_status: unspecified
+  ambiguity_flag: false
+  related_rule_ids:
+    - design_marathon.external_assets_allowed
+    - design_marathon.external_assets_and_genai_policy
+    - design_marathon.plagiarism_dq
+
+ai_policy:
+  status: prohibited
+  generative_fill_prohibited: true
+  summary: "Use of 'GenAI' is strictly prohibited."
+  related_rule_ids:
+    - design_marathon.external_assets_and_genai_policy
+
+screenshot_requirements:
+  required: true
+  cadence: "At least 18 screenshots total per IIT (3 on each laptop) and minimum 3 screenshots per attempted project"
+  minimum_count: 18
+  per_laptop_minimum: 3
+  per_project_minimum: 3
+  submission_channel: "Included in submission folder (submission instructions to be given later)"
+  capture_window_minutes: null
+  submission_window_minutes: null
+  delay_window_minutes: null
+  delay_penalty_points: null
+  daily_form_open_minutes: null
+  full_screen_required: null
+  timestamp_visible_required: null
+  ambiguity_flag: true
+  ambiguity_notes: >-
+    Rule 9 missing screenshot penalty brackets overlap at exactly 5 missed screenshots
+    ('1 to 5 missed = 5 Score Points' vs '5 to 10 misses = 10 Score Points').
+  related_rule_ids:
+    - design_marathon.screenshot_count
+    - design_marathon.missing_screenshot_penalties
+
+penalties:
+  - penalty_id: design_marathon.penalty_missing_screenshots
+    name: Missing Screenshots Penalty
+    category: missing_screenshots
+    unit: screenshots
+    status: ambiguous
+    progressive_continuation: true
+    continuation_formula_note: "Rulebook prints '1 to 5 missed = 5 Score Points', '5 to 10 misses = 10 Score Points', 'and so on' — boundary value 5 overlaps both brackets."
+    ambiguity_flag: true
+    ambiguity_notes: "Boundary overlap at exactly 5 missed screenshots between Tier a ('1 to 5 missed') and Tier b ('5 to 10 misses')."
+    tiers:
+      - label: "1 to 5 missed"
+        min_value: 1
+        max_value: 5
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+        notes: "Overlaps with Tier b at value 5."
+      - label: "5 to 10 misses"
+        min_value: 5
+        max_value: 10
+        min_inclusive: true
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+        notes: "Overlaps with Tier a at value 5."
+      - label: "and so on"
+        min_value: 11
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: progressive_continuation
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "9"
+      original_text: "9.Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing screenshots incur 5 points for 1–5 missed and 10 points for 5–10 missed, continuing progressively; exact boundary at 5 is ambiguous."
+      interpretation_type: ambiguous
+
+  - penalty_id: design_marathon.penalty_late_submission
+    name: Late Final Submission Penalty
+    category: late_submission
+    unit: minutes
+    status: conditional
+    progressive_continuation: false
+    tiers:
+      - label: ">0 to 15 mins after deadline"
+        min_value: 0
+        max_value: 15
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 5
+        action: point_deduction
+      - label: ">15 to 30 mins after deadline"
+        min_value: 15
+        max_value: 30
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 10
+        action: point_deduction
+      - label: ">30 to 45 mins after deadline"
+        min_value: 30
+        max_value: 45
+        min_inclusive: false
+        max_inclusive: true
+        points_deducted: 15
+        action: point_deduction
+      - label: ">45 mins"
+        min_value: 45
+        max_value: null
+        min_inclusive: false
+        max_inclusive: false
+        points_deducted: null
+        action: submission_rejected
+        notes: "Submission will not be accepted."
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "12"
+      original_text: "12.Penalties for late submission are as follows: a. >0 to 15 mins after deadline = 5 Score Points deducted b. >15 to 30 mins after deadline = 10 Score Points deducted c. >30 to 45 mins after deadline = 15 Score Points deducted d. >45 mins = Submission will not be accepted."
+      structured_interpretation: "Late submission deducts 5/10/15 Score Points across 15-minute increments up to 45 minutes; rejected beyond 45 minutes."
+      interpretation_type: explicit
+
+  - penalty_id: design_marathon.penalty_plagiarism_dq
+    name: Plagiarism Disqualification Risk
+    category: disqualification_trigger
+    unit: occurrence
+    status: prohibited
+    progressive_continuation: false
+    tiers:
+      - label: "Any sign of plagiarism"
+        min_value: 1
+        max_value: null
+        min_inclusive: true
+        max_inclusive: false
+        points_deducted: null
+        action: disqualification
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "5"
+      original_text: "5. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Detected plagiarism may lead to disqualification."
+      interpretation_type: explicit
+
+judging_criteria:
+  - name: Creativity and Concept
+    weight_percent: 30
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: Judging Criteria Table
+      original_text: "Creativity and Concept | 30%"
+      structured_interpretation: "Creativity and Concept accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Aesthetics
+    weight_percent: 30
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: Judging Criteria Table
+      original_text: "Aesthetics | 30%"
+      structured_interpretation: "Aesthetics accounts for 30% of total score."
+      interpretation_type: explicit
+  - name: Finishing
+    weight_percent: 20
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: Judging Criteria Table
+      original_text: "Finishing | 20%"
+      structured_interpretation: "Finishing accounts for 20% of total score."
+      interpretation_type: explicit
+  - name: Utility and Incorporation of Theme
+    weight_percent: 20
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: Judging Criteria Table
+      original_text: "Utility and Incorporation of theme | 20%"
+      structured_interpretation: "Utility and Incorporation of theme accounts for 20% of total score."
+      interpretation_type: explicit
+
+rules:
+  - rule_id: design_marathon.project_selection
+    title: Attempt Any Number of Provided Projects
+    category: event_details
+    status: allowed
+    summary: "A list of projects will be given to teams, out of which they can attempt any number of projects."
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "1"
+      original_text: "1. A list of projects will be given to the teams, out of which they can attempt any number of projects."
+      structured_interpretation: "Teams choose how many projects from the provided list to attempt."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.problem_statement_weights
+    title: Individual Problem Statement Weightages Disclosed
+    category: judging
+    status: conditional
+    summary: "Individual weightage of all problem statements (PS) will be mentioned."
+    conditions:
+      - "Scoring incorporates per-PS weightages disclosed with the problem statements."
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "2"
+      original_text: "2. Individual weightage of all PS will be mentioned."
+      structured_interpretation: "Each project prompt carries a disclosed score weightage."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.project_categories
+    title: Permitted Project Categories
+    category: event_details
+    status: allowed
+    summary: "Projects may span poster making, UI/UX design, logo designing, comic design, sculpting, promo video, Product Design, Graphic Design, AR, and Branding."
+    parameters:
+      categories:
+        - "Poster making"
+        - "UI/UX design"
+        - "Logo designing"
+        - "Comic design"
+        - "Sculpting"
+        - "Promo video"
+        - "Product Design"
+        - "Graphic Design"
+        - "AR"
+        - "Branding"
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "3"
+      original_text: "3. The projects can be poster making, UI UX design, logo designing, comic design, sculpting, promo video, Product Design, Graphic Design,AR and Branding."
+      structured_interpretation: "Defines the 10 possible project categories teams may encounter during the marathon."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.source_and_jpeg_formats
+    title: Original Software File, JPEG, and Three Work Stages Required
+    category: file_format
+    status: conditional
+    summary: "Submit original software file (.psd, .ai, etc.), corresponding .jpeg file, and at least three stages of work."
+    conditions:
+      - "Submit native original file (.psd, .ai, or equivalent for software used)."
+      - "Submit corresponding .jpeg file."
+      - "Submit at least 3 stages of work."
+    parameters:
+      explicit_extensions: [".psd", ".ai", ".jpeg"]
+      software_dependent_source_allowed: true
+      min_work_stages: 3
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 3 lists non-2D project categories such as sculpting, promo video, and AR, whereas
+      Rule 4 only specifies 'original file (.psd, .ai, etc)' and '.jpeg file'. Export formats for
+      video, 3D sculpt, and AR deliverables are not explicitly stated.
+    requires_manual_review: true
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "4"
+      original_text: "4. Participants need to send their work in the original file (.psd, .ai, etc) that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+      structured_interpretation: "Requires original software file and .jpeg output plus >=3 work stages; output extensions for non-2D categories (promo video, AR, sculpting) remain unspecified."
+      interpretation_type: ambiguous
+
+  - rule_id: design_marathon.plagiarism_dq
+    title: Plagiarism Prohibited (Disqualification)
+    category: plagiarism_and_integrity
+    status: prohibited
+    summary: "Any sign of plagiarism may lead to disqualification."
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "5"
+      original_text: "5. Any sign of plagiarism may lead to disqualification."
+      structured_interpretation: "Plagiarism is prohibited and may lead to disqualification."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.zip_folder_structure
+    title: ZIP Folder with Final Draft, Description, and Separate Raw-Files Subfolder
+    category: submission_requirements
+    status: conditional
+    summary: "Submission must be a ZIP folder containing final draft & description and a separate subfolder containing raw files."
+    conditions:
+      - "Packaged as a .zip folder."
+      - "Contains final draft and description."
+      - "Contains a separate subfolder with raw files."
+    parameters:
+      archive_format: ".zip"
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "6"
+      original_text: "6. The submission should be in the form of a Zip folder containing the final draft & description and a separate subfolder containing raw files."
+      structured_interpretation: "Mandates .zip submission containing final draft, description, and separate raw-files subfolder."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.submission_instructions_deferred
+    title: Main Folder Submission Instructions Deferred
+    category: file_naming
+    status: unspecified
+    summary: "The main folder should be submitted; submission and naming instructions will be given later."
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "7"
+      original_text: "7. The main folder should be submitted. Instructions for submission will be given later."
+      structured_interpretation: "Exact naming and upload instructions are deferred and remain unspecified."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.screenshot_count
+    title: Minimum 18 Screenshots per IIT (3 per Laptop, >=3 per Project)
+    category: screenshot_requirements
+    status: conditional
+    summary: "Overall, at least 18 screenshots from each IIT must be submitted (3 on each laptop), with a minimum of 3 screenshots per project."
+    conditions:
+      - "At least 18 screenshots total per IIT."
+      - "At least 3 screenshots on each laptop."
+      - "At least 3 screenshots per attempted project."
+    parameters:
+      min_total_screenshots: 18
+      min_screenshots_per_laptop: 3
+      min_screenshots_per_project: 3
+    provenance:
+      competition_id: design_marathon
+      page: 10
+      rule_number: "8"
+      original_text: "8. Overall, at least 18 screenshots from each IIT to be submitted, 3 on each laptop. Minimum of 3 Screenshots per project."
+      structured_interpretation: "Requires >=18 screenshots total, >=3 per laptop, and >=3 per project."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.missing_screenshot_penalties
+    title: Missing Screenshot Penalty Schedule (Overlapping Boundary at 5)
+    category: penalties
+    status: ambiguous
+    summary: "1–5 missed screenshots deduct 5 Score Points, 5–10 missed deduct 10 Score Points, and so on."
+    ambiguity_flag: true
+    ambiguity_reason: >-
+      Rule 9 lists 'a. 1 to 5 missed = 5 Score Points deducted' and 'b. 5 to 10 misses = 10 Score
+      Points deducted', overlapping at exactly 5 missed screenshots.
+    requires_manual_review: true
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "9"
+      original_text: "9.Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+      structured_interpretation: "Missing screenshots deduct 5 points for 1–5 missed and 10 points for 5–10 missed, continuing progressively; exact boundary at 5 is ambiguous."
+      interpretation_type: ambiguous
+
+  - rule_id: design_marathon.external_assets_and_genai_policy
+    title: External Assets Allowed; GenAI Strictly Prohibited
+    category: ai_policy
+    status: prohibited
+    summary: "While the use of external assets is allowed, use of 'GenAI' is strictly prohibited."
+    parameters:
+      external_assets_allowed: true
+      genai_prohibited: true
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "10"
+      original_text: "10.While the use of external assets is allowed, use of “GenAI” is strictly prohibited."
+      structured_interpretation: "Permits external assets but strictly prohibits all generative AI ('GenAI')."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.external_assets_allowed
+    title: External Assets Explicitly Allowed
+    category: external_assets
+    status: allowed
+    summary: "Use of external assets is allowed in Design Marathon (subject to plagiarism and GenAI bans)."
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "10"
+      original_text: "10.While the use of external assets is allowed, use of “GenAI” is strictly prohibited."
+      structured_interpretation: "External assets are explicitly permitted, provided they are neither plagiarized nor GenAI-generated."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.working_space_seating
+    title: Working Space Provided at IIT Mandi (Unrestricted Seating)
+    category: event_details
+    status: allowed
+    summary: "Participants are given working space at IIT Mandi, with no restriction on seating location."
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "11"
+      original_text: "11.Participants will be given working space at IIT Mandi. While there is no restriction on the seating location."
+      structured_interpretation: "Venue workspace is provided at IIT Mandi; teams are not restricted to fixed seats."
+      interpretation_type: explicit
+
+  - rule_id: design_marathon.late_submission_penalties
+    title: Late Submission Penalty Schedule (15-Minute Tiers up to 45 Minutes)
+    category: penalties
+    status: conditional
+    summary: "Late submissions deduct 5 points (>0-15m), 10 points (>15-30m), 15 points (>30-45m), and are rejected beyond 45 minutes."
+    conditions:
+      - "Submissions >45 minutes after deadline are not accepted."
+    parameters:
+      max_accepted_delay_minutes: 45
+    provenance:
+      competition_id: design_marathon
+      page: 11
+      rule_number: "12"
+      original_text: "12.Penalties for late submission are as follows: a. >0 to 15 mins after deadline = 5 Score Points deducted b. >15 to 30 mins after deadline = 10 Score Points deducted c. >30 to 45 mins after deadline = 15 Score Points deducted d. >45 mins = Submission will not be accepted."
+      structured_interpretation: "Tiered late penalties in 15-minute increments up to 45 minutes; rejected beyond 45 minutes."
+      interpretation_type: explicit
+
+ambiguities:
+  - ambiguity_id: design_marathon.amb_missing_screenshot_boundary_5
+    competition_id: design_marathon
+    competition_name: Design Marathon
+    title: Overlapping Penalty Bracket at 5 Missed Screenshots
+    description: >-
+      Rule 9 states 'a. 1 to 5 missed = 5 Score Points deducted' and 'b. 5 to 10 misses = 10 Score
+      Points deducted'. Exactly 5 missed screenshots falls into both tiers.
+    status: ambiguous
+    affected_rule_ids:
+      - design_marathon.missing_screenshot_penalties
+    pages: [11]
+    original_excerpts:
+      - "9.Penalties for missing screenshots: a. 1 to 5 missed = 5 Score Points deducted b. 5 to 10 misses = 10 Score Points deducted c. and so on."
+    recommended_manual_review_action: >-
+      Confirm with organizers whether 5 missed screenshots incurs 5 points or 10 points deduction.
+
+  - ambiguity_id: design_marathon.amb_non_2d_deliverable_formats
+    competition_id: design_marathon
+    competition_name: Design Marathon
+    title: Deliverable Formats for Non-2D Project Categories Unspecified
+    description: >-
+      Rule 3 includes sculpting, promo video, and AR among possible project categories, while
+      Rule 4 only explicitly names '.psd, .ai, etc' and '.jpeg'. Expected export formats for
+      video, 3D, or AR deliverables are not specified in the rulebook.
+    status: requires_manual_review
+    affected_rule_ids:
+      - design_marathon.project_categories
+      - design_marathon.source_and_jpeg_formats
+    pages: [10]
+    original_excerpts:
+      - "3. The projects can be poster making, UI UX design, logo designing, comic design, sculpting, promo video, Product Design, Graphic Design,AR and Branding."
+      - "4. Participants need to send their work in the original file (.psd, .ai, etc) that they have used, along with the .jpeg file of the same, with at least three stages of their work."
+    recommended_manual_review_action: >-
+      Verify per-category deliverable formats from the problem statements disclosed on Dec 26, 2026
+      rather than hardcoding assumed extensions for promo video, AR, or sculpting projects.

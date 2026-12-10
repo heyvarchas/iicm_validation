@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useBackendHealth } from './hooks/useBackendHealth';
+import { useCompetitions } from './hooks/useCompetitions';
 import { AppLayout } from './layouts/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -9,6 +10,7 @@ import type { NavSectionId } from './types/navigation';
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('dashboard');
   const backend = useBackendHealth();
+  const competitions = useCompetitions();
 
   return (
     <AppLayout
@@ -17,9 +19,13 @@ export function App() {
       backend={backend}
     >
       {activeSection === 'dashboard' ? (
-        <DashboardPage backend={backend} />
+        <DashboardPage backend={backend} competitions={competitions} />
       ) : (
-        <PlaceholderPage section={activeSection} backend={backend} />
+        <PlaceholderPage
+          section={activeSection}
+          backend={backend}
+          competitions={competitions}
+        />
       )}
     </AppLayout>
   );

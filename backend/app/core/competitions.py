@@ -26,7 +26,7 @@ class CompetitionProfile:
     name: str
     short_code: str
     category: str
-    rules_configured: bool = False
+    rules_configured: bool = True
 
 
 COMPETITION_REGISTRY: dict[CompetitionKey, CompetitionProfile] = {
