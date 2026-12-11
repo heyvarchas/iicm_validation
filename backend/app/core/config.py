@@ -116,10 +116,32 @@ class Settings(BaseSettings):
     ai_assessment_local_ml_calibrated: bool = Field(default=False)
     ai_assessment_detector_timeout_seconds: float = Field(default=20.0, gt=0.5)
 
+    # Itch 6 Rule-Based Compliance Evaluation & Reporting Configuration
+    compliance_evaluation_enabled: bool = Field(default=True)
+    compliance_auto_chain_after_stage5: bool = Field(default=True)
+    compliance_ai_red_flag_threshold: float = Field(default=70.0, ge=0.0, le=100.0)
+
+    # Itch 7 Organizer Evidence Management Configuration
+    evidence_max_upload_size_mb: int = Field(default=250, ge=1)
+    evidence_max_pack_files: int = Field(default=200, ge=1)
+    evidence_max_pack_extracted_mb: int = Field(default=512, ge=1)
+    evidence_stock_dhash_threshold: int = Field(default=8, ge=0, le=64)
+    evidence_default_event_name: str = Field(default="Inter IIT Cultural Meet 9.0")
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def ai_assessment_max_file_size_bytes(self) -> int:
         return self.ai_assessment_max_file_size_mb * 1024 * 1024
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def evidence_max_upload_size_bytes(self) -> int:
+        return self.evidence_max_upload_size_mb * 1024 * 1024
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def evidence_max_pack_extracted_bytes(self) -> int:
+        return self.evidence_max_pack_extracted_mb * 1024 * 1024
 
     @computed_field  # type: ignore[prop-decorator]
     @property

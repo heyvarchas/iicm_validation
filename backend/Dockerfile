@@ -26,7 +26,7 @@ COPY rules ./rules
 COPY tests ./tests
 
 # Create default storage mount target
-RUN mkdir -p /app/storage/uploads /app/storage/processed /app/storage/reports /app/storage/temp
+RUN mkdir -p /app/storage/uploads /app/storage/processed /app/storage/reports /app/storage/temp /app/storage/evidence
 
 EXPOSE 8000
 

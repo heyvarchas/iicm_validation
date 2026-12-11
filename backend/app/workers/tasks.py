@@ -10,8 +10,10 @@ from app.core.storage import get_storage_manager
 from app.database.init_db import init_db
 from app.database.session import SessionLocal
 from app.models.stage2 import Stage2Status
+from app.models.stage5 import Stage5RunStatus
 from app.models.submission import ProcessingEvent, SubmissionStatus
 from app.processing.ai_assessment.orchestrator import Stage5Processor
+from app.processing.compliance.evaluator import ComplianceEvaluator
 from app.processing.stage1.processor import Stage1Processor
 from app.processing.stage2.processor import Stage2Processor
 from app.rules.registry import get_rules_registry
@@ -48,6 +50,19 @@ def enqueue_stage5_submission_job(submission_id: str) -> str:
     queue = get_default_queue()
     job = queue.enqueue(
         run_stage5_submission_job,
+        submission_id,
+        job_timeout=settings.rq_job_timeout,
+        result_ttl=86400,
+    )
+    return str(job.id)
+
+
+def enqueue_compliance_evaluation_job(submission_id: str) -> str:
+    """Enqueue an Itch 6 rule-based compliance evaluation & reporting job on Redis/RQ."""
+    settings = get_settings()
+    queue = get_default_queue()
+    job = queue.enqueue(
+        run_compliance_evaluation_job,
         submission_id,
         job_timeout=settings.rq_job_timeout,
         result_ttl=86400,
@@ -269,6 +284,54 @@ def run_stage5_submission_job(submission_id: str) -> dict[str, str | int | None]
                 "red_flag_files": stage5_run.red_flag_files,
             },
         )
+
+        # Automatically chain Itch 6 compliance evaluation after Stage 5 completes
+        compliance_job_id: str | None = None
+        if (
+            settings.compliance_evaluation_enabled
+            and settings.compliance_auto_chain_after_stage5
+            and stage5_run.status
+            in (
+                Stage5RunStatus.COMPLETED.value,
+                Stage5RunStatus.COMPLETED_WITH_WARNINGS.value,
+            )
+        ):
+            try:
+                compliance_job_id = enqueue_compliance_evaluation_job(submission_id)
+                db.add(
+                    ProcessingEvent(
+                        submission_id=submission_id,
+                        stage="compliance",
+                        event_type="compliance_job_enqueued",
+                        level="info",
+                        message=(
+                            f"Automatically queued Itch 6 compliance evaluation RQ job "
+                            f"'{compliance_job_id}' after Stage 5 completion."
+                        ),
+                        details_json={"job_id": compliance_job_id, "stage5_run_id": stage5_run.id},
+                    )
+                )
+                db.commit()
+                logger.info(
+                    "Chained Itch 6 compliance evaluation job after Stage 5 completion",
+                    extra={"submission_id": submission_id, "compliance_job_id": compliance_job_id},
+                )
+            except Exception as exc:
+                logger.exception(
+                    "Failed to enqueue Itch 6 compliance evaluation job after Stage 5 completion",
+                    extra={"submission_id": submission_id},
+                )
+                db.add(
+                    ProcessingEvent(
+                        submission_id=submission_id,
+                        stage="compliance",
+                        event_type="compliance_job_enqueue_failed",
+                        level="error",
+                        message=f"Failed to enqueue compliance evaluation job: {exc.__class__.__name__}: {exc}",
+                    )
+                )
+                db.commit()
+
         return {
             "submission_id": submission_id,
             "stage5_run_id": stage5_run.id,
@@ -279,6 +342,67 @@ def run_stage5_submission_job(submission_id: str) -> dict[str, str | int | None]
             "not_assessable_files": stage5_run.not_assessable_files,
             "failed_files": stage5_run.failed_files,
             "red_flag_files": stage5_run.red_flag_files,
+            "compliance_job_id": compliance_job_id,
+        }
+    finally:
+        db.close()
+
+
+def run_compliance_evaluation_job(submission_id: str) -> dict[str, str | int | None]:
+    """
+    RQ worker entrypoint executing Itch 6 rule-based compliance evaluation
+    and generating the final PDF & JSON submission compliance reports.
+    """
+    init_db()
+    storage = get_storage_manager()
+    storage.ensure_directories()
+    settings = get_settings()
+    rules_registry = get_rules_registry()
+
+    evaluator = ComplianceEvaluator(
+        storage=storage,
+        rules_registry=rules_registry,
+        settings=settings,
+    )
+
+    logger.info(
+        "RQ worker starting Itch 6 compliance evaluation job",
+        extra={"submission_id": submission_id},
+    )
+    db = SessionLocal()
+    try:
+        try:
+            from rq import get_current_job
+
+            current_job = get_current_job()
+            rq_job_id = str(current_job.id) if current_job else None
+        except Exception:
+            rq_job_id = None
+
+        run = evaluator.evaluate_submission(db, submission_id, job_id=rq_job_id)
+        logger.info(
+            "RQ worker completed Itch 6 compliance evaluation job",
+            extra={
+                "submission_id": submission_id,
+                "compliance_run_id": run.id,
+                "evaluation_status": run.evaluation_status,
+                "overall_status": run.overall_status,
+                "confirmed_violations": run.confirmed_violations,
+                "potential_violations": run.potential_violations,
+                "manual_review_findings": run.manual_review_findings,
+            },
+        )
+        return {
+            "submission_id": submission_id,
+            "compliance_run_id": run.id,
+            "evaluation_status": run.evaluation_status,
+            "overall_status": run.overall_status,
+            "total_applicable_rules": run.total_applicable_rules,
+            "compliant_rules": run.compliant_rules,
+            "confirmed_violations": run.confirmed_violations,
+            "potential_violations": run.potential_violations,
+            "manual_review_findings": run.manual_review_findings,
+            "not_verifiable_rules": run.not_verifiable_rules,
         }
     finally:
         db.close()

@@ -14,7 +14,7 @@ export interface CompetitionOption {
 }
 
 export interface PipelineStageInfo {
-  stageNumber: 1 | 2 | 3;
+  stageNumber: 1 | 2 | 3 | 4;
   title: string;
   summary: string;
   capabilities: string[];

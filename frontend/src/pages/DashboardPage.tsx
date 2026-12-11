@@ -18,6 +18,7 @@ import { SAMPLE_DASHBOARD_METRICS } from '../utils/competitions';
 interface DashboardPageProps {
   backend: BackendHealthHookResult;
   competitions: CompetitionsHookResult;
+  onOpenEvidenceWorkspace?: () => void;
 }
 
 const METRIC_ICONS = {
@@ -27,7 +28,11 @@ const METRIC_ICONS = {
   reports: FileBarChart2,
 } as const;
 
-export function DashboardPage({ backend, competitions }: DashboardPageProps) {
+export function DashboardPage({
+  backend,
+  competitions,
+  onOpenEvidenceWorkspace,
+}: DashboardPageProps) {
   return (
     <div className="space-y-6">
       {/* Welcome Header */}
@@ -45,10 +50,20 @@ export function DashboardPage({ backend, competitions }: DashboardPageProps) {
             multi-stage audit pipelines.
           </p>
         </div>
-        <div className="shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-md border border-slate-800 bg-surface px-3 py-1.5 font-mono text-xs text-emerald-300">
-            Stages 1, 2 &amp; 5 Active · Itch 5
+            Stages 1, 2, 5, Compliance &amp; Evidence Active · Itch 7
           </span>
+          {onOpenEvidenceWorkspace && (
+            <button
+              type="button"
+              onClick={onOpenEvidenceWorkspace}
+              className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/45 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 transition-colors hover:bg-sky-500/25"
+            >
+              <FolderCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Organizer Evidence
+            </button>
+          )}
         </div>
       </section>
 

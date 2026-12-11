@@ -1,5 +1,6 @@
 import {
   FileText,
+  FolderCheck,
   History,
   LayoutDashboard,
   Menu,
@@ -31,6 +32,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'new-submission', label: 'New Submission', icon: PlusSquare },
+  { id: 'evidence', label: 'Organizer Evidence', icon: FolderCheck, badge: 'Itch 7' },
   { id: 'history', label: 'Submission History', icon: History },
   { id: 'reports', label: 'Reports', icon: FileText, badge: 'Soon' },
   { id: 'settings', label: 'Settings', icon: Settings },

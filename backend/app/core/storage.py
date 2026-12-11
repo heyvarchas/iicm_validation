@@ -10,12 +10,13 @@ _SUBMISSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{4,64}$")
 
 
 class StorageArea(StrEnum):
-    """Dedicated storage namespaces keeping original uploads isolated from processed outputs."""
+    """Dedicated storage namespaces keeping original uploads and organizer evidence isolated from processed outputs."""
 
     UPLOADS = "uploads"
     PROCESSED = "processed"
     REPORTS = "reports"
     TEMP = "temp"
+    EVIDENCE = "evidence"
 
 
 class StorageManager:
@@ -118,6 +119,31 @@ class StorageManager:
     def submission_stage5_temp_dir(self, submission_id: str) -> Path:
         sid = self._validate_submission_id(submission_id)
         return self.safe_resolve(StorageArea.TEMP, sid, "stage5")
+
+    def _validate_evidence_id(self, evidence_id: str) -> str:
+        if not _SUBMISSION_ID_RE.match(evidence_id):
+            raise StoragePathError(
+                f"Invalid evidence identifier '{evidence_id}' for storage path."
+            )
+        return evidence_id
+
+    def evidence_original_dir(self, evidence_id: str) -> Path:
+        eid = self._validate_evidence_id(evidence_id)
+        return self.safe_resolve(StorageArea.EVIDENCE, eid, "original")
+
+    def evidence_extracted_dir(self, evidence_id: str) -> Path:
+        eid = self._validate_evidence_id(evidence_id)
+        return self.safe_resolve(StorageArea.EVIDENCE, eid, "extracted")
+
+    def ensure_evidence_directories(self, evidence_id: str) -> dict[str, Path]:
+        """Create isolated per-evidence immutable original and extracted asset directories."""
+        paths = {
+            "original": self.evidence_original_dir(evidence_id),
+            "extracted": self.evidence_extracted_dir(evidence_id),
+        }
+        for path in paths.values():
+            path.mkdir(parents=True, exist_ok=True)
+        return paths
 
     def ensure_submission_directories(self, submission_id: str) -> dict[str, Path]:
         """Create isolated per-submission directories across all four storage areas."""

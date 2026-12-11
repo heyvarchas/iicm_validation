@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { OrganizerEvidenceWorkspace } from './components/OrganizerEvidenceWorkspace';
 import { useBackendHealth } from './hooks/useBackendHealth';
 import { useCompetitions } from './hooks/useCompetitions';
 import { AppLayout } from './layouts/AppLayout';
@@ -19,7 +20,13 @@ export function App() {
       backend={backend}
     >
       {activeSection === 'dashboard' ? (
-        <DashboardPage backend={backend} competitions={competitions} />
+        <DashboardPage
+          backend={backend}
+          competitions={competitions}
+          onOpenEvidenceWorkspace={() => setActiveSection('evidence')}
+        />
+      ) : activeSection === 'evidence' ? (
+        <OrganizerEvidenceWorkspace competitions={competitions} />
       ) : (
         <PlaceholderPage
           section={activeSection}

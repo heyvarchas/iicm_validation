@@ -17,7 +17,7 @@ import type { SubmissionRecord } from '../types/submission';
 import { formatBytes, formatDateTime } from '../utils/format';
 
 interface PlaceholderPageProps {
-  section: Exclude<NavSectionId, 'dashboard'>;
+  section: Exclude<NavSectionId, 'dashboard' | 'evidence'>;
   backend: BackendHealthHookResult;
   competitions: CompetitionsHookResult;
 }

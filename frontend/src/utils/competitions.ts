@@ -79,6 +79,18 @@ export const PIPELINE_STAGES: PipelineStageInfo[] = [
     ],
     targetIteration: 'Active · Itch 5',
   },
+  {
+    stageNumber: 4,
+    title: 'Rule-Based Compliance & Final Report (Itch 6)',
+    summary:
+      'Central rulebook compliance evaluation, penalty reference linking, human review audit trail, and downloadable PDF/JSON reports.',
+    capabilities: [
+      'Evaluates all 86 official Digital Arts Cup rules without duplicating rule definitions',
+      'Preserves rulebook ambiguities, separates potential vs confirmed violations, and never treats AI indicators as proof',
+      'Append-only human review decisions + evaluator-facing PDF & machine-readable JSON reports',
+    ],
+    targetIteration: 'Active · Itch 6',
+  },
 ];
 
 export const SAMPLE_DASHBOARD_METRICS = [
