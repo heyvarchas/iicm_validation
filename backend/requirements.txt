@@ -14,3 +14,4 @@ PyYAML==6.0.2
 python-magic==0.4.27
 Pillow==11.0.0
 pypdf==5.1.0
+numpy==2.1.3

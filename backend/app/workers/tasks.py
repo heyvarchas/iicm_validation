@@ -1,5 +1,5 @@
 """
-Background RQ task definitions for Stage 1 and Stage 2 submission processing.
+Background RQ task definitions for Stage 1, Stage 2, and Stage 5 submission processing.
 """
 
 from datetime import datetime, timezone
@@ -9,7 +9,9 @@ from app.core.config import get_settings
 from app.core.storage import get_storage_manager
 from app.database.init_db import init_db
 from app.database.session import SessionLocal
+from app.models.stage2 import Stage2Status
 from app.models.submission import ProcessingEvent, SubmissionStatus
+from app.processing.ai_assessment.orchestrator import Stage5Processor
 from app.processing.stage1.processor import Stage1Processor
 from app.processing.stage2.processor import Stage2Processor
 from app.rules.registry import get_rules_registry
@@ -33,6 +35,19 @@ def enqueue_stage2_submission_job(submission_id: str) -> str:
     queue = get_default_queue()
     job = queue.enqueue(
         run_stage2_submission_job,
+        submission_id,
+        job_timeout=settings.rq_job_timeout,
+        result_ttl=86400,
+    )
+    return str(job.id)
+
+
+def enqueue_stage5_submission_job(submission_id: str) -> str:
+    """Enqueue a Stage 5 multimodal AI-generation assessment job on Redis/RQ."""
+    settings = get_settings()
+    queue = get_default_queue()
+    job = queue.enqueue(
+        run_stage5_submission_job,
         submission_id,
         job_timeout=settings.rq_job_timeout,
         result_ttl=86400,
@@ -159,6 +174,54 @@ def run_stage2_submission_job(submission_id: str) -> dict[str, str | int]:
                 "total_images_discovered": stage2_run.total_images_discovered,
             },
         )
+
+        # Automatically chain Stage 5 AI assessment after Stage 2 completes successfully
+        stage5_job_id: str | None = None
+        if (
+            settings.ai_assessment_enabled
+            and settings.ai_assessment_auto_chain_after_stage2
+            and stage2_run.status
+            in (
+                Stage2Status.COMPLETED.value,
+                Stage2Status.COMPLETED_WITH_WARNINGS.value,
+            )
+        ):
+            try:
+                stage5_job_id = enqueue_stage5_submission_job(submission_id)
+                db.add(
+                    ProcessingEvent(
+                        submission_id=submission_id,
+                        stage="stage5",
+                        event_type="stage5_job_enqueued",
+                        level="info",
+                        message=(
+                            f"Automatically queued Stage 5 AI assessment RQ job '{stage5_job_id}' "
+                            "after Stage 2 completion."
+                        ),
+                        details_json={"job_id": stage5_job_id, "stage2_run_id": stage2_run.id},
+                    )
+                )
+                db.commit()
+                logger.info(
+                    "Chained Stage 5 job after Stage 2 completion",
+                    extra={"submission_id": submission_id, "stage5_job_id": stage5_job_id},
+                )
+            except Exception as exc:
+                logger.exception(
+                    "Failed to enqueue Stage 5 job after Stage 2 completion",
+                    extra={"submission_id": submission_id},
+                )
+                db.add(
+                    ProcessingEvent(
+                        submission_id=submission_id,
+                        stage="stage5",
+                        event_type="stage5_job_enqueue_failed",
+                        level="error",
+                        message=f"Failed to enqueue Stage 5 job: {exc.__class__.__name__}: {exc}",
+                    )
+                )
+                db.commit()
+
         return {
             "submission_id": submission_id,
             "stage2_run_id": stage2_run.id,
@@ -166,6 +229,56 @@ def run_stage2_submission_job(submission_id: str) -> dict[str, str | int]:
             "renamed_files": stage2_run.renamed_files,
             "total_images_discovered": stage2_run.total_images_discovered,
             "images_with_high_confidence_match": stage2_run.images_with_high_confidence_match,
+            "stage5_job_id": stage5_job_id,
+        }
+    finally:
+        db.close()
+
+
+def run_stage5_submission_job(submission_id: str) -> dict[str, str | int | None]:
+    """
+    RQ worker entrypoint executing Stage 5 multimodal AI-generation assessment
+    using file-specific engines and generating the dedicated Stage 5 report.
+    """
+    init_db()
+    storage = get_storage_manager()
+    storage.ensure_directories()
+    settings = get_settings()
+
+    processor = Stage5Processor(storage=storage, settings=settings)
+
+    logger.info("RQ worker starting Stage 5 AI assessment job", extra={"submission_id": submission_id})
+    db = SessionLocal()
+    try:
+        try:
+            from rq import get_current_job
+
+            current_job = get_current_job()
+            rq_job_id = str(current_job.id) if current_job else None
+        except Exception:
+            rq_job_id = None
+
+        stage5_run = processor.process_submission(db, submission_id, job_id=rq_job_id)
+        logger.info(
+            "RQ worker completed Stage 5 AI assessment job",
+            extra={
+                "submission_id": submission_id,
+                "stage5_run_id": stage5_run.id,
+                "status": stage5_run.status,
+                "assessed_files": stage5_run.assessed_files,
+                "red_flag_files": stage5_run.red_flag_files,
+            },
+        )
+        return {
+            "submission_id": submission_id,
+            "stage5_run_id": stage5_run.id,
+            "status": stage5_run.status,
+            "total_files": stage5_run.total_files,
+            "assessed_files": stage5_run.assessed_files,
+            "insufficient_evidence_files": stage5_run.insufficient_evidence_files,
+            "not_assessable_files": stage5_run.not_assessable_files,
+            "failed_files": stage5_run.failed_files,
+            "red_flag_files": stage5_run.red_flag_files,
         }
     finally:
         db.close()

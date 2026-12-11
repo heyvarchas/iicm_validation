@@ -577,19 +577,19 @@ export function Stage1ProcessingPanel({
         </div>
       )}
 
-      {/* Stage 3 Forthcoming Notice */}
+      {/* Stage 5 AI Assessment Active Notice */}
       <div className="mt-5 border-t border-slate-800/80 pt-4">
-        <div className="flex items-start gap-2.5 rounded-md border border-slate-800 bg-canvas/70 px-3.5 py-2.5 text-xs">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 rounded-md border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-2.5 text-xs">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
           <div>
-            <p className="font-medium text-slate-300">
-              Stage 3 · AI Detection &amp; Final Report{' '}
-              <span className="ml-1 rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                Forthcoming
+            <p className="font-medium text-slate-200">
+              Stage 5 · Multimodal AI-Generation Assessment &amp; Final Report{' '}
+              <span className="ml-1 rounded border border-emerald-500/35 bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                Active
               </span>
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              AI-generation assessment and consolidated final audit report generation are not yet active.
+            <p className="mt-0.5 text-[11px] text-slate-400">
+              Automatically runs file-specific AI-generation assessment after Stage 2 completes and produces a downloadable Stage 5 report.
             </p>
           </div>
         </div>

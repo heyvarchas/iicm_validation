@@ -34,21 +34,21 @@ export function PipelineOverview() {
             Sequential three-stage automated auditing architecture for Inter IIT Cultural Meet 9.0 submissions.
           </p>
         </div>
-        <StatusBadge tone="healthy" label="Stages 1 & 2 Active · Stage 3 Forthcoming" />
+        <StatusBadge tone="healthy" label="All Pipeline Stages Active · Itch 5" />
       </div>
 
-      <div className="mt-4 flex items-start gap-2.5 rounded-md border border-sky-500/20 bg-sky-500/5 px-3.5 py-2.5 text-xs text-sky-200/90">
-        <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+      <div className="mt-4 flex items-start gap-2.5 rounded-md border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-2.5 text-xs text-emerald-100/90">
+        <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
         <p>
-          Stage 1 (Format Validation &amp; Automatic Conversion) and Stage 2 (Naming Convention Standardization &amp; Image Source Discovery) are operational.
-          Stage 3 (AI Detection) is forthcoming and not yet active.
+          Stage 1 (Format Validation &amp; Conversion), Stage 2 (Naming Standardization &amp; Image Source Discovery),
+          and Stage 5 (Multimodal AI-Generation Assessment &amp; Final Report) are all operational.
         </p>
       </div>
 
       <div className="mt-5 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
         {PIPELINE_STAGES.map((stage, index) => {
           const StageIcon = STAGE_ICONS[stage.stageNumber];
-          const isOperational = stage.stageNumber === 1 || stage.stageNumber === 2;
+          const isOperational = true;
           return (
             <Fragment key={stage.stageNumber}>
               <article

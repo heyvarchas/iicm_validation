@@ -9,6 +9,16 @@ from app.models.stage2 import (
     Stage2Run,
     Stage2Status,
 )
+from app.models.stage5 import (
+    AIAssessmentEngineRecord,
+    AIAssessmentEvidence,
+    AIAssessmentMetric,
+    AIAssessmentRun,
+    AssessmentStatus,
+    ScoreClassification,
+    Stage5Run,
+    Stage5RunStatus,
+)
 from app.models.submission import (
     DetectionStatus,
     FileOperation,
@@ -21,6 +31,11 @@ from app.models.submission import (
 )
 
 __all__ = [
+    "AIAssessmentEngineRecord",
+    "AIAssessmentEvidence",
+    "AIAssessmentMetric",
+    "AIAssessmentRun",
+    "AssessmentStatus",
     "ConfidenceClassification",
     "DetectionStatus",
     "ExtractedImage",
@@ -32,8 +47,11 @@ __all__ = [
     "ImageSourceSearchJob",
     "ProcessingEvent",
     "RenameStatus",
+    "ScoreClassification",
     "Stage2Run",
     "Stage2Status",
+    "Stage5Run",
+    "Stage5RunStatus",
     "Submission",
     "SubmissionFile",
     "SubmissionStatus",

@@ -6,6 +6,7 @@ from app.database.base import Base
 from app.database.migrations import apply_migrations
 from app.database.session import engine as default_engine
 import app.models.stage2  # noqa: F401  # Ensure Stage 2 ORM models are registered on Base.metadata
+import app.models.stage5  # noqa: F401  # Ensure Stage 5 ORM models are registered on Base.metadata
 import app.models.submission  # noqa: F401  # Ensure ORM models are registered on Base.metadata
 
 logger = logging.getLogger(__name__)

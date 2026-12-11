@@ -9,7 +9,24 @@ from app.database.base import Base
 
 logger = logging.getLogger(__name__)
 
-CURRENT_MIGRATION_VERSION = "001_stage2_tables"
+CURRENT_MIGRATION_VERSION = "002_stage5_ai_assessment_tables"
+
+MIGRATIONS: list[tuple[str, str]] = [
+    (
+        "001_stage2_tables",
+        (
+            "Add Stage 2 tables: stage2_runs, file_rename_operations, "
+            "extracted_images, image_source_search_jobs, image_source_candidates"
+        ),
+    ),
+    (
+        "002_stage5_ai_assessment_tables",
+        (
+            "Add Stage 5 AI assessment tables: stage5_runs, ai_assessment_runs, "
+            "ai_assessment_metrics, ai_assessment_evidence, ai_assessment_engines"
+        ),
+    ),
+]
 
 
 class SchemaMigration(Base):
@@ -36,20 +53,19 @@ def apply_migrations(bind_engine: Engine) -> list[str]:
     applied: list[str] = []
     with Session(bind_engine) as session:
         existing = set(session.scalars(select(SchemaMigration.version)).all())
-        if CURRENT_MIGRATION_VERSION not in existing:
-            session.add(
-                SchemaMigration(
-                    version=CURRENT_MIGRATION_VERSION,
-                    description=(
-                        "Add Stage 2 tables: stage2_runs, file_rename_operations, "
-                        "extracted_images, image_source_search_jobs, image_source_candidates"
-                    ),
+        for version, description in MIGRATIONS:
+            if version not in existing:
+                session.add(
+                    SchemaMigration(
+                        version=version,
+                        description=description,
+                    )
                 )
-            )
+                applied.append(version)
+                logger.info(
+                    "Recorded database migration",
+                    extra={"migration_version": version},
+                )
+        if applied:
             session.commit()
-            applied.append(CURRENT_MIGRATION_VERSION)
-            logger.info(
-                "Recorded database migration",
-                extra={"migration_version": CURRENT_MIGRATION_VERSION},
-            )
     return applied
