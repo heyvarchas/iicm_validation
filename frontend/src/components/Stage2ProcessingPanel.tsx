@@ -37,6 +37,7 @@ import type {
   Stage2SummaryResponse,
 } from '../types/stage2';
 import { formatBytes, formatDateTime } from '../utils/format';
+import { Stage5AssessmentPanel } from './Stage5AssessmentPanel';
 
 interface Stage2ProcessingPanelProps {
   submissionId: string;
@@ -289,6 +290,7 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
   const imageItems: ExtractedImageWithDiscoveryRecord[] = imagesPage?.items ?? [];
 
   return (
+    <>
     <section
       aria-labelledby="stage2-processing-heading"
       className="rounded-lg border border-slate-800/90 bg-surface p-6 shadow-sm"
@@ -1109,5 +1111,13 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
         </span>
       </div>
     </section>
+
+    {/* Stage 5 Multimodal AI-Generation Assessment Panel (starts after Stage 2 completes) */}
+    {(currentStatus === 'completed' || currentStatus === 'completed_with_warnings') && (
+      <div className="mt-6">
+        <Stage5AssessmentPanel submissionId={submissionId} />
+      </div>
+    )}
+    </>
   );
 }

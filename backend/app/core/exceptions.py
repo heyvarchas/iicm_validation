@@ -196,6 +196,45 @@ class Stage2NotReadyError(AppException):
         )
 
 
+class Stage5NotFoundError(AppException):
+    """Raised when Stage 5 AI-assessment results have not yet been generated for a submission."""
+
+    def __init__(self, submission_id: str) -> None:
+        super().__init__(
+            message=f"Stage 5 AI assessment data was not found for submission '{submission_id}'.",
+            status_code=404,
+            error_code="stage5_not_found",
+            details={"submission_id": submission_id},
+        )
+
+
+class Stage5NotReadyError(AppException):
+    """Raised when Stage 5 cannot be triggered because Stage 2 has not completed successfully."""
+
+    def __init__(self, submission_id: str, stage2_status: str) -> None:
+        super().__init__(
+            message=(
+                f"Cannot run Stage 5 AI assessment for submission '{submission_id}' while "
+                f"Stage 2 status is '{stage2_status}'."
+            ),
+            status_code=409,
+            error_code="stage5_not_ready",
+            details={"submission_id": submission_id, "stage2_status": stage2_status},
+        )
+
+
+class Stage5ReportNotFoundError(AppException):
+    """Raised when the Stage 5 AI assessment report artefact is not yet available."""
+
+    def __init__(self, submission_id: str) -> None:
+        super().__init__(
+            message=f"Stage 5 AI assessment report was not found for submission '{submission_id}'.",
+            status_code=404,
+            error_code="stage5_report_not_found",
+            details={"submission_id": submission_id},
+        )
+
+
 def _get_request_id(request: Request) -> str | None:
     return getattr(request.state, "request_id", None)
 

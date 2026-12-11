@@ -69,14 +69,15 @@ export const PIPELINE_STAGES: PipelineStageInfo[] = [
   },
   {
     stageNumber: 3,
-    title: 'AI Detection',
-    summary: 'File-specific AI-generation likelihood assessment and forensic signal scoring.',
+    title: 'Multimodal AI-Generation Assessment (Stage 5)',
+    summary:
+      'File-specific forensic, provenance, temporal, 3D, design, document, and code assessment with >70% human-review red flags.',
     capabilities: [
-      'Per-file synthetic content & metadata analysis',
-      'Competition-aware confidence thresholds',
-      'Aggregated evidence feed for final audit reports',
+      'Dedicated engines for Images, Video, 3D/Blender, PSD/KRA, Documents & Code',
+      'Correlation-aware evidence scoring & strict sufficiency gating (never proof)',
+      'Dedicated downloadable Stage 5 AI assessment report with limitations & audit trail',
     ],
-    targetIteration: 'Forthcoming · Planned',
+    targetIteration: 'Active · Itch 5',
   },
 ];
 

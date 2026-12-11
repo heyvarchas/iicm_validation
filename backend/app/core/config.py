@@ -95,6 +95,32 @@ class Settings(BaseSettings):
     reverse_image_search_validate_live_urls: bool = Field(default=False)
     reverse_image_search_verify_image_hash: bool = Field(default=False)
 
+    # Stage 5 Multimodal AI-Generation Assessment Configuration
+    ai_assessment_enabled: bool = Field(default=True)
+    ai_assessment_auto_chain_after_stage2: bool = Field(default=True)
+    ai_assessment_max_file_size_mb: int = Field(default=250, ge=1)
+    ai_assessment_per_file_timeout_seconds: int = Field(default=60, ge=5)
+    ai_assessment_max_concurrency: int = Field(default=2, ge=1, le=8)
+    ai_assessment_video_max_frames: int = Field(default=12, ge=2, le=60)
+    ai_assessment_video_frame_interval_seconds: float = Field(default=2.0, gt=0.1)
+    ai_assessment_red_flag_threshold: float = Field(default=70.0, ge=0.0, le=100.0)
+    # Privacy guard: external detection APIs are disabled by default and require explicit opt-in
+    ai_assessment_external_enabled: bool = Field(default=False)
+    ai_assessment_external_provider: str = Field(default="none")  # none | sightengine | hive | local_ml
+    sightengine_api_user: str | None = Field(default=None)
+    sightengine_api_secret: str | None = Field(default=None)
+    hive_api_key: str | None = Field(default=None)
+    ai_assessment_local_ml_endpoint: str | None = Field(default=None)
+    ai_assessment_local_ml_model_name: str = Field(default="custom_local_image_detector")
+    ai_assessment_local_ml_model_version: str = Field(default="1.0.0")
+    ai_assessment_local_ml_calibrated: bool = Field(default=False)
+    ai_assessment_detector_timeout_seconds: float = Field(default=20.0, gt=0.5)
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def ai_assessment_max_file_size_bytes(self) -> int:
+        return self.ai_assessment_max_file_size_mb * 1024 * 1024
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def temporary_iit_code_competitions_set(self) -> set[str]:

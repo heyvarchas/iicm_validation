@@ -115,6 +115,10 @@ class StorageManager:
         sid = self._validate_submission_id(submission_id)
         return self.safe_resolve(StorageArea.TEMP, sid)
 
+    def submission_stage5_temp_dir(self, submission_id: str) -> Path:
+        sid = self._validate_submission_id(submission_id)
+        return self.safe_resolve(StorageArea.TEMP, sid, "stage5")
+
     def ensure_submission_directories(self, submission_id: str) -> dict[str, Path]:
         """Create isolated per-submission directories across all four storage areas."""
         paths = {
