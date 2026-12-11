@@ -235,6 +235,163 @@ class Stage5ReportNotFoundError(AppException):
         )
 
 
+class ComplianceNotFoundError(AppException):
+    """Raised when compliance evaluation results have not yet been generated for a submission."""
+
+    def __init__(self, submission_id: str) -> None:
+        super().__init__(
+            message=f"Compliance evaluation data was not found for submission '{submission_id}'.",
+            status_code=404,
+            error_code="compliance_not_found",
+            details={"submission_id": submission_id},
+        )
+
+
+class ComplianceNotReadyError(AppException):
+    """Raised when compliance evaluation cannot run because prerequisite stages have not completed."""
+
+    def __init__(self, submission_id: str, reason: str, details: dict[str, Any] | None = None) -> None:
+        payload = {"submission_id": submission_id}
+        if details:
+            payload.update(details)
+        super().__init__(
+            message=f"Cannot run compliance evaluation for submission '{submission_id}': {reason}",
+            status_code=409,
+            error_code="compliance_not_ready",
+            details=payload,
+        )
+
+
+class ComplianceReportNotFoundError(AppException):
+    """Raised when the final compliance report artefact (PDF or JSON) is not yet available."""
+
+    def __init__(self, submission_id: str, fmt: str = "pdf") -> None:
+        super().__init__(
+            message=(
+                f"Compliance report ({fmt.upper()}) was not found for submission '{submission_id}'."
+            ),
+            status_code=404,
+            error_code="compliance_report_not_found",
+            details={"submission_id": submission_id, "format": fmt},
+        )
+
+
+class RuleEvaluationNotFoundError(AppException):
+    """Raised when a requested rule evaluation was not found in a submission's compliance run."""
+
+    def __init__(self, submission_id: str, rule_id: str) -> None:
+        super().__init__(
+            message=(
+                f"Rule evaluation for '{rule_id}' was not found in submission '{submission_id}'."
+            ),
+            status_code=404,
+            error_code="rule_evaluation_not_found",
+            details={"submission_id": submission_id, "rule_id": rule_id},
+        )
+
+
+class EvidenceNotFoundError(AppException):
+    """Raised when a requested organizer evidence record does not exist."""
+
+    def __init__(self, evidence_id: str) -> None:
+        super().__init__(
+            message=f"Organizer evidence '{evidence_id}' was not found.",
+            status_code=404,
+            error_code="evidence_not_found",
+            details={"evidence_id": evidence_id},
+        )
+
+
+class EvidenceValidationError(AppException):
+    """Raised when organizer evidence upload, import, or metadata fails validation."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int = 400,
+        error_code: str = "evidence_validation_error",
+        details: Any | None = None,
+    ) -> None:
+        super().__init__(
+            message=message,
+            status_code=status_code,
+            error_code=error_code,
+            details=details,
+        )
+
+
+class EvidenceDuplicateError(AppException):
+    """Raised when identical organizer evidence (same SHA-256) already exists in scope."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        existing_evidence_id: str,
+        sha256: str,
+        competition_id: str,
+    ) -> None:
+        super().__init__(
+            message=message,
+            status_code=409,
+            error_code="duplicate_evidence",
+            details={
+                "existing_evidence_id": existing_evidence_id,
+                "sha256": sha256,
+                "competition_id": competition_id,
+            },
+        )
+
+
+class EvidenceCompetitionMismatchError(AppException):
+    """Raised when attempting to associate evidence across different competitions."""
+
+    def __init__(
+        self,
+        evidence_id: str,
+        evidence_competition_id: str,
+        submission_id: str,
+        submission_competition_id: str,
+    ) -> None:
+        super().__init__(
+            message=(
+                f"Competition isolation violation: evidence '{evidence_id}' belongs to "
+                f"'{evidence_competition_id}' and cannot be associated with submission "
+                f"'{submission_id}' ('{submission_competition_id}')."
+            ),
+            status_code=409,
+            error_code="evidence_competition_mismatch",
+            details={
+                "evidence_id": evidence_id,
+                "evidence_competition_id": evidence_competition_id,
+                "submission_id": submission_id,
+                "submission_competition_id": submission_competition_id,
+            },
+        )
+
+
+class EvidenceIntegrityError(AppException):
+    """Raised when stored organizer evidence fails SHA-256 integrity verification."""
+
+    def __init__(
+        self,
+        evidence_id: str,
+        expected_sha256: str,
+        actual_sha256: str | None = None,
+    ) -> None:
+        super().__init__(
+            message=f"Stored file integrity check failed for evidence '{evidence_id}'.",
+            status_code=500,
+            error_code="evidence_integrity_error",
+            details={
+                "evidence_id": evidence_id,
+                "expected_sha256": expected_sha256,
+                "actual_sha256": actual_sha256,
+            },
+        )
+
+
 def _get_request_id(request: Request) -> str | None:
     return getattr(request.state, "request_id", None)
 

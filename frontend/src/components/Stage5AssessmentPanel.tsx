@@ -32,6 +32,7 @@ import type {
   Stage5SummaryResponse,
 } from '../types/stage5';
 import { formatDateTime } from '../utils/format';
+import { ComplianceEvaluationPanel } from './ComplianceEvaluationPanel';
 
 interface Stage5AssessmentPanelProps {
   submissionId: string;
@@ -297,6 +298,7 @@ export function Stage5AssessmentPanel({ submissionId }: Stage5AssessmentPanelPro
   const focusedDetail = detailedMetricsFileId ? detailCache[detailedMetricsFileId] : null;
 
   return (
+    <>
     <section
       aria-labelledby="stage5-panel-heading"
       className="rounded-lg border border-slate-800/90 bg-surface p-6 shadow-sm"
@@ -929,5 +931,13 @@ export function Stage5AssessmentPanel({ submissionId }: Stage5AssessmentPanelPro
         )}
       </div>
     </section>
+
+    {/* Itch 6 Final Rule-Based Compliance Evaluation & Report Panel */}
+    {isTerminal && (
+      <div className="mt-6">
+        <ComplianceEvaluationPanel submissionId={submissionId} />
+      </div>
+    )}
+    </>
   );
 }

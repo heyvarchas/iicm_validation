@@ -9,7 +9,7 @@ from app.database.base import Base
 
 logger = logging.getLogger(__name__)
 
-CURRENT_MIGRATION_VERSION = "002_stage5_ai_assessment_tables"
+CURRENT_MIGRATION_VERSION = "004_itch7_organizer_evidence_tables"
 
 MIGRATIONS: list[tuple[str, str]] = [
     (
@@ -24,6 +24,20 @@ MIGRATIONS: list[tuple[str, str]] = [
         (
             "Add Stage 5 AI assessment tables: stage5_runs, ai_assessment_runs, "
             "ai_assessment_metrics, ai_assessment_evidence, ai_assessment_engines"
+        ),
+    ),
+    (
+        "003_itch6_compliance_tables",
+        (
+            "Add Itch 6 compliance evaluation tables: compliance_evaluation_runs, "
+            "rule_evaluations, compliance_evidence, human_reviews"
+        ),
+    ),
+    (
+        "004_itch7_organizer_evidence_tables",
+        (
+            "Add Itch 7 organizer evidence tables: organizer_evidence, "
+            "organizer_timestamp_records, organizer_asset_files, evidence_audit_logs"
         ),
     ),
 ]

@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Cpu,
   FileCheck2,
+  Scale,
   ScanSearch,
   Wrench,
 } from 'lucide-react';
@@ -14,6 +15,7 @@ const STAGE_ICONS = {
   1: FileCheck2,
   2: ScanSearch,
   3: Cpu,
+  4: Scale,
 } as const;
 
 export function PipelineOverview() {
@@ -31,21 +33,22 @@ export function PipelineOverview() {
             Processing Pipeline Overview
           </h2>
           <p className="mt-1 text-sm text-slate-400">
-            Sequential three-stage automated auditing architecture for Inter IIT Cultural Meet 9.0 submissions.
+            Sequential four-stage automated auditing and compliance reporting architecture for Inter IIT Cultural Meet 9.0 submissions.
           </p>
         </div>
-        <StatusBadge tone="healthy" label="All Pipeline Stages Active · Itch 5" />
+        <StatusBadge tone="healthy" label="Full Pipeline + Organizer Evidence · Itch 7" />
       </div>
 
       <div className="mt-4 flex items-start gap-2.5 rounded-md border border-emerald-500/25 bg-emerald-500/5 px-3.5 py-2.5 text-xs text-emerald-100/90">
         <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
         <p>
           Stage 1 (Format Validation &amp; Conversion), Stage 2 (Naming Standardization &amp; Image Source Discovery),
-          and Stage 5 (Multimodal AI-Generation Assessment &amp; Final Report) are all operational.
+          Stage 5 (Multimodal AI-Generation Assessment), Itch 6 (Rule-Based Compliance Evaluation &amp; PDF/JSON Reporting),
+          and Itch 7 (Organizer Evidence Integration &amp; Human Review Operations) are all operational.
         </p>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+      <div className="mt-5 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
         {PIPELINE_STAGES.map((stage, index) => {
           const StageIcon = STAGE_ICONS[stage.stageNumber];
           const isOperational = true;
@@ -106,7 +109,7 @@ export function PipelineOverview() {
 
               {index < PIPELINE_STAGES.length - 1 && (
                 <div
-                  className="hidden items-center justify-center text-slate-600 lg:flex"
+                  className="hidden items-center justify-center text-slate-600 xl:flex"
                   aria-hidden="true"
                 >
                   <ArrowRight className="h-4 w-4" />
