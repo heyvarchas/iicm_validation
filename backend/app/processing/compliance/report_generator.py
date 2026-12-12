@@ -149,6 +149,28 @@ def build_compliance_report_json(
                     "matched_domains": sorted(
                         {c.domain for _, _, c in fsum.high_confidence_matches if c.domain}
                     ),
+                    "source_page_urls": list(
+                        dict.fromkeys(
+                            c.source_page_url
+                            for _, _, c in fsum.high_confidence_matches
+                            if c.source_page_url
+                        )
+                    ),
+                    "primary_source_matches": [
+                        {
+                            "extracted_image_id": img.id,
+                            "image_location": img.image_location,
+                            "rank": c.rank,
+                            "source_page_url": c.source_page_url,
+                            "matched_image_url": c.matched_image_url,
+                            "page_title": c.page_title,
+                            "domain": c.domain,
+                            "match_type": c.match_type,
+                            "similarity_score": c.similarity_score,
+                        }
+                        for img, _, c in fsum.high_confidence_matches
+                        if c.source_page_url
+                    ],
                 },
                 "stage5_assessment_result": (
                     {
@@ -291,6 +313,15 @@ def build_compliance_report_json(
 
         # Section 6 — Potential violations and warnings
         if reval.compliance_status == RuleComplianceStatus.POTENTIAL_VIOLATION.value:
+            matched_source_urls = list(
+                dict.fromkeys(
+                    e["technical_details"]["source_page_url"]
+                    for e in ev_payload
+                    if e["evidence_type"] == "reverse_image_high_confidence_match"
+                    and isinstance(e.get("technical_details"), dict)
+                    and e["technical_details"].get("source_page_url")
+                )
+            )
             section_6_potential_and_warnings.append(
                 {
                     "rule_id": reval.rule_id,
@@ -301,6 +332,7 @@ def build_compliance_report_json(
                     "explanation": reval.explanation,
                     "affected_files": related_filenames,
                     "supporting_evidence": [e["evidence_description"] for e in ev_payload],
+                    "matched_source_urls": matched_source_urls,
                     "specified_penalty_reference": penalty_obj,
                 }
             )
@@ -504,6 +536,15 @@ def _safe_text(value: Any, max_len: int | None = None) -> str:
     if max_len and len(txt) > max_len:
         txt = txt[: max_len - 3] + "..."
     return escape(txt)
+
+
+def _safe_link(url: str) -> str:
+    clean = str(url).strip()
+    if clean.lower().startswith(("http://", "https://")):
+        href = escape(clean, {'"': "&quot;"})
+        label = escape(clean)
+        return f'<a href="{href}" color="#0369a1">{label}</a>'
+    return escape(clean)
 
 
 def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path) -> Path:
@@ -743,6 +784,45 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
             )
         )
         story.append(t_files)
+        files_with_sources = [
+            fitem
+            for fitem in s3
+            if (fitem.get("stage2_image_sources") or {}).get("source_page_urls")
+        ]
+        if files_with_sources:
+            story.append(Spacer(1, 4))
+            story.append(
+                Paragraph(
+                    "<b>Reverse-Image Matched Source Links (Primary High-Confidence Matches):</b>",
+                    body_style,
+                )
+            )
+            for fitem in files_with_sources:
+                img_src = fitem["stage2_image_sources"]
+                matches = img_src.get("primary_source_matches") or []
+                if matches:
+                    links_html = "<br/>".join(
+                        f"&nbsp;&nbsp;• [{_safe_text(m.get('image_location') or 'image')}] "
+                        f"{_safe_link(m['source_page_url'])}"
+                        + (
+                            f" (similarity {m['similarity_score']:.2f})"
+                            if isinstance(m.get("similarity_score"), (int, float))
+                            else ""
+                        )
+                        for m in matches
+                        if m.get("source_page_url")
+                    )
+                else:
+                    links_html = "<br/>".join(
+                        f"&nbsp;&nbsp;• {_safe_link(url)}"
+                        for url in img_src.get("source_page_urls", [])
+                    )
+                story.append(
+                    Paragraph(
+                        f"<b>{_safe_text(fitem['final_processed_filename'])}</b>:<br/>{links_html}",
+                        body_style,
+                    )
+                )
     else:
         story.append(Paragraph("No uploaded files recorded for this submission.", body_style))
 
@@ -759,6 +839,22 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
     ]
     for r in s4:
         ev_summary = "; ".join(e["evidence_description"] for e in r["evidence"][:2])
+        rule_source_urls = list(
+            dict.fromkeys(
+                e["technical_details"]["source_page_url"]
+                for e in r["evidence"]
+                if e.get("evidence_type") == "reverse_image_high_confidence_match"
+                and isinstance(e.get("technical_details"), dict)
+                and e["technical_details"].get("source_page_url")
+            )
+        )
+        source_links_suffix = (
+            "<br/><font color='#0369a1'>Sources: "
+            + ", ".join(_safe_link(url) for url in rule_source_urls)
+            + "</font>"
+            if rule_source_urls
+            else ""
+        )
         pen_txt = (
             f"Penalty p.{r['penalty']['penalty_page']}: {r['penalty']['penalty_name']}"
             if r["penalty"]
@@ -778,7 +874,8 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
                 Paragraph(f"<b>{_safe_text(r['compliance_status'].upper())}</b>", cell_style),
                 Paragraph(
                     f"{_safe_text(r['explanation'], 240)}<br/>"
-                    f"<font color='#475569'>Evidence: {_safe_text(ev_summary, 180)}</font>",
+                    f"<font color='#475569'>Evidence: {_safe_text(ev_summary, 180)}</font>"
+                    f"{source_links_suffix}",
                     cell_style,
                 ),
                 Paragraph(f"{_safe_text(rev_txt)}<br/>{_safe_text(pen_txt, 90)}", cell_style),
@@ -822,12 +919,19 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
         story.append(Paragraph("No potential violations or AI/asset warnings were raised.", body_style))
     else:
         for pv in s6:
+            pv_urls = pv.get("matched_source_urls") or []
+            pv_links_html = (
+                "<br/>Matched source URLs: " + ", ".join(_safe_link(u) for u in pv_urls)
+                if pv_urls
+                else ""
+            )
             story.append(
                 Paragraph(
                     f"<b>{_safe_text(pv['rule_id'])} (p.{pv['rulebook_page']}): {_safe_text(pv['rule_title'])}</b> "
                     "[POTENTIAL — NOT CONFIRMED]<br/>"
                     f"{_safe_text(pv['explanation'])}<br/>"
-                    f"Affected files: {_safe_text(', '.join(pv['affected_files']) or 'See evidence')}",
+                    f"Affected files: {_safe_text(', '.join(pv['affected_files']) or 'See evidence')}"
+                    f"{pv_links_html}",
                     body_style,
                 )
             )
@@ -941,7 +1045,11 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
                     Paragraph(_safe_text(str(item.get("sha256") or "")[:16]), cell_style),
                 ]
             )
-        ev_tbl = Table(ev_rows, colWidths=[30 * mm, 36 * mm, 56 * mm, 26 * mm, 30 * mm])
+        ev_tbl = Table(
+            ev_rows,
+            colWidths=[35 * mm, 41 * mm, 48 * mm, 24 * mm, 30 * mm],
+            repeatRows=1,
+        )
         ev_tbl.setStyle(
             TableStyle(
                 [

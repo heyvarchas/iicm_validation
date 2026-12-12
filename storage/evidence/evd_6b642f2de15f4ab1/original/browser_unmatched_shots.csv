@@ -1,0 +1,2 @@
+participant_id,competition_id,screenshot_filename,official_timestamp,source_platform,organizer_notes
+BROWSER_UNMATCHED_TEAM,photoshop_battle,shot_01.png,2026-12-20T11:30:00+05:30,Google Forms,Imported from React UI for unmatched queue test

@@ -193,7 +193,11 @@ def build_evaluation_context(
 
     # Resolve IIT code metadata without silently overwriting unresolved mappings
     meta = submission.metadata_json or {}
-    existing_temp = meta.get("temporary_iit_code") if isinstance(meta, dict) else None
+    existing_temp = (
+        (meta.get("stage2_temporary_iit_code") or meta.get("temporary_iit_code"))
+        if isinstance(meta, dict)
+        else None
+    )
     if latest_stage2:
         from app.processing.naming_convention.config import IITCodeAssignment
 
@@ -306,6 +310,7 @@ def build_evaluation_context(
             ).all():
                 ai_evidence_by_run_id.setdefault(ev.assessment_run_id, []).append(ev)
 
+    max_primary_per_image = int(cfg.reverse_image_search_max_primary_matches)
     file_summaries: list[FileEvidenceSummary] = []
     files_by_id: dict[str, FileEvidenceSummary] = {}
     resolved_disk_paths: dict[str, Path] = {}
@@ -322,11 +327,12 @@ def build_evaluation_context(
             job = jobs_by_image_id.get(img.id)
             if job is not None:
                 jobs.append(job)
+                primary_for_img = 0
                 for cand in candidates_by_job_id.get(job.id, []):
                     all_cands.append((img, job, cand))
-                    if cand.meets_threshold or job.search_status == ImageSearchStatus.MATCHES_FOUND.value:
-                        if cand.meets_threshold or cand.is_primary_result:
-                            hi_matches.append((img, job, cand))
+                    if cand.is_primary_result and primary_for_img < max_primary_per_image:
+                        hi_matches.append((img, job, cand))
+                        primary_for_img += 1
 
         ai_run = ai_runs_by_file_id.get(sf.id)
         ai_metrics = ai_metrics_by_run_id.get(ai_run.id, []) if ai_run else []

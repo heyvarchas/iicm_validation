@@ -2,6 +2,7 @@ from enum import StrEnum
 from pathlib import Path, PurePosixPath
 import os
 import re
+import uuid
 
 from app.core.config import get_settings
 from app.core.exceptions import StoragePathError
@@ -179,13 +180,17 @@ class StorageManager:
         for area in StorageArea:
             path = self.area_path(area)
             if path.is_dir():
+                probe = path / f".healthcheck_probe_{uuid.uuid4().hex}"
                 try:
-                    probe = path / ".healthcheck_probe"
-                    probe.touch(exist_ok=True)
-                    probe.unlink(missing_ok=True)
+                    probe.touch(exist_ok=False)
                     accessible.append(area.value)
                 except OSError:
                     missing_or_unwritable.append(area.value)
+                finally:
+                    try:
+                        probe.unlink(missing_ok=True)
+                    except OSError:
+                        pass
             else:
                 missing_or_unwritable.append(area.value)
 

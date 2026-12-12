@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -81,3 +82,19 @@ def test_storage_safe_resolve_blocks_traversal(tmp_path) -> None:
     except StoragePathError:
         raised = True
     assert raised
+
+
+def test_storage_verify_health_concurrent_unique_probes_and_cleanup(tmp_path) -> None:
+    manager = StorageManager(tmp_path)
+    manager.ensure_directories()
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(lambda _: manager.verify_health(), range(32)))
+
+    for ok, accessible, _detail in results:
+        assert ok is True
+        assert set(accessible) == {area.value for area in StorageArea}
+
+    for area in StorageArea:
+        leftovers = list(manager.area_path(area).glob(".healthcheck_probe*"))
+        assert leftovers == []

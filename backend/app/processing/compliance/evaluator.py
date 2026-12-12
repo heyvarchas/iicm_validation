@@ -277,7 +277,11 @@ class ComplianceEvaluator:
                 },
             }
 
-            run.evaluation_status = ComplianceRunStatus.GENERATING_REPORT.value
+            run.evaluation_status = (
+                ComplianceRunStatus.COMPLETED_WITH_WARNINGS.value
+                if context.partial_warnings
+                else ComplianceRunStatus.COMPLETED.value
+            )
             run.current_operation = "Generating final compliance JSON & PDF reports"
             db.flush()
 
@@ -312,12 +316,18 @@ class ComplianceEvaluator:
                     if run.partial_evidence_warning
                     else pdf_warning
                 )
+                run.evaluation_status = ComplianceRunStatus.COMPLETED_WITH_WARNINGS.value
+                report_json_data["section_1_submission_overview"]["processing_completion_status"][
+                    "compliance_evaluation_status"
+                ] = run.evaluation_status
+                report_json_data["section_2_executive_summary"][
+                    "most_important_observations"
+                ].append(pdf_warning)
+                json_disk_path.write_text(
+                    json.dumps(report_json_data, indent=2, default=str),
+                    encoding="utf-8",
+                )
 
-            run.evaluation_status = (
-                ComplianceRunStatus.COMPLETED_WITH_WARNINGS.value
-                if (context.partial_warnings or pdf_warning)
-                else ComplianceRunStatus.COMPLETED.value
-            )
             run.current_operation = "Compliance evaluation and report generation completed"
             run.completed_at = _utc_now()
             submission.current_operation = "Compliance evaluation completed"
