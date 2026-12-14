@@ -83,10 +83,19 @@ def build_stage2_manifest(
                 "rank": c.rank,
                 "source_page_url": c.source_page_url,
                 "matched_image_url": c.matched_image_url,
+                "matching_image_urls": list(
+                    (c.evidence_json or {}).get("matching_images")
+                    or ([c.matched_image_url] if c.matched_image_url else [])
+                ),
                 "page_title": c.page_title,
                 "domain": c.domain,
                 "match_type": c.match_type,
-                "similarity_score": c.similarity_score,
+                "similarity_score": (
+                    None
+                    if (job and job.search_provider == "copyseeker")
+                    or (c.evidence_json or {}).get("confidence_applicable") is False
+                    else c.similarity_score
+                ),
                 "confidence_classification": c.confidence_classification,
                 "meets_threshold": c.meets_threshold,
             }

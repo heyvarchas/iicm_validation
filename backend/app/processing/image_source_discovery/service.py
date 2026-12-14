@@ -237,7 +237,8 @@ class ImageSourceDiscoveryService:
                 completed_candidates_by_job_id[job.id] = []
                 continue
 
-            # 6. Validate URLs, score, rank, and classify candidates
+            # 6. Validate URLs, rank/order, and select primary matches
+            is_copyseeker = provider_res.provider_name == "copyseeker"
             ranked, rejected_url_notes = rank_and_filter_candidates(
                 provider_name=provider_res.provider_name,
                 raw_candidates=provider_res.candidates,
@@ -251,18 +252,28 @@ class ImageSourceDiscoveryService:
             if primary_matches:
                 high_conf_count += 1
                 search_status = ImageSearchStatus.MATCHES_FOUND
-                top_class = ConfidenceClassification.HIGH_CONFIDENCE
+                if is_copyseeker:
+                    top_class = ConfidenceClassification.PROVIDER_MATCH
+                    summary_msg = (
+                        f"Found {len(primary_matches)} online source "
+                        f"{'match' if len(primary_matches) == 1 else 'matches'} "
+                        "(Copyseeker; original provider order, no confidence score supplied)."
+                    )
+                else:
+                    top_class = ConfidenceClassification.HIGH_CONFIDENCE
+                    summary_msg = (
+                        f"Found {len(primary_matches)} high-confidence online source "
+                        f"{'match' if len(primary_matches) == 1 else 'matches'}."
+                    )
                 meets = True
-                summary_msg = (
-                    f"Found {len(primary_matches)} high-confidence online source "
-                    f"{'match' if len(primary_matches) == 1 else 'matches'}."
-                )
             else:
                 no_match_count += 1
                 search_status = ImageSearchStatus.NO_RELIABLE_MATCH
                 top_class = ConfidenceClassification.NO_RELIABLE_MATCH
                 meets = False
-                summary_msg = NO_RELIABLE_MATCH_MESSAGE
+                summary_msg = (
+                    "No matches found." if is_copyseeker else NO_RELIABLE_MATCH_MESSAGE
+                )
 
             job = ImageSourceSearchJob(
                 submission_id=stage2_run.submission_id,
@@ -271,7 +282,7 @@ class ImageSourceDiscoveryService:
                 parent_file_id=image.parent_file_id,
                 search_provider=provider_res.provider_name,
                 search_status=search_status.value,
-                confidence_threshold=threshold,
+                confidence_threshold=0.0 if is_copyseeker else threshold,
                 total_candidates_returned=len(ranked),
                 high_confidence_match_count=len(primary_matches),
                 top_match_classification=top_class.value,
@@ -280,6 +291,7 @@ class ImageSourceDiscoveryService:
                 raw_evidence_json={
                     "provider_metadata": provider_res.raw_metadata,
                     "rejected_invalid_urls": rejected_url_notes,
+                    "confidence_threshold_applied": not is_copyseeker,
                 },
                 searched_at=_utc_now(),
             )
@@ -299,7 +311,9 @@ class ImageSourceDiscoveryService:
                     domain=rc.domain,
                     match_type=rc.match_type,
                     raw_provider_score=rc.raw_provider_score,
-                    similarity_score=rc.similarity_score,
+                    similarity_score=(
+                        rc.similarity_score if rc.similarity_score is not None else 0.0
+                    ),
                     score_explanation=rc.score_explanation,
                     confidence_classification=rc.confidence_classification.value,
                     meets_threshold=rc.meets_threshold,

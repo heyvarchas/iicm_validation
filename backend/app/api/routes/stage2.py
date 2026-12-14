@@ -205,6 +205,25 @@ def get_naming_and_stage2_config() -> dict:
     naming = NamingConventionConfig(settings)
     provider = get_reverse_image_search_provider(settings)
     configured, provider_msg = provider.is_configured()
+    is_copyseeker = provider.provider_name == "copyseeker"
+    confidence_scoring_applicable = not is_copyseeker
+    reverse_image_search_config: dict[str, object] = {
+        "provider": provider.provider_name,
+        "configured": configured,
+        "status_message": provider_msg,
+        "confidence_scoring_applicable": confidence_scoring_applicable,
+        "high_confidence_threshold": (
+            None
+            if not confidence_scoring_applicable
+            else settings.reverse_image_search_high_confidence_threshold
+        ),
+        "max_primary_matches": settings.reverse_image_search_max_primary_matches,
+    }
+    if is_copyseeker:
+        reverse_image_search_config["confidence_scoring_note"] = (
+            "Confidence scoring and threshold gating are not applicable to Copyseeker; "
+            "valid matches are preserved in original provider order."
+        )
     return {
         "naming_convention": naming.public_summary(),
         "image_extraction_filters": {
@@ -216,13 +235,7 @@ def get_naming_and_stage2_config() -> dict:
             "extract_video_frames": settings.image_extraction_extract_video_frames,
             "near_duplicate_hamming_threshold": settings.image_near_duplicate_hamming_threshold,
         },
-        "reverse_image_search": {
-            "provider": provider.provider_name,
-            "configured": configured,
-            "status_message": provider_msg,
-            "high_confidence_threshold": settings.reverse_image_search_high_confidence_threshold,
-            "max_primary_matches": settings.reverse_image_search_max_primary_matches,
-        },
+        "reverse_image_search": reverse_image_search_config,
     }
 
 

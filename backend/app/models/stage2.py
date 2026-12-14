@@ -66,6 +66,7 @@ class ConfidenceClassification(StrEnum):
     HIGH_CONFIDENCE = "high_confidence"
     MODERATE_SIMILARITY = "moderate_similarity"
     LOW_SIMILARITY = "low_similarity"
+    PROVIDER_MATCH = "provider_match"
     NO_RELIABLE_MATCH = "no_reliable_match"
     NOT_ASSESSABLE = "not_assessable"
     FILTERED_OUT = "filtered_out"

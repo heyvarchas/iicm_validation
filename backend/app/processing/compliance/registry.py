@@ -597,32 +597,80 @@ def _collect_stage2_image_source_evidence(
 
         for img, job, cand in f.high_confidence_matches:
             high_conf.append((f, img, job, cand))
-            evidence.append(
-                EvidenceItemDraft(
-                    source_stage="stage2",
-                    source_file_id=f.file.id,
-                    source_filename=f.final_filename,
-                    evidence_type="reverse_image_high_confidence_match",
-                    evidence_description=(
-                        f"Reverse-image search matched image ({img.image_location or 'standalone'}) "
-                        f"in '{f.final_filename}' to {cand.domain or cand.source_page_url} "
-                        f"(similarity {cand.similarity_score:.2f}, match_type={cand.match_type}). "
-                        "Online match is supporting evidence only — not automatic proof of a violation."
-                    ),
-                    technical_details={
-                        "extracted_image_id": img.id,
-                        "image_location": img.image_location,
-                        "source_page_url": cand.source_page_url,
-                        "matched_image_url": cand.matched_image_url,
-                        "domain": cand.domain,
-                        "page_title": cand.page_title,
-                        "similarity_score": cand.similarity_score,
-                        "confidence_classification": cand.confidence_classification,
-                        "match_type": cand.match_type,
-                    },
-                    rulebook_page=rule.provenance.page,
-                )
+            ev_json = cand.evidence_json or {}
+            is_unscored = (
+                job.search_provider == "copyseeker"
+                or ev_json.get("confidence_applicable") is False
             )
+            matching_image_urls = list(
+                ev_json.get("matching_images")
+                or ([cand.matched_image_url] if cand.matched_image_url else [])
+            )
+            if is_unscored:
+                title_part = f" ('{cand.page_title}')" if cand.page_title else ""
+                evidence.append(
+                    EvidenceItemDraft(
+                        source_stage="stage2",
+                        source_file_id=f.file.id,
+                        source_filename=f.final_filename,
+                        evidence_type="reverse_image_source_match",
+                        evidence_description=(
+                            f"Copyseeker reverse-image search matched image "
+                            f"({img.image_location or 'standalone'}) in '{f.final_filename}' to "
+                            f"{cand.source_page_url}{title_part} (original provider order "
+                            f"#{cand.rank}; no confidence score supplied). Online match is "
+                            "evidence for human review only — not automatic proof of plagiarism "
+                            "or a rule violation."
+                        ),
+                        technical_details={
+                            "search_provider": job.search_provider,
+                            "extracted_image_id": img.id,
+                            "image_location": img.image_location,
+                            "rank": cand.rank,
+                            "source_page_url": cand.source_page_url,
+                            "page_title": cand.page_title,
+                            "matched_image_url": cand.matched_image_url,
+                            "matching_image_urls": matching_image_urls,
+                            "domain": cand.domain,
+                            "copyseeker_site_rank": ev_json.get("copyseeker_site_rank"),
+                            "similarity_score": None,
+                            "confidence_applicable": False,
+                            "confidence_classification": cand.confidence_classification,
+                            "match_type": cand.match_type,
+                        },
+                        rulebook_page=rule.provenance.page,
+                    )
+                )
+            else:
+                evidence.append(
+                    EvidenceItemDraft(
+                        source_stage="stage2",
+                        source_file_id=f.file.id,
+                        source_filename=f.final_filename,
+                        evidence_type="reverse_image_high_confidence_match",
+                        evidence_description=(
+                            f"Reverse-image search matched image ({img.image_location or 'standalone'}) "
+                            f"in '{f.final_filename}' to {cand.domain or cand.source_page_url} "
+                            f"(similarity {cand.similarity_score:.2f}, match_type={cand.match_type}). "
+                            "Online match is supporting evidence only — not automatic proof of a violation."
+                        ),
+                        technical_details={
+                            "search_provider": job.search_provider,
+                            "extracted_image_id": img.id,
+                            "image_location": img.image_location,
+                            "rank": cand.rank,
+                            "source_page_url": cand.source_page_url,
+                            "matched_image_url": cand.matched_image_url,
+                            "matching_image_urls": matching_image_urls,
+                            "domain": cand.domain,
+                            "page_title": cand.page_title,
+                            "similarity_score": cand.similarity_score,
+                            "confidence_classification": cand.confidence_classification,
+                            "match_type": cand.match_type,
+                        },
+                        rulebook_page=rule.provenance.page,
+                    )
+                )
 
         hi_cand_ids = {cand.id for _, _, cand in f.high_confidence_matches}
         for img, job, cand in f.all_candidates:
@@ -654,16 +702,30 @@ def _collect_stage2_image_source_evidence(
             )
 
     if any_searched and not high_conf and not other_matches:
+        is_copyseeker_run = (
+            context.stage2_run is not None
+            and context.stage2_run.search_provider == "copyseeker"
+        )
         evidence.append(
             EvidenceItemDraft(
                 source_stage="stage2",
                 evidence_type="reverse_image_no_reliable_match",
                 evidence_description=(
-                    f"Stage 2 reverse-image search analysed {context.stage2_run.images_analysed} "
-                    "extracted image(s) and found no reliable online source matches. Absence of an "
-                    "online match does not prove originality nor imply AI generation."
+                    (
+                        f"Stage 2 reverse-image search (Copyseeker) analysed "
+                        f"{context.stage2_run.images_analysed} extracted image(s) and found no "
+                        "matches. Absence of an online match does not prove originality nor "
+                        "imply AI generation."
+                    )
+                    if is_copyseeker_run
+                    else (
+                        f"Stage 2 reverse-image search analysed {context.stage2_run.images_analysed} "
+                        "extracted image(s) and found no reliable online source matches. Absence of an "
+                        "online match does not prove originality nor imply AI generation."
+                    )
                 ),
                 technical_details={
+                    "search_provider": context.stage2_run.search_provider,
                     "images_analysed": context.stage2_run.images_analysed,
                     "images_no_reliable_match": context.stage2_run.images_no_reliable_match,
                 },
@@ -712,6 +774,11 @@ def _evaluate_external_assets_or_plagiarism_rule(
     high_conf, other_matches, any_searched, provider_unavail, ev_items = (
         _collect_stage2_image_source_evidence(context, rule)
     )
+    all_unscored_copyseeker = bool(high_conf) and all(
+        job.search_provider == "copyseeker"
+        or (cand.evidence_json or {}).get("confidence_applicable") is False
+        for _, _, job, cand in high_conf
+    )
 
     # Rulebook explicitly leaves external assets unspecified (e.g. Online Graphic Design)
     if rule.status == RuleStatus.UNSPECIFIED:
@@ -726,8 +793,13 @@ def _evaluate_external_assets_or_plagiarism_rule(
                 f"The official rulebook does not specify an external-asset policy for "
                 f"{context.competition.display_name} (page {rule.provenance.page}). "
                 + (
-                    f"Stage 2 identified {len(high_conf)} high-confidence online image match(es) "
-                    "for evaluator context."
+                    (
+                        f"Stage 2 (Copyseeker) returned {len(high_conf)} online source match(es) "
+                        "for evaluator context (no confidence score supplied)."
+                        if all_unscored_copyseeker
+                        else f"Stage 2 identified {len(high_conf)} high-confidence online image match(es) "
+                        "for evaluator context."
+                    )
                     if high_conf
                     else "No automated external-asset violation can be established."
                 )
@@ -743,11 +815,16 @@ def _evaluate_external_assets_or_plagiarism_rule(
     # Ambiguous / contradictory external asset rules (e.g. 3D Animation P7 vs P8, 3D Sculpting Rules 4/7/18)
     if rule.ambiguity_flag or rule.status == RuleStatus.AMBIGUOUS:
         match_summary = (
-            f"Stage 2 reverse-image discovery found {len(high_conf)} high-confidence candidate "
-            "online match(es) attached below as supporting evidence."
+            (
+                f"Stage 2 reverse-image discovery (Copyseeker) returned {len(high_conf)} "
+                "online source match(es) attached below as evidence for human review."
+                if all_unscored_copyseeker
+                else f"Stage 2 reverse-image discovery found {len(high_conf)} high-confidence candidate "
+                "online match(es) attached below as supporting evidence."
+            )
             if high_conf
             else (
-                "Stage 2 reverse-image search found no reliable online source matches."
+                "Stage 2 reverse-image search found no matches."
                 if any_searched
                 else "Stage 2 reverse-image search was unavailable or did not run."
             )
@@ -958,6 +1035,30 @@ def _evaluate_external_assets_or_plagiarism_rule(
 
     # Prohibited external assets / plagiarism rules
     if high_conf:
+        if all_unscored_copyseeker:
+            return _make_draft(
+                rule,
+                context,
+                applicability=applicability,
+                applicability_reason=applicability_reason,
+                status=RuleComplianceStatus.MANUAL_REVIEW,
+                severity=FindingSeverity.MEDIUM,
+                explanation=(
+                    f"Stage 2 reverse-image search (Copyseeker) returned {len(high_conf)} "
+                    "online source match(es) for human review (Copyseeker does not supply a "
+                    "confidence score). Online source matches are supporting evidence only "
+                    "and are NOT automatic proof of plagiarism or a rule violation; a human "
+                    "evaluator must determine compliance against the rulebook."
+                ),
+                requires_human_review=True,
+                manual_review_action=(
+                    "Open each matched Copyseeker source URL, inspect page titles and matching "
+                    "image URLs against the submitted artwork/layers and any allowed exceptions "
+                    "before determining compliance."
+                ),
+                evidence_items=ev_items,
+            )
+
         domains = sorted({cand.domain or "online source" for _, _, _, cand in high_conf})
         return _make_draft(
             rule,

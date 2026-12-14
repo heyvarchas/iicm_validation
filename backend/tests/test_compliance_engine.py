@@ -1011,3 +1011,468 @@ def test_temporary_iit_code_fallback_stage2_and_legacy_keys(tmp_path: Path) -> N
         assert ctx_both.iit_assignment.is_temporary is True
     finally:
         db.close()
+
+
+def test_copyseeker_matches_preserve_order_in_reports_and_do_not_trigger_violation(
+    tmp_path: Path,
+) -> None:
+    """
+    Verify Copyseeker MVP end-to-end through Stage 2 discovery -> ComplianceEvaluator -> JSON/PDF:
+    - Unsafe URLs rejected; valid results preserved in exact Copyseeker original order (no re-ranking).
+    - Exactly the first two valid results selected despite lacking confidence scores.
+    - Consolidated JSON and PDF reports include source_page_url, page_title, and matching_image_urls
+      in Copyseeker's original order without fabricating similarity/confidence scores.
+    - Finding Copyseeker matches flags human review (MANUAL_REVIEW), NEVER an automatic violation
+      or NON_COMPLIANT overall status.
+    """
+    import io
+    import httpx
+    from PIL import Image
+    from app.processing.image_source_discovery import (
+        CopyseekerReverseImageProvider,
+        ImageSourceDiscoveryService,
+    )
+
+    db, storage = _make_session(tmp_path)
+    try:
+        sub = Submission(
+            id="sub_cs_comp_01",
+            competition_id="photoshop_battle",
+            competition_name="Photoshop Battle",
+            original_filename="psb_cs.zip",
+            upload_mode=UploadMode.ZIP.value,
+            status=SubmissionStatus.COMPLETED.value,
+            original_storage_path="uploads/sub_cs_comp_01/original",
+            processed_storage_path="processed/sub_cs_comp_01/stage1",
+            total_files=1,
+            uploaded_at=datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc),
+        )
+        db.add(sub)
+        db.flush()
+
+        f_img = SubmissionFile(
+            id="fil_cs_img",
+            submission_id=sub.id,
+            original_path="47_PSB_final_artwork.jpg",
+            original_filename="47_PSB_final_artwork.jpg",
+            original_extension=".jpg",
+            detected_format="jpeg",
+            mime_type="image/jpeg",
+            file_category="image",
+            detection_status=DetectionStatus.EXTENSION_MATCHES.value,
+            size_bytes=4096,
+            sha256="e" * 64,
+            deliverable_category="final_image",
+            rule_policy_status="allowed",
+            processing_status=FileProcessingOutcome.EXPLICITLY_PERMITTED.value,
+            processed_filename="47_PSB_final_artwork.jpg",
+            processed_format="jpeg",
+        )
+        f_psd = SubmissionFile(
+            id="fil_cs_psd",
+            submission_id=sub.id,
+            original_path="47_PSB_source.psd",
+            original_filename="47_PSB_source.psd",
+            original_extension=".psd",
+            detected_format="psd",
+            mime_type="image/vnd.adobe.photoshop",
+            file_category="source_design",
+            detection_status=DetectionStatus.EXTENSION_MATCHES.value,
+            size_bytes=8192,
+            sha256="1" * 64,
+            deliverable_category="original_psd",
+            rule_policy_status="allowed",
+            processing_status=FileProcessingOutcome.EXPLICITLY_PERMITTED.value,
+            processed_filename="47_PSB_source.psd",
+            processed_format="psd",
+            metadata_json={"layer_count": 6, "text_layer_count": 0, "software_tags": ["Adobe Photoshop 2022"]},
+        )
+        f_pdf = SubmissionFile(
+            id="fil_cs_pdf",
+            submission_id=sub.id,
+            original_path="47_PSB_writeup.pdf",
+            original_filename="47_PSB_writeup.pdf",
+            original_extension=".pdf",
+            detected_format="pdf",
+            mime_type="application/pdf",
+            file_category="document",
+            detection_status=DetectionStatus.EXTENSION_MATCHES.value,
+            size_bytes=2048,
+            sha256="2" * 64,
+            deliverable_category="write_up_pdf",
+            rule_policy_status="allowed",
+            processing_status=FileProcessingOutcome.EXPLICITLY_PERMITTED.value,
+            processed_filename="47_PSB_writeup.pdf",
+            processed_format="pdf",
+            metadata_json={"word_count": 80, "page_count": 1},
+        )
+        ss_files = [
+            SubmissionFile(
+                id=f"fil_cs_ss_{idx}",
+                submission_id=sub.id,
+                original_path=f"screenshots/47_PSB_ss_{idx:02d}.png",
+                original_filename=f"47_PSB_ss_{idx:02d}.png",
+                original_extension=".png",
+                detected_format="png",
+                mime_type="image/png",
+                file_category="image",
+                detection_status=DetectionStatus.EXTENSION_MATCHES.value,
+                size_bytes=1024,
+                sha256=f"{idx:02d}" * 32,
+                deliverable_category="progress_screenshots",
+                rule_policy_status="unspecified",
+                processing_status=FileProcessingOutcome.UNSPECIFIED.value,
+                processed_filename=f"47_PSB_ss_{idx:02d}.png",
+                processed_format="png",
+            )
+            for idx in range(1, 13)
+        ]
+        db.add_all([f_img, f_psd, f_pdf, *ss_files])
+        db.flush()
+
+        s2 = Stage2Run(
+            id="s2_cs_01",
+            submission_id=sub.id,
+            run_number=1,
+            status=Stage2Status.COMPLETED.value,
+            competition_id=sub.competition_id,
+            event_code="PSB",
+            iit_code="47",
+            is_temporary_iit_code=False,
+            total_files_inspected=15,
+            already_compliant_files=15,
+            renamed_files=0,
+            failed_renames=0,
+            total_images_discovered=1,
+        )
+        db.add(s2)
+        db.flush()
+
+        db.add_all(
+            [
+                FileRenameOperation(
+                    submission_id=sub.id,
+                    stage2_run_id=s2.id,
+                    file_id=sf_item.id,
+                    competition_id=sub.competition_id,
+                    event_code="PSB",
+                    iit_code="47",
+                    is_temporary_iit_code=False,
+                    original_path=sf_item.original_path,
+                    original_filename=sf_item.original_filename,
+                    expected_prefix="47_PSB_",
+                    final_path=sf_item.original_path,
+                    final_filename=sf_item.original_filename,
+                    status=RenameStatus.ALREADY_COMPLIANT.value,
+                    was_already_compliant=True,
+                    rename_occurred=False,
+                )
+                for sf_item in [f_img, f_psd, f_pdf, *ss_files]
+            ]
+        )
+
+        # Write a real PNG on disk for Copyseeker adapter to read
+        ext_rel = "processed/sub_cs_comp_01/extracted/final_artwork.png"
+        ext_abs = storage.root / ext_rel
+        ext_abs.parent.mkdir(parents=True, exist_ok=True)
+        buf = io.BytesIO()
+        Image.new("RGB", (64, 64), (80, 120, 200)).save(buf, format="PNG")
+        ext_abs.write_bytes(buf.getvalue())
+
+        ext_img = ExtractedImage(
+            id="img_cs_01",
+            submission_id=sub.id,
+            stage2_run_id=s2.id,
+            parent_file_id=f_img.id,
+            parent_original_path=f_img.original_path,
+            image_location="standalone",
+            extraction_method="standalone_image",
+            is_standalone=True,
+            assessable=True,
+            mime_type="image/png",
+            extracted_storage_path=ext_rel,
+        )
+        db.add(ext_img)
+        db.flush()
+
+        unsafe_url = "http://127.0.0.1/internal-secret"
+        url_first = "https://first-original.example.org/post/alpha"
+        title_first = "Alpha Original Skyline Entry"
+        img_first_a = "https://cdn.first-original.example.org/alpha-full.jpg"
+        img_first_b = "https://cdn.first-original.example.org/alpha-alt.jpg"
+
+        url_second = "https://second-original.example.net/gallery/beta"
+        title_second = "Beta Nightscape Showcase"
+        img_second = "https://cdn.second-original.example.net/beta.png"
+
+        url_third_excluded = "https://third-higher-rank.example.com/must-not-appear"
+
+        # Notice: Copyseeker returns url_first (rank 1000001) BEFORE url_second (rank 45000)
+        # BEFORE url_third_excluded (rank 5). Original order MUST be preserved!
+        mock_payload = {
+            "pages": [
+                {
+                    "url": unsafe_url,
+                    "title": "Unsafe Local URL",
+                    "matchingImages": ["https://cdn.example.com/ignored.jpg"],
+                    "rank": 1,
+                },
+                {
+                    "url": url_first,
+                    "title": title_first,
+                    "matchingImages": [img_first_a, img_first_b],
+                    "rank": 1000001,
+                },
+                {
+                    "url": url_second,
+                    "title": title_second,
+                    "matchingImages": [img_second],
+                    "rank": 45000,
+                },
+                {
+                    "url": url_third_excluded,
+                    "title": "Third Match Exceeds Limit",
+                    "matchingImages": ["https://cdn.third.example.com/third.jpg"],
+                    "rank": 5,
+                },
+            ]
+        }
+
+        settings = Settings(
+            reverse_image_search_provider="copyseeker",
+            copyseeker_api_key="test-copyseeker-key",
+            reverse_image_search_high_confidence_threshold=0.99,
+            reverse_image_search_max_primary_matches=2,
+            reverse_image_search_rate_limit_rps=100.0,
+            reverse_image_search_max_retries=0,
+        )
+        provider = CopyseekerReverseImageProvider(
+            settings,
+            http_client=httpx.Client(
+                transport=httpx.MockTransport(lambda _req: httpx.Response(200, json=mock_payload))
+            ),
+        )
+        discovery = ImageSourceDiscoveryService(storage=storage, settings=settings, provider=provider)
+        discovery.run_for_stage2(db, stage2_run=s2, extracted_images=[ext_img])
+
+        s5 = Stage5Run(
+            id="s5_cs_01",
+            submission_id=sub.id,
+            stage2_run_id=s2.id,
+            run_number=1,
+            status=Stage5RunStatus.COMPLETED.value,
+            total_files=1,
+            processed_files=1,
+            assessed_files=1,
+            red_flag_files=0,
+            red_flag_threshold=70.0,
+        )
+        db.add(s5)
+        db.flush()
+        db.add(
+            AIAssessmentRun(
+                id="air_cs_img",
+                stage5_run_id=s5.id,
+                submission_id=sub.id,
+                file_id=f_img.id,
+                filename="47_PSB_final_artwork.png",
+                relative_path="47_PSB_final_artwork.png",
+                file_type="png",
+                file_category="image",
+                assessment_status=AssessmentStatus.ASSESSED.value,
+                engine_used="image_forensics_engine",
+                engine_version="1.0.0",
+                overall_score=12.0,
+                score_type="heuristic_composite_indicator",
+                is_calibrated_probability=False,
+                classification=ScoreClassification.LOW_INDICATION.value,
+                red_flag=False,
+                evidence_sufficiency=AssessmentStatus.ASSESSED.value,
+            )
+        )
+        db.commit()
+
+        evaluator = ComplianceEvaluator(
+            storage=storage,
+            rules_registry=get_rules_registry(),
+            settings=settings,
+        )
+        run = evaluator.evaluate_submission(db, sub.id)
+
+        # Compliance check: finding Copyseeker matches MUST NOT automatically cause a violation
+        # or mark the submission non-compliant.
+        assert run.confirmed_violations == 0
+        assert run.overall_status != OverallComplianceStatus.NON_COMPLIANT.value
+
+        jdoc = json.loads((storage.root / run.json_report_path).read_text(encoding="utf-8"))
+        rules_by_id = {r["rule_id"]: r for r in jdoc["section_4_rule_by_rule_compliance"]}
+        for rid in ("photoshop_battle.external_asset_definition", "photoshop_battle.plagiarism"):
+            if rid in rules_by_id:
+                assert rules_by_id[rid]["compliance_status"] == RuleComplianceStatus.MANUAL_REVIEW.value
+                assert rules_by_id[rid]["requires_human_review"] is True
+
+        # JSON Section 3 preserves Copyseeker's exact original order and fields without confidence scores
+        img_entry = next(
+            item
+            for item in jdoc["section_3_deliverable_and_file_validation"]
+            if item["file_id"] == f_img.id
+        )
+        s3_sources = img_entry["stage2_image_sources"]
+        assert s3_sources["search_provider"] == "copyseeker"
+        assert s3_sources["primary_matches_count"] == 2
+        assert s3_sources["source_page_urls"] == [url_first, url_second]
+        matches = s3_sources["primary_source_matches"]
+        assert len(matches) == 2
+        assert [m["source_page_url"] for m in matches] == [url_first, url_second]
+        assert matches[0]["page_title"] == title_first
+        assert matches[0]["matching_image_urls"] == [img_first_a, img_first_b]
+        assert matches[0]["similarity_score"] is None
+        assert matches[1]["page_title"] == title_second
+        assert matches[1]["matching_image_urls"] == [img_second]
+        assert matches[1]["similarity_score"] is None
+        assert url_third_excluded not in s3_sources["source_page_urls"]
+        assert unsafe_url not in s3_sources["source_page_urls"]
+
+        # PDF includes source URLs, titles, and matching image URLs in original order (no similarity score)
+        pdf_reader = PdfReader(str(storage.root / run.pdf_report_path))
+        pdf_text = " ".join(p.extract_text() or "" for p in pdf_reader.pages)
+        pdf_uris = _extract_pdf_link_uris(pdf_reader)
+        assert url_first in pdf_text
+        assert url_second in pdf_text
+        assert pdf_text.index(url_first) < pdf_text.index(url_second)
+        assert title_first in pdf_text
+        assert title_second in pdf_text
+        assert img_first_a in pdf_uris
+        assert img_first_b in pdf_uris
+        assert img_second in pdf_uris
+        assert url_first in pdf_uris
+        assert url_second in pdf_uris
+        assert url_third_excluded not in pdf_text
+        assert url_third_excluded not in pdf_uris
+        assert unsafe_url not in pdf_text
+        assert "(similarity" not in pdf_text
+    finally:
+        db.close()
+
+
+def test_copyseeker_zero_matches_reported_cleanly_in_json_and_pdf(tmp_path: Path) -> None:
+    import io
+    import httpx
+    from PIL import Image
+    from app.processing.image_source_discovery import (
+        CopyseekerReverseImageProvider,
+        ImageSourceDiscoveryService,
+    )
+
+    db, storage = _make_session(tmp_path)
+    try:
+        sub = Submission(
+            id="sub_cs_zero_01",
+            competition_id="photoshop_battle",
+            competition_name="Photoshop Battle",
+            original_filename="psb_zero.zip",
+            upload_mode=UploadMode.ZIP.value,
+            status=SubmissionStatus.COMPLETED.value,
+            original_storage_path="uploads/sub_cs_zero_01/original",
+            processed_storage_path="processed/sub_cs_zero_01/stage1",
+            total_files=1,
+            uploaded_at=datetime(2026, 12, 12, 11, 0, tzinfo=timezone.utc),
+        )
+        db.add(sub)
+        db.flush()
+
+        f_img = SubmissionFile(
+            id="fil_cs_zero",
+            submission_id=sub.id,
+            original_path="original_art.png",
+            original_filename="original_art.png",
+            original_extension=".png",
+            detected_format="png",
+            mime_type="image/png",
+            file_category="image",
+            detection_status=DetectionStatus.EXTENSION_MATCHES.value,
+            size_bytes=2048,
+            sha256="f" * 64,
+            deliverable_category="final_image",
+            rule_policy_status="allowed",
+            processing_status=FileProcessingOutcome.EXPLICITLY_PERMITTED.value,
+            processed_filename="original_art.png",
+            processed_format="png",
+        )
+        db.add(f_img)
+        db.flush()
+
+        s2 = Stage2Run(
+            id="s2_cs_zero",
+            submission_id=sub.id,
+            run_number=1,
+            status=Stage2Status.COMPLETED.value,
+            competition_id=sub.competition_id,
+            event_code="PSB",
+            iit_code="47",
+            is_temporary_iit_code=False,
+            total_files_inspected=1,
+            renamed_files=1,
+            total_images_discovered=1,
+        )
+        db.add(s2)
+        db.flush()
+
+        ext_rel = "processed/sub_cs_zero_01/extracted/original_art.png"
+        ext_abs = storage.root / ext_rel
+        ext_abs.parent.mkdir(parents=True, exist_ok=True)
+        buf = io.BytesIO()
+        Image.new("RGB", (64, 64), (20, 40, 60)).save(buf, format="PNG")
+        ext_abs.write_bytes(buf.getvalue())
+
+        ext_img = ExtractedImage(
+            id="img_cs_zero",
+            submission_id=sub.id,
+            stage2_run_id=s2.id,
+            parent_file_id=f_img.id,
+            parent_original_path=f_img.original_path,
+            image_location="standalone",
+            extraction_method="standalone_image",
+            is_standalone=True,
+            assessable=True,
+            mime_type="image/png",
+            extracted_storage_path=ext_rel,
+        )
+        db.add(ext_img)
+        db.flush()
+
+        settings = Settings(
+            reverse_image_search_provider="copyseeker",
+            copyseeker_api_key="test-copyseeker-key",
+            reverse_image_search_rate_limit_rps=100.0,
+            reverse_image_search_max_retries=0,
+        )
+        provider = CopyseekerReverseImageProvider(
+            settings,
+            http_client=httpx.Client(
+                transport=httpx.MockTransport(lambda _req: httpx.Response(200, json={"pages": []}))
+            ),
+        )
+        ImageSourceDiscoveryService(storage=storage, settings=settings, provider=provider).run_for_stage2(
+            db, stage2_run=s2, extracted_images=[ext_img]
+        )
+        db.commit()
+
+        evaluator = ComplianceEvaluator(
+            storage=storage,
+            rules_registry=get_rules_registry(),
+            settings=settings,
+        )
+        run = evaluator.evaluate_submission(db, sub.id)
+        jdoc = json.loads((storage.root / run.json_report_path).read_text(encoding="utf-8"))
+        s3_sources = jdoc["section_3_deliverable_and_file_validation"][0]["stage2_image_sources"]
+        assert s3_sources["primary_matches_count"] == 0
+        assert s3_sources["primary_source_matches"] == []
+        assert s3_sources["source_page_urls"] == []
+        assert s3_sources["no_matches_found"] is True
+
+        pdf_reader = PdfReader(str(storage.root / run.pdf_report_path))
+        pdf_text = " ".join(p.extract_text() or "" for p in pdf_reader.pages)
+        assert "No matches found" in pdf_text
+    finally:
+        db.close()

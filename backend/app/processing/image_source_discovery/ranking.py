@@ -18,7 +18,7 @@ class RankedCandidate:
     domain: str | None
     match_type: str
     raw_provider_score: float | None
-    similarity_score: float
+    similarity_score: float | None
     score_explanation: str
     confidence_classification: ConfidenceClassification
     meets_threshold: bool
@@ -141,6 +141,68 @@ def rank_and_filter_candidates(
     scored: list[RankedCandidate] = []
     rejected_notes: list[dict[str, Any]] = []
     seen_page_urls: set[str] = set()
+
+    if provider_name == "copyseeker":
+        # Copyseeker MVP path:
+        # - Validate URLs strictly and deduplicate identical source page URLs.
+        # - Preserve Copyseeker's exact original result ordering (no application-side re-ranking).
+        # - Do NOT calculate, assign, infer, or require a confidence score.
+        # - Do NOT apply the 0.85 confidence threshold.
+        # - Select at most `max_primary_matches` (default 2) valid results in original order.
+        for cand in raw_candidates:
+            page_val = validate_candidate_url(cand.source_page_url, verify_live=verify_live_urls)
+            if not page_val.is_valid or not page_val.normalized_url:
+                rejected_notes.append(
+                    {
+                        "raw_url": cand.source_page_url,
+                        "reason": page_val.note,
+                        "match_type": cand.match_type,
+                    }
+                )
+                continue
+
+            dedup_key = page_val.normalized_url.lower().rstrip("/")
+            if dedup_key in seen_page_urls:
+                continue
+            seen_page_urls.add(dedup_key)
+
+            matched_img_url: str | None = None
+            if cand.matched_image_url:
+                img_val = validate_candidate_url(cand.matched_image_url, verify_live=False)
+                if img_val.is_valid and img_val.normalized_url:
+                    matched_img_url = img_val.normalized_url
+
+            rank_pos = len(scored) + 1
+            scored.append(
+                RankedCandidate(
+                    rank=rank_pos,
+                    is_primary_result=rank_pos <= max_primary_matches,
+                    source_page_url=page_val.normalized_url,
+                    matched_image_url=matched_img_url,
+                    page_title=cand.page_title,
+                    domain=page_val.domain,
+                    match_type=cand.match_type,
+                    raw_provider_score=None,
+                    similarity_score=None,
+                    score_explanation=(
+                        "Copyseeker does not supply a confidence score; valid result preserved "
+                        "in original provider order without confidence scoring, threshold gating, "
+                        "or application-side re-ranking."
+                    ),
+                    confidence_classification=ConfidenceClassification.PROVIDER_MATCH,
+                    meets_threshold=True,
+                    url_validated=True,
+                    url_validation_note=page_val.note,
+                    evidence={
+                        **cand.evidence,
+                        "provider_rank": cand.provider_rank,
+                        "confidence_applicable": False,
+                        "confidence_threshold_applied": False,
+                        "ordering_preserved": "provider_original_order",
+                    },
+                )
+            )
+        return scored, rejected_notes
 
     for cand in raw_candidates:
         page_val = validate_candidate_url(cand.source_page_url, verify_live=verify_live_urls)

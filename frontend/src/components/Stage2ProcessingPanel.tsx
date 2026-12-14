@@ -37,6 +37,12 @@ import type {
   Stage2SummaryResponse,
 } from '../types/stage2';
 import { formatBytes, formatDateTime } from '../utils/format';
+import {
+  formatAuditCandidateHeader,
+  formatPrimaryMatchDisplay,
+  getMissingProviderFallbackHint,
+  isUnscoredSourceProvider,
+} from '../utils/stage2SourceDisplay';
 import { Stage5AssessmentPanel } from './Stage5AssessmentPanel';
 
 interface Stage2ProcessingPanelProps {
@@ -819,7 +825,9 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
                 </p>
                 <p className="mt-0.5 text-amber-100/90">
                   {run.provider_status_message ||
-                    'Configure GOOGLE_VISION_API_KEY or TINEYE_API_KEY in .env to enable live online source discovery. No placeholder URLs have been fabricated.'}
+                    getMissingProviderFallbackHint(
+                      imagesPage?.search_provider ?? run.search_provider,
+                    )}
                 </p>
               </div>
             </div>
@@ -839,6 +847,8 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
                 const thumbUrl = getStage2ThumbnailAbsoluteUrl(img.thumbnail_url);
                 const isExpanded = expandedImageId === img.id;
                 const detail = imageDetailCache[img.id];
+                const jobProvider = job?.search_provider ?? imagesPage?.search_provider ?? run.search_provider;
+                const jobIsUnscored = isUnscoredSourceProvider(jobProvider, undefined, job);
 
                 return (
                   <div
@@ -916,65 +926,93 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
                         {/* Source Discovery Results */}
                         {img.primary_matches.length > 0 ? (
                           <div className="space-y-2 pt-1">
-                            {img.primary_matches.slice(0, 2).map((match) => (
-                              <div
-                                key={match.id}
-                                className="flex items-start justify-between gap-3 rounded border border-emerald-500/25 bg-emerald-500/5 px-3 py-2 text-xs"
-                              >
-                                <div className="min-w-0 flex-1">
-                                  <a
-                                    href={match.source_page_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex max-w-full items-center gap-1.5 font-medium text-sky-300 hover:text-sky-200 hover:underline"
-                                  >
-                                    <span className="truncate">
-                                      #{match.rank} · {match.page_title || match.domain || match.source_page_url}
-                                    </span>
-                                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                  </a>
-                                  <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
-                                    {match.source_page_url}
-                                  </p>
-                                  <p className="mt-1 text-[11px] text-slate-400">
-                                    Reliability/Similarity Score:{' '}
-                                    <strong className="font-mono text-emerald-300">
-                                      {(match.similarity_score * 100).toFixed(0)}/100
-                                    </strong>{' '}
-                                    ({match.match_type.replace(/_/g, ' ')})
-                                  </p>
+                            {img.primary_matches.slice(0, 2).map((match) => {
+                              const matchDisplay = formatPrimaryMatchDisplay(
+                                match,
+                                jobProvider,
+                                job,
+                              );
+                              return (
+                                <div
+                                  key={match.id}
+                                  className="flex items-start justify-between gap-3 rounded border border-emerald-500/25 bg-emerald-500/5 px-3 py-2 text-xs"
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <a
+                                      href={match.source_page_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex max-w-full items-center gap-1.5 font-medium text-sky-300 hover:text-sky-200 hover:underline"
+                                    >
+                                      <span className="truncate">
+                                        #{match.rank} · {match.page_title || match.domain || match.source_page_url}
+                                      </span>
+                                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                    </a>
+                                    <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
+                                      {match.source_page_url}
+                                    </p>
+                                    {matchDisplay.showScore && matchDisplay.scoreLabel ? (
+                                      <p className="mt-1 text-[11px] text-slate-400">
+                                        Reliability/Similarity Score:{' '}
+                                        <strong className="font-mono text-emerald-300">
+                                          {matchDisplay.scoreLabel}
+                                        </strong>{' '}
+                                        ({matchDisplay.matchTypeLabel})
+                                      </p>
+                                    ) : (
+                                      <p className="mt-1 text-[11px] text-slate-400">
+                                        <span className="font-mono text-slate-200">
+                                          {matchDisplay.providerOrderLabel}
+                                        </span>
+                                        {matchDisplay.siteRankLabel && (
+                                          <> · {matchDisplay.siteRankLabel}</>
+                                        )}{' '}
+                                        ({matchDisplay.matchTypeLabel})
+                                      </p>
+                                    )}
+                                  </div>
+                                  {match.matched_image_url && (
+                                    <a
+                                      href={match.matched_image_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title="Open provider-supplied matched image preview"
+                                      className="shrink-0 overflow-hidden rounded border border-slate-700 bg-elevated"
+                                    >
+                                      <img
+                                        src={match.matched_image_url}
+                                        alt="Matched source preview"
+                                        className="h-12 w-12 object-cover"
+                                        loading="lazy"
+                                        onError={(e) => {
+                                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                                        }}
+                                      />
+                                    </a>
+                                  )}
                                 </div>
-                                {match.matched_image_url && (
-                                  <a
-                                    href={match.matched_image_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    title="Open provider-supplied matched image preview"
-                                    className="shrink-0 overflow-hidden rounded border border-slate-700 bg-elevated"
-                                  >
-                                    <img
-                                      src={match.matched_image_url}
-                                      alt="Matched source preview"
-                                      className="h-12 w-12 object-cover"
-                                      loading="lazy"
-                                      onError={(e) => {
-                                        (e.currentTarget as HTMLImageElement).style.display = 'none';
-                                      }}
-                                    />
-                                  </a>
-                                )}
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         ) : (
                           <div className="rounded border border-slate-800 bg-elevated/40 px-3 py-2 text-xs text-slate-300">
                             {searchStatus === 'no_reliable_match' ? (
-                              <span>
-                                <strong>No reliable online match found.</strong>{' '}
-                                <span className="text-slate-400">
-                                  (No candidate met the high-confidence threshold; this does not imply AI generation.)
+                              jobIsUnscored ? (
+                                <span>
+                                  <strong>No matches found.</strong>{' '}
+                                  <span className="text-slate-400">
+                                    (No valid source matches returned; this does not imply AI generation.)
+                                  </span>
                                 </span>
-                              </span>
+                              ) : (
+                                <span>
+                                  <strong>No reliable online match found.</strong>{' '}
+                                  <span className="text-slate-400">
+                                    (No candidate met the high-confidence threshold; this does not imply AI generation.)
+                                  </span>
+                                </span>
+                              )
                             ) : (
                               <span>
                                 {job?.summary_message ||
@@ -1018,8 +1056,9 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
                                 <>
                                   <div>
                                     <span className="text-slate-500">Classification:</span>{' '}
-                                    {job.top_match_classification} (threshold ≥{' '}
-                                    {job.confidence_threshold})
+                                    {jobIsUnscored
+                                      ? `${job.top_match_classification} (no confidence threshold applied)`
+                                      : `${job.top_match_classification} (threshold ≥ ${job.confidence_threshold})`}
                                   </div>
                                   <div>
                                     <span className="text-slate-500">Candidates Audited:</span>{' '}
@@ -1044,13 +1083,15 @@ export function Stage2ProcessingPanel({ submissionId }: Stage2ProcessingPanelPro
                             {detail && detail.internal_audit_candidates.length > 0 && (
                               <div className="mt-2 border-t border-slate-800 pt-2">
                                 <p className="mb-1 font-semibold uppercase tracking-wider text-slate-400">
-                                  Scoring Evidence (Similarity/Reliability Scores — Not Probabilities)
+                                  {jobIsUnscored
+                                    ? 'Provider Match Evidence (Original Provider Order — No Confidence Score)'
+                                    : 'Scoring Evidence (Similarity/Reliability Scores — Not Probabilities)'}
                                 </p>
                                 <ul className="space-y-1">
                                   {detail.internal_audit_candidates.slice(0, 5).map((c) => (
                                     <li key={c.id} className="text-slate-400">
                                       <span className="font-mono text-slate-200">
-                                        #{c.rank} [{c.confidence_classification}] ({c.similarity_score})
+                                        {formatAuditCandidateHeader(c, jobProvider, job)}
                                       </span>{' '}
                                       — {c.score_explanation}
                                     </li>

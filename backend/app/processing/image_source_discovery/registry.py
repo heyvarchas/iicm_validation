@@ -6,6 +6,7 @@ from app.processing.image_source_discovery.base import (
     ProviderSearchResult,
     ReverseImageSearchProvider,
 )
+from app.processing.image_source_discovery.copyseeker import CopyseekerReverseImageProvider
 from app.processing.image_source_discovery.google_vision import GoogleVisionWebDetectionProvider
 from app.processing.image_source_discovery.tineye import TinEyeReverseImageProvider
 
@@ -19,7 +20,7 @@ class DisabledReverseImageProvider(ReverseImageSearchProvider):
         return (
             False,
             "Reverse image search is disabled (REVERSE_IMAGE_SEARCH_PROVIDER=none). "
-            "Configure google_vision (GOOGLE_VISION_API_KEY) or tineye (TINEYE_API_KEY) in .env.",
+            "Configure copyseeker (COPYSEEKER_API_KEY) in .env to enable live reverse-image search.",
         )
 
     def search_image(
@@ -40,9 +41,16 @@ class DisabledReverseImageProvider(ReverseImageSearchProvider):
 def get_reverse_image_search_provider(
     settings: Settings | None = None,
 ) -> ReverseImageSearchProvider:
-    """Resolve the active reverse-image search provider from centralized Settings."""
+    """
+    Resolve the active reverse-image search provider from centralized Settings.
+
+    Never falls back to inactive providers (Google Vision / TinEye remain intact
+    for explicit selection only and are never invoked automatically).
+    """
     cfg = settings or get_settings()
     name = (cfg.reverse_image_search_provider or "none").strip().lower()
+    if name == "copyseeker":
+        return CopyseekerReverseImageProvider(cfg)
     if name == "google_vision":
         return GoogleVisionWebDetectionProvider(cfg)
     if name == "tineye":

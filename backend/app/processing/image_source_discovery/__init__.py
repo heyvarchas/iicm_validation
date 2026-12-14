@@ -4,6 +4,7 @@ from app.processing.image_source_discovery.base import (
     ProviderSearchResult,
     ReverseImageSearchProvider,
 )
+from app.processing.image_source_discovery.copyseeker import CopyseekerReverseImageProvider
 from app.processing.image_source_discovery.google_vision import GoogleVisionWebDetectionProvider
 from app.processing.image_source_discovery.ranking import (
     RankedCandidate,
@@ -25,6 +26,7 @@ from app.processing.image_source_discovery.url_validator import (
 )
 
 __all__ = [
+    "CopyseekerReverseImageProvider",
     "DisabledReverseImageProvider",
     "GoogleVisionWebDetectionProvider",
     "ImageSourceDiscoveryService",

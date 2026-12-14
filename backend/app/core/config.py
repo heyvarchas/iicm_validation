@@ -78,16 +78,22 @@ class Settings(BaseSettings):
     image_near_duplicate_hamming_threshold: int = Field(default=6, ge=0, le=64)
 
     # Stage 2 Reverse Image Search Configuration
-    reverse_image_search_provider: str = Field(default="google_vision")  # google_vision | tineye | none
-    google_vision_api_key: str | None = Field(default=None)
+    reverse_image_search_provider: str = Field(
+        default="copyseeker"
+    )  # copyseeker | google_vision | tineye | none
+    copyseeker_api_key: str | None = Field(default=None, repr=False)
+    copyseeker_endpoint: str = Field(
+        default="https://api.copyseeker.net/reverse-image-search"
+    )
+    google_vision_api_key: str | None = Field(default=None, repr=False)
     google_vision_endpoint: str = Field(
         default="https://vision.googleapis.com/v1/images:annotate"
     )
-    tineye_api_key: str | None = Field(default=None)
+    tineye_api_key: str | None = Field(default=None, repr=False)
     tineye_endpoint: str = Field(default="https://api.tineye.com/rest/search/")
     reverse_image_search_timeout_seconds: float = Field(default=20.0, gt=0.0)
     reverse_image_search_max_retries: int = Field(default=2, ge=0, le=5)
-    reverse_image_search_rate_limit_rps: float = Field(default=2.0, gt=0.0)
+    reverse_image_search_rate_limit_rps: float = Field(default=1.0, gt=0.0)
     reverse_image_search_high_confidence_threshold: float = Field(
         default=0.85, ge=0.0, le=1.0
     )

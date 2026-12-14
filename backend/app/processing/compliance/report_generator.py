@@ -145,7 +145,17 @@ def build_compliance_report_json(
                 ),
                 "stage2_image_sources": {
                     "extracted_images_count": len(fsum.extracted_images),
+                    "search_provider": (
+                        fsum.search_jobs[0].search_provider
+                        if fsum.search_jobs
+                        else (context.stage2_run.search_provider if context.stage2_run else None)
+                    ),
                     "high_confidence_matches_count": len(fsum.high_confidence_matches),
+                    "primary_matches_count": len(fsum.high_confidence_matches),
+                    "no_matches_found": bool(
+                        any(j.search_status == "no_reliable_match" for j in fsum.search_jobs)
+                        and not fsum.high_confidence_matches
+                    ),
                     "matched_domains": sorted(
                         {c.domain for _, _, c in fsum.high_confidence_matches if c.domain}
                     ),
@@ -163,12 +173,22 @@ def build_compliance_report_json(
                             "rank": c.rank,
                             "source_page_url": c.source_page_url,
                             "matched_image_url": c.matched_image_url,
+                            "matching_image_urls": list(
+                                (c.evidence_json or {}).get("matching_images")
+                                or ([c.matched_image_url] if c.matched_image_url else [])
+                            ),
                             "page_title": c.page_title,
                             "domain": c.domain,
                             "match_type": c.match_type,
-                            "similarity_score": c.similarity_score,
+                            "search_provider": job.search_provider,
+                            "similarity_score": (
+                                None
+                                if job.search_provider == "copyseeker"
+                                or (c.evidence_json or {}).get("confidence_applicable") is False
+                                else c.similarity_score
+                            ),
                         }
-                        for img, _, c in fsum.high_confidence_matches
+                        for img, job, c in fsum.high_confidence_matches
                         if c.source_page_url
                     ],
                 },
@@ -317,7 +337,8 @@ def build_compliance_report_json(
                 dict.fromkeys(
                     e["technical_details"]["source_page_url"]
                     for e in ev_payload
-                    if e["evidence_type"] == "reverse_image_high_confidence_match"
+                    if e["evidence_type"]
+                    in ("reverse_image_high_confidence_match", "reverse_image_source_match")
                     and isinstance(e.get("technical_details"), dict)
                     and e["technical_details"].get("source_page_url")
                 )
@@ -339,6 +360,16 @@ def build_compliance_report_json(
 
         # Section 7 — Manual review checklist
         if reval.requires_human_review or reval.compliance_status == RuleComplianceStatus.MANUAL_REVIEW.value:
+            review_source_urls = list(
+                dict.fromkeys(
+                    e["technical_details"]["source_page_url"]
+                    for e in ev_payload
+                    if e["evidence_type"]
+                    in ("reverse_image_high_confidence_match", "reverse_image_source_match")
+                    and isinstance(e.get("technical_details"), dict)
+                    and e["technical_details"].get("source_page_url")
+                )
+            )
             section_7_manual_review_checklist.append(
                 {
                     "rule_id": reval.rule_id,
@@ -349,6 +380,7 @@ def build_compliance_report_json(
                     "what_to_inspect": reval.manual_review_action or f"Inspect evidence for '{reval.rule_title}'.",
                     "why_automation_could_not_decide": reval.ambiguity_notes or reval.explanation,
                     "relevant_files": related_filenames,
+                    "matched_source_urls": review_source_urls,
                     "is_ambiguous": reval.is_ambiguous,
                 }
             )
@@ -789,11 +821,16 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
             for fitem in s3
             if (fitem.get("stage2_image_sources") or {}).get("source_page_urls")
         ]
+        files_with_no_matches = [
+            fitem
+            for fitem in s3
+            if (fitem.get("stage2_image_sources") or {}).get("no_matches_found")
+        ]
         if files_with_sources:
             story.append(Spacer(1, 4))
             story.append(
                 Paragraph(
-                    "<b>Reverse-Image Matched Source Links (Primary High-Confidence Matches):</b>",
+                    "<b>Reverse-Image Matched Source Links (Primary Source Matches — Evidence for Human Review):</b>",
                     body_style,
                 )
             )
@@ -801,17 +838,38 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
                 img_src = fitem["stage2_image_sources"]
                 matches = img_src.get("primary_source_matches") or []
                 if matches:
-                    links_html = "<br/>".join(
-                        f"&nbsp;&nbsp;• [{_safe_text(m.get('image_location') or 'image')}] "
-                        f"{_safe_link(m['source_page_url'])}"
-                        + (
+                    rendered_lines: list[str] = []
+                    for m in matches:
+                        if not m.get("source_page_url"):
+                            continue
+                        title_str = (
+                            f"<b>{_safe_text(m['page_title'], 120)}</b> — "
+                            if m.get("page_title")
+                            else ""
+                        )
+                        sim_suffix = (
                             f" (similarity {m['similarity_score']:.2f})"
                             if isinstance(m.get("similarity_score"), (int, float))
                             else ""
                         )
-                        for m in matches
-                        if m.get("source_page_url")
-                    )
+                        match_imgs = [
+                            u
+                            for u in (m.get("matching_image_urls") or [])
+                            if isinstance(u, str) and u
+                        ]
+                        if not match_imgs and m.get("matched_image_url"):
+                            match_imgs = [m["matched_image_url"]]
+                        imgs_suffix = (
+                            "<br/>&nbsp;&nbsp;&nbsp;&nbsp;Matching image(s): "
+                            + ", ".join(_safe_link(u) for u in match_imgs)
+                            if match_imgs
+                            else ""
+                        )
+                        rendered_lines.append(
+                            f"&nbsp;&nbsp;• [{_safe_text(m.get('image_location') or 'image')}] "
+                            f"{title_str}{_safe_link(m['source_page_url'])}{sim_suffix}{imgs_suffix}"
+                        )
+                    links_html = "<br/>".join(rendered_lines)
                 else:
                     links_html = "<br/>".join(
                         f"&nbsp;&nbsp;• {_safe_link(url)}"
@@ -823,6 +881,14 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
                         body_style,
                     )
                 )
+        elif files_with_no_matches:
+            story.append(Spacer(1, 4))
+            story.append(
+                Paragraph(
+                    "<b>Reverse-Image Source Discovery:</b> No matches found for analysed submission image(s).",
+                    body_style,
+                )
+            )
     else:
         story.append(Paragraph("No uploaded files recorded for this submission.", body_style))
 
@@ -843,7 +909,8 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
             dict.fromkeys(
                 e["technical_details"]["source_page_url"]
                 for e in r["evidence"]
-                if e.get("evidence_type") == "reverse_image_high_confidence_match"
+                if e.get("evidence_type")
+                in ("reverse_image_high_confidence_match", "reverse_image_source_match")
                 and isinstance(e.get("technical_details"), dict)
                 and e["technical_details"].get("source_page_url")
             )
@@ -942,12 +1009,20 @@ def render_compliance_report_pdf(report_data: dict[str, Any], output_path: Path)
         story.append(Paragraph("No rules are flagged for manual review.", body_style))
     else:
         for idx, item in enumerate(s7, start=1):
+            rev_urls = item.get("matched_source_urls") or []
+            rev_links_html = (
+                "<br/>&nbsp;&nbsp;Matched source URL(s): "
+                + ", ".join(_safe_link(u) for u in rev_urls)
+                if rev_urls
+                else ""
+            )
             story.append(
                 Paragraph(
                     f"{idx}. <b>{_safe_text(item['rule_id'])}</b> (p.{item['rulebook_page']}, "
                     f"automated={_safe_text(item['automated_status'])}, decision={_safe_text(item['latest_human_decision'])}): "
                     f"{_safe_text(item['what_to_inspect'])} "
-                    f"<font color='#475569'>[Why: {_safe_text(item['why_automation_could_not_decide'], 160)}]</font>",
+                    f"<font color='#475569'>[Why: {_safe_text(item['why_automation_could_not_decide'], 160)}]</font>"
+                    f"{rev_links_html}",
                     body_style,
                 )
             )
